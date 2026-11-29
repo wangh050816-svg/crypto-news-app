@@ -1,0 +1,46 @@
+{
+ "date": "2026-11-29",
+ "slot": "晚間",
+ "domain": "AI",
+ "storyId": "ny-ai-toys",
+ "status": "待審",
+ "publishAt": "2026-11-29T18:00:00+08:00",
+ "createdAt": "2026-11-29T18:00:00+08:00",
+ "checkedAt": "2026-11-29T18:00:00+08:00",
+ "title": "紐約禁止會跟小孩培養感情的 AI 玩具 5 年",
+ "body": "紐約州禁止會跟小孩「培養感情」的 AI 玩具，一禁就是 5 年。\n⠀⠀\n州長 Hochul 11/24 簽署法案，鎖定給 12 歲以下孩子、會記住對話、會主動問心情的 AI 陪伴玩具，違規最高每天罰 1.5 萬美元。不過 2027 年 2 月才生效，今年聖誕節還買得到。\n⠀⠀\n玩具業者公會反對，說應該先做研究再管。\n⠀⠀\n你會讓小孩跟 AI 玩具當朋友嗎？",
+ "comment": "",
+ "reason": "家長族群有感，容易選邊。",
+ "score": 19,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-29T18:00:00+08:00",
+  "unconfirmed": [],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "PPC Land：紐約 2027 年 2 月起禁 AI 聊天玩具 5 年",
+    "url": "https://ppc.land/new-york-bans-ai-chatbot-toys-for-five-years-from-february-2027/"
+   },
+   {
+    "label": "TokenPost：紐約對 AI 陪伴玩具暫停 5 年",
+    "url": "https://www.tokenpost.com/news/regulation/64287"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "CryptoSlate：紐約禁止與兒童建立情感的 AI 玩具",
+   "url": "https://cryptoslate.com/new-york-bans-ai-toys-that-form-emotional-relationships-with-children/"
+  },
+  {
+   "label": "PPC Land：紐約 2027 年 2 月起禁 AI 聊天玩具 5 年",
+   "url": "https://ppc.land/new-york-bans-ai-chatbot-toys-for-five-years-from-february-2027/"
+  },
+  {
+   "label": "TokenPost：紐約對 AI 陪伴玩具暫停 5 年",
+   "url": "https://www.tokenpost.com/news/regulation/64287"
+  }
+ ]
+}

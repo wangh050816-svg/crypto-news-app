@@ -1,0 +1,49 @@
+{
+ "date": "2026-11-29",
+ "slot": "晚間",
+ "domain": "資安",
+ "storyId": "ios-hack",
+ "status": "待審",
+ "publishAt": "2026-11-29T18:00:00+08:00",
+ "createdAt": "2026-11-29T18:00:00+08:00",
+ "checkedAt": "2026-11-29T18:00:00+08:00",
+ "title": "Telegram 創辦人警告：iPhone 正被大規模駭入",
+ "body": "Telegram 創辦人 Durov 警告：iPhone 正在被大規模駭入，打開一個網頁就可能中招。\n⠀⠀\nTelegram 已經開始發警告給用舊版 iOS 的用戶。Durov 說，只要點開惡意網站，手機就可能被入侵，但他沒公布是哪個漏洞、有多少人受害，蘋果也還沒回應。\n⠀⠀\n對幣圈來說，手機裡的錢包和交易所 App，就是最大的風險。\n⠀⠀\n看到這篇，先去設定把 iOS 更新到最新版。",
+ "comment": "",
+ "reason": "人人有 iPhone、實用、好分享。",
+ "score": 19,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-29T18:00:00+08:00",
+  "unconfirmed": [
+   "未公布具體漏洞與受害規模",
+   "CZ 也發警告的說法只有單一來源，未寫入"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "dev.ua：Durov 警告打開網站就可能被駭",
+    "url": "https://dev.ua/en/news/durov-1795852825"
+   },
+   {
+    "label": "Mac Observer：Telegram 警告 iPhone 網頁攻擊",
+    "url": "https://www.macobserver.com/news/telegram-urges-iphone-users-to-update-ios-amid-web-hack-warning/"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Notebookcheck：Telegram 呼籲 iPhone 用戶更新",
+   "url": "https://www.notebookcheck.net/Telegram-urges-iPhone-users-to-update-iOS-amid-web-hack-warning.1462392.0.html"
+  },
+  {
+   "label": "dev.ua：Durov 警告打開網站就可能被駭",
+   "url": "https://dev.ua/en/news/durov-1795852825"
+  },
+  {
+   "label": "Mac Observer：Telegram 警告 iPhone 網頁攻擊",
+   "url": "https://www.macobserver.com/news/telegram-urges-iphone-users-to-update-ios-amid-web-hack-warning/"
+  }
+ ]
+}

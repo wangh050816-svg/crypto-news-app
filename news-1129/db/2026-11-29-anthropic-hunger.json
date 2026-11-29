@@ -1,0 +1,48 @@
+{
+ "date": "2026-11-29",
+ "slot": "晚間",
+ "domain": "AI",
+ "storyId": "anthropic-hunger",
+ "status": "待審",
+ "publishAt": "2026-11-29T18:00:00+08:00",
+ "createdAt": "2026-11-29T18:00:00+08:00",
+ "checkedAt": "2026-11-29T18:00:00+08:00",
+ "title": "有人在 Anthropic 總部外絕食，要 AI 停止自我改良",
+ "body": "有人在 Anthropic 總部外絕食，要求 AI 停止「自己改良自己」。\n⠀⠀\n30 歲的 Elliot Callender 在舊金山總部外絕食，要求停止讓 AI 遞迴自我改進，說能撐 40 天以上，不理就換去 OpenAI 門口。Anthropic 回應：還沒走到那一步。\n⠀⠀\n據報導，Claude 9 月就寫了公司 90% 的程式碼。\n⠀⠀\nAI 自己寫自己，你覺得是進步，還是該踩煞車？",
+ "comment": "",
+ "reason": "AI 安全爭議＋人物行動，容易引發選邊討論。",
+ "score": 19,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-29T18:00:00+08:00",
+  "unconfirmed": [
+   "絕食天數各家寫法不同（第 3～6 天）"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "TokenPost：Callender 絕食進入第六天",
+    "url": "https://www.tokenpost.com/news/technology/64379"
+   },
+   {
+    "label": "dev.ua：絕食抗議遞迴自我改進",
+    "url": "https://dev.ua/en/news/aktyvisty-tretii-den-holoduiut-pid-ofisom-anthropic-1795783083"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "TechSpot：Anthropic 總部外絕食進入第三天",
+   "url": "https://www.techspot.com/news/114733-hunger-strike-outside-anthropic-hq-enters-third-day.html"
+  },
+  {
+   "label": "TokenPost：Callender 絕食進入第六天",
+   "url": "https://www.tokenpost.com/news/technology/64379"
+  },
+  {
+   "label": "dev.ua：絕食抗議遞迴自我改進",
+   "url": "https://dev.ua/en/news/aktyvisty-tretii-den-holoduiut-pid-ofisom-anthropic-1795783083"
+  }
+ ]
+}

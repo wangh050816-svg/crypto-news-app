@@ -1,0 +1,48 @@
+{
+ "date": "2026-11-29",
+ "slot": "晚間",
+ "domain": "科技趣聞",
+ "storyId": "cyborg-pigeon",
+ "status": "待審",
+ "publishAt": "2026-11-29T18:00:00+08:00",
+ "createdAt": "2026-11-29T18:00:00+08:00",
+ "checkedAt": "2026-11-29T18:00:00+08:00",
+ "title": "俄羅斯把鴿子改造成活體無人機，還開放接案",
+ "body": "俄羅斯有公司把鴿子改造成「活體無人機」，現在還開放付費接案。\n⠀⠀\n莫斯科新創 Neiry 在鴿子腦裡植入電極、胸前掛相機，用電流刺激控制牠往哪飛。空拍服務每平方公里起價 30 萬盧布，約 3,800 美元。公司還說，鴿子不需要空域許可，無人機禁飛的地方也能飛。\n⠀⠀\n不用充電，餵飼料就好。\n⠀⠀\n以後看到鴿子盯著你，記得笑一個 📸",
+ "comment": "",
+ "reason": "極度獵奇、畫面感強，非幣圈也會轉。",
+ "score": 19,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-29T18:00:00+08:00",
+  "unconfirmed": [
+   "不需空域許可是公司說法，未經官方確認"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "Notebookcheck：腦植入鴿子開始商業空拍",
+    "url": "https://www.notebookcheck.net/Brain-implanted-pigeons-begin-commercial-aerial-photography-in-Russia-and-this-is-not-a-joke.1460624.0.html"
+   },
+   {
+    "label": "Cryptopolitan：Neiry 稱鴿子不需空域許可",
+    "url": "https://www.cryptopolitan.com/neiry-cyborg-pigeons-no-airspace-permits/"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Gizmodo：俄羅斯新創駭進鴿子大腦",
+   "url": "https://gizmodo.com/russian-startup-hacks-pigeon-brains-turns-them-into-living-drones-2000720086"
+  },
+  {
+   "label": "Notebookcheck：腦植入鴿子開始商業空拍",
+   "url": "https://www.notebookcheck.net/Brain-implanted-pigeons-begin-commercial-aerial-photography-in-Russia-and-this-is-not-a-joke.1460624.0.html"
+  },
+  {
+   "label": "Cryptopolitan：Neiry 稱鴿子不需空域許可",
+   "url": "https://www.cryptopolitan.com/neiry-cyborg-pigeons-no-airspace-permits/"
+  }
+ ]
+}
