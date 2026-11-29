@@ -9,6 +9,7 @@ const out = path.join(__dirname, 'out'); fs.mkdirSync(out, { recursive: true });
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const dec = n => { const s = String(n); return s.includes('.') ? s.split('.')[1].length : 0; };
 const fmtP = (n, d) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const WIDE = D.ideas.length <= 3; // 3 筆以下改成橫向長卡、上下排列
 const hitOf = o => (o.result && o.result.startsWith('TP') ? +o.result.slice(2) : 0);
 
 function card(o, i) {
@@ -16,18 +17,22 @@ function card(o, i) {
   const mid = (o.entry[0] + o.entry[1]) / 2, risk = Math.abs(mid - o.sl);
   const lo = Math.min(...o.entry), hi = Math.max(...o.entry);
   const long = o.side === '多', hit = hitOf(o);
-  const st = !o.result ? ['mute', '後續走勢待確認'] : o.result === 'SL' ? ['neg', '觸及止損'] : o.result === '未觸發' ? ['mute', '未觸發進場']
+  const st = !o.result ? ['mute', '後續走勢待確認'] : o.result === 'SL' ? ['neg', '觸及止損'] : o.result === '未觸發' ? ['mute', '未觸發進場'] : o.result === 'BE' ? ['ice', '開倉價附近離場']
            : ['pos', hit === o.tp.length ? `止盈全數達標 · TP1–TP${o.tp.length}` : `觸及 TP1–TP${hit}`];
+  const tag = `<span class="side ${long ? 'long' : 'short'}">${long ? 'LONG 做多' : 'SHORT 做空'}</span>`;
+  const pair = `<div class="pair">${esc(o.pair.replace('USDT', ''))}<small>/USDT</small></div>`;
+  const lev = `<div class="lev">市價 · ${o.lev}x · 倉位 5%</div>`;
+  const base = `<div class="row"><span>進場</span><b>${fmtP(lo, d)}–${fmtP(hi, d)}</b></div>
+      <div class="row"><span>止損</span><b class="neg">${fmtP(o.sl, d)}</b></div>`;
+  const tps = o.tp.map((p, k) => `<div class="row"><span>TP${k + 1}</span><b>${fmtP(p, d)}${k < hit ? '<i>✓</i>' : ''}</b><em>${(Math.abs(p - mid) / risk).toFixed(2)}R</em></div>`).join('');
+  const foot = `<div class="st ${st[0]}">● ${st[1]}</div>`;
+  if (WIDE) return `<div class="card">
+    <div class="top"><span class="idx">0${i + 1}</span>${pair}${lev}${tag}</div>
+    <div class="body"><div class="c1">${base}</div><div class="c2">${tps}</div></div>${foot}
+  </div>`;
   return `<div class="card">
-    <div class="ch"><span class="idx">0${i + 1}</span><span class="side ${long ? 'long' : 'short'}">${long ? 'LONG 做多' : 'SHORT 做空'}</span></div>
-    <div class="body"><div class="info">
-      <div class="pair">${esc(o.pair.replace('USDT', ''))}<small>/USDT</small></div>
-      <div class="lev">市價 · ${o.lev}x · 倉位 5%</div>
-      <div class="row"><span>進場</span><b>${fmtP(lo, d)}–${fmtP(hi, d)}</b></div>
-      <div class="row"><span>止損</span><b class="neg">${fmtP(o.sl, d)}</b></div>
-      ${o.tp.map((p, k) => `<div class="row"><span>TP${k + 1}</span><b>${fmtP(p, d)}${k < hit ? '<i>✓</i>' : ''}</b><em>${(Math.abs(p - mid) / risk).toFixed(2)}R</em></div>`).join('')}
-    </div></div>
-    <div class="st ${st[0]}">● ${st[1]}</div>
+    <div class="ch"><span class="idx">0${i + 1}</span>${tag}</div>
+    ${pair}${lev}${base}${tps}${foot}
   </div>`;
 }
 
@@ -55,7 +60,10 @@ h1{font-family:'Noto Sans TC';font-weight:900;font-size:60px;letter-spacing:.06e
 .idx{font-family:'IBM Plex Mono';font-size:15px;color:var(--mute)}
 .side{font-size:15px;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:2px}
 .side.long{color:var(--pos);border:1px solid rgba(79,209,197,.55)}.side.short{color:var(--neg);border:1px solid rgba(224,122,122,.55)}
-.body{display:flex;gap:10px;align-items:flex-start}.info{flex:1}
+.grid.wide{grid-template-columns:1fr}
+.top{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+.top .lev{margin:0}.top .side{margin-left:auto;align-self:center}
+.body{display:grid;grid-template-columns:1fr 1.25fr;gap:40px}
 .pair{font-family:'IBM Plex Mono';font-size:50px;font-weight:600;line-height:1}
 .pair small{font-size:20px;color:var(--mute);font-weight:400}
 .lev{font-size:16px;color:var(--dim);margin:10px 0 14px}
@@ -66,7 +74,7 @@ h1{font-family:'Noto Sans TC';font-weight:900;font-size:60px;letter-spacing:.06e
 .row b i{font-style:normal;color:var(--pos);font-size:15px;margin-left:6px}
 .row em{font-style:normal;font-family:'IBM Plex Mono';font-size:16px;color:var(--ice)}
 .st{font-size:17px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line2);letter-spacing:.04em;font-weight:500}
-.st.mute{color:var(--mute)}.st.pos{color:var(--pos)}.st.neg{color:var(--neg)}
+.st.mute{color:var(--mute)}.st.ice{color:var(--ice)}.st.pos{color:var(--pos)}.st.neg{color:var(--neg)}
 .ft{position:absolute;left:64px;right:64px;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line2);padding-top:16px;font-size:15px;color:var(--dim);line-height:1.7}
 .ft b{color:var(--text);font-weight:500}
 .ft .r{text-align:right;color:var(--mute);font-size:13px;letter-spacing:.1em}
@@ -80,7 +88,7 @@ h1{font-family:'Noto Sans TC';font-weight:900;font-size:60px;letter-spacing:.06e
     <div class="meta">統計期間<b>${D.period ? esc(D.period) : '待確認'}</b>${D.issue ? esc(D.issue) + ' · 週報' : ''}</div>
   </div>
 
-  <div class="grid">${D.ideas.map(card).join('')}</div>
+  <div class="grid${WIDE ? ' wide' : ''}">${D.ideas.map(card).join('')}</div>
 
   <div class="ft">
     <div>每筆分析皆附<b>進場依據、止盈止損與風險規劃</b>。<br>歷史績效不代表未來表現，本內容不構成投資建議。</div>
