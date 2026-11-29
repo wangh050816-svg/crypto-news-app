@@ -1,0 +1,49 @@
+{
+ "date": "2026-11-29",
+ "slot": "晚間",
+ "domain": "加密人物",
+ "storyId": "cz-netflix",
+ "status": "待審",
+ "publishAt": "2026-11-29T17:00:00+08:00",
+ "createdAt": "2026-11-29T17:00:00+08:00",
+ "checkedAt": "2026-11-29T17:00:00+08:00",
+ "title": "CZ：Netflix 影集基本上是誹謗，已在找律師",
+ "body": "CZ 說 Netflix 那部 FTX 影集「基本上就是誹謗」，已經在找律師了。\n⠀⠀\n影集《The Altruists》第 4 集，演 CZ 慫恿 SBF 讓 Alameda 搶先交易 FTX 客戶的單，製作人也承認這段沒有根據。CZ 在曼谷的幣安區塊鏈週上說，他懷疑這部劇是在幫 SBF 特赦鋪路。\n⠀⠀\n不過他也承認，自己沒看過整部，只在 X 上看到片段。\n⠀⠀\n沒看過劇就準備提告，這大概是幣圈最快的影評 😂",
+ "comment": "",
+ "reason": "大人物＋Netflix＋法律戰，延續 CZ 被演成黑幫的話題。",
+ "score": 18,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-29T17:00:00+08:00",
+  "unconfirmed": [
+   "尚未正式提告",
+   "SBF 特赦鋪路是 CZ 個人推測"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "BeInCrypto：CZ 可能控告 Netflix",
+    "url": "https://beincrypto.com/binance-cz-netflix-lawsuit-ftx-the-altruists/"
+   },
+   {
+    "label": "Digital Today：CZ 考慮法律行動",
+    "url": "https://www.digitaltoday.co.kr/en/view/132070/changpeng-zhao-says-netflix-ftx-drama-is-effectively-defamation-considers-legal-action"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Crypto Times：CZ 稱 Netflix 影集基本上是誹謗",
+   "url": "https://www.cryptotimes.io/2026/11/29/cz-calls-netflixs-the-altruists-basically-defamation-says-he-is-talking-to-lawyers/"
+  },
+  {
+   "label": "BeInCrypto：CZ 可能控告 Netflix",
+   "url": "https://beincrypto.com/binance-cz-netflix-lawsuit-ftx-the-altruists/"
+  },
+  {
+   "label": "Digital Today：CZ 考慮法律行動",
+   "url": "https://www.digitaltoday.co.kr/en/view/132070/changpeng-zhao-says-netflix-ftx-drama-is-effectively-defamation-considers-legal-action"
+  }
+ ]
+}

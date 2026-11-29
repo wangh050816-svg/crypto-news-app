@@ -1,0 +1,48 @@
+{
+ "date": "2026-11-29",
+ "slot": "晚間",
+ "domain": "比特幣礦業",
+ "storyId": "solo-miners",
+ "status": "待審",
+ "publishAt": "2026-11-29T17:00:00+08:00",
+ "createdAt": "2026-11-29T17:00:00+08:00",
+ "checkedAt": "2026-11-29T17:00:00+08:00",
+ "title": "單人礦工中頭獎：今年已有 41 個區塊",
+ "body": "不靠大礦池，自己挖比特幣，竟然有人一次挖到 19 萬美元。\n⠀⠀\n比特幣幾乎都是大礦池挖出來的，但今年已經有 41 個區塊是單人礦工挖到的，光 11 月就占 12 個。11/22 一位單人礦工只用全網極小一部分的算力，就拿下整個區塊，約 3.13 顆 BTC。\n⠀⠀\n沒挖到的人，一毛都拿不到。\n⠀⠀\n這不是挖礦，這是全世界最貴的刮刮樂 🎰",
+ "comment": "",
+ "reason": "小人物中大獎，好懂又好轉發。",
+ "score": 18,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-29T17:00:00+08:00",
+  "unconfirmed": [
+   "今年累計數各家統計不同（38～41 個）"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "The Block：單人礦工贏得 19.1 萬美元區塊獎勵",
+    "url": "https://www.theblock.co/news/ecosystems/2026-11-23-solo-bitcoin-miner-beats-odds-wins-191000-block-reward-444919"
+   },
+   {
+    "label": "Crypto Briefing：單人礦工用 11.1 TH 挖到區塊",
+    "url": "https://cryptobriefing.com/solo-bitcoin-miner-wins-block-reward-ckpool/"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Bitcoin.com：兩位單人礦工中獎，今年累計 41 個",
+   "url": "https://news.bitcoin.com/mining/two-solo-bitcoin-miners-hit-376k-in-jackpots-as-2026-tally-reaches-41/"
+  },
+  {
+   "label": "The Block：單人礦工贏得 19.1 萬美元區塊獎勵",
+   "url": "https://www.theblock.co/news/ecosystems/2026-11-23-solo-bitcoin-miner-beats-odds-wins-191000-block-reward-444919"
+  },
+  {
+   "label": "Crypto Briefing：單人礦工用 11.1 TH 挖到區塊",
+   "url": "https://cryptobriefing.com/solo-bitcoin-miner-wins-block-reward-ckpool/"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "date": "2026-11-29",
+ "slot": "晚間",
+ "domain": "以太坊",
+ "storyId": "eth-whale-loss",
+ "status": "待審",
+ "publishAt": "2026-11-29T17:00:00+08:00",
+ "createdAt": "2026-11-29T17:00:00+08:00",
+ "checkedAt": "2026-11-29T17:00:00+08:00",
+ "title": "質押 4 年多賺 989 顆 ETH，還是虧 2,500 萬",
+ "body": "質押 4 年、多拿了 989 顆 ETH，結果還是虧了 2,500 萬美元。\n⠀⠀\n一個巨鯨 4 年前在 ETH 約 4,277 美元時，從交易所提出 10,117 顆拿去質押，當時價值約 4,327 萬美元。這週他把 11,106 顆全部贖回，以約 1,645 美元算，只剩 1,827 萬。\n⠀⠀\n4 年的質押利息，連跌幅的零頭都補不回來。\n⠀⠀\n長期持有是信仰，但信仰也要看進場價。",
+ "comment": "",
+ "reason": "鏈上故事、數字反差大。",
+ "score": 18,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-29T17:00:00+08:00",
+  "unconfirmed": [
+   "2,500 萬為以進場價與現價估算的帳面差額"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "PANews：4 年前質押逾萬顆 ETH 的巨鯨虧 2,500 萬",
+    "url": "https://panews.io/articles/01a224e4-d9fe-7582-a861-e080b508935e"
+   },
+   {
+    "label": "ChainCatcher：巨鯨贖回並賣出 11,106 ETH",
+    "url": "https://www.chaincatcher.com/en/article/2308729"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "TokenPost：巨鯨贖回 11,106 ETH，虧 2,500 萬",
+   "url": "https://www.tokenpost.com/news/investing/64326"
+  },
+  {
+   "label": "PANews：4 年前質押逾萬顆 ETH 的巨鯨虧 2,500 萬",
+   "url": "https://panews.io/articles/01a224e4-d9fe-7582-a861-e080b508935e"
+  },
+  {
+   "label": "ChainCatcher：巨鯨贖回並賣出 11,106 ETH",
+   "url": "https://www.chaincatcher.com/en/article/2308729"
+  }
+ ]
+}

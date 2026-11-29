@@ -1,0 +1,48 @@
+{
+ "date": "2026-11-29",
+ "slot": "晚間",
+ "domain": "穩定幣",
+ "storyId": "tether-russian",
+ "status": "待審",
+ "publishAt": "2026-11-29T17:00:00+08:00",
+ "createdAt": "2026-11-29T17:00:00+08:00",
+ "checkedAt": "2026-11-29T17:00:00+08:00",
+ "title": "Tether 被爆有一位俄羅斯神秘大股東",
+ "body": "全世界最大的穩定幣 Tether，被爆出有一位很少人知道的俄羅斯大股東。\n⠀⠀\n《金融時報》報導，俄羅斯創投家 Vitaly Bezrodnykh 大約 2017 年投資 Tether，現在持股價值數十億美元。他以前是資安公司卡巴斯基的小股東，Tether 和他本人都不予置評。\n⠀⠀\n之前外界知道的股東，只有 Tether 董事長、執行長和少數幾位商人。\n⠀⠀\n你手上的 USDT，背後的老闆是誰，你清楚嗎？",
+ "comment": "",
+ "reason": "神秘人物＋最大穩定幣，話題性高。",
+ "score": 18,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-29T17:00:00+08:00",
+  "unconfirmed": [
+   "持股確切比例與金額未公開，Tether 未證實"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "Oninvest：FT 揭露 Tether 俄羅斯投資人",
+    "url": "https://en.oninvest.com/article/quiet-and-intelligent-and-possibly-very-wealthy-the-ft-uncovers-tether-s-secret-investor-from-russia"
+   },
+   {
+    "label": "Digital Today：俄羅斯投資人持有 Tether 數十億股份",
+    "url": "https://www.digitaltoday.co.kr/en/view/132066/russian-venture-investor-holds-billions-of-dollars-worth-of-tether-stake-ft-reports"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "The Block：俄羅斯創投家被揭露持有 Tether 數十億股份（引述 FT）",
+   "url": "https://www.theblock.co/news/business/2026-11-28-russian-venture-capitalist-revealed-as-multibillion-dollar-stakeholder-in-tether-ft-447607"
+  },
+  {
+   "label": "Oninvest：FT 揭露 Tether 俄羅斯投資人",
+   "url": "https://en.oninvest.com/article/quiet-and-intelligent-and-possibly-very-wealthy-the-ft-uncovers-tether-s-secret-investor-from-russia"
+  },
+  {
+   "label": "Digital Today：俄羅斯投資人持有 Tether 數十億股份",
+   "url": "https://www.digitaltoday.co.kr/en/view/132066/russian-venture-investor-holds-billions-of-dollars-worth-of-tether-stake-ft-reports"
+  }
+ ]
+}
