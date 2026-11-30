@@ -1,0 +1,49 @@
+{
+ "date": "2026-11-30",
+ "slot": "晚間",
+ "domain": "加密財庫",
+ "storyId": "saylor-msci",
+ "status": "待審",
+ "publishAt": "2026-11-30T15:00:00+08:00",
+ "createdAt": "2026-11-30T15:00:00+08:00",
+ "checkedAt": "2026-11-30T15:00:00+08:00",
+ "title": "Strategy 今天被踢出 MSCI，Saylor 的回應是再買",
+ "body": "今天收盤，Saylor 的 Strategy 被 MSCI 踢出指數，他的回應是：再買。\n⠀⠀\n追蹤 MSCI 的被動基金，預計要賣出 10～16 億美元的 Strategy 股票。Strategy 抱著約 85.1 萬顆比特幣，帳上虧約 21%。\n⠀⠀\nSaylor 週末卻又貼出買幣紀錄圖，寫了一句「The dots add up」。上次他這樣貼，隔天就公告買進。\n⠀⠀\n被踢出指數還要加碼，這是信仰還是賭徒？",
+ "comment": "",
+ "reason": "大人物＋今天生效的事件，時效最強。",
+ "score": 20,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-30T15:00:00+08:00",
+  "unconfirmed": [
+   "被動基金賣壓各家估 10～28 億，取 10～16 億",
+   "是否買進要等 Strategy 申報確認"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "BeInCrypto：Strategy 面臨 10 億賣壓，Saylor 仍想買",
+    "url": "https://beincrypto.com/microstrategy-1-billion-sell-off-saylor-bitcoin-buy/"
+   },
+   {
+    "label": "Decrypt：MSCI 為何剔除 Strategy",
+    "url": "https://decrypt.co/383204/why-msci-removing-bitcoin-treasury-strategy-stock-indexes"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Bitcoin.com：Saylor 暗示再買比特幣",
+   "url": "https://news.bitcoin.com/featured/the-dots-add-up-saylor-hints-at-fresh-bitcoin-buy-as-strategy-sits-underwater/"
+  },
+  {
+   "label": "BeInCrypto：Strategy 面臨 10 億賣壓，Saylor 仍想買",
+   "url": "https://beincrypto.com/microstrategy-1-billion-sell-off-saylor-bitcoin-buy/"
+  },
+  {
+   "label": "Decrypt：MSCI 為何剔除 Strategy",
+   "url": "https://decrypt.co/383204/why-msci-removing-bitcoin-treasury-strategy-stock-indexes"
+  }
+ ]
+}

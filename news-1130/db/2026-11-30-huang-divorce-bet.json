@@ -1,0 +1,40 @@
+{
+ "date": "2026-11-30",
+ "slot": "晚間",
+ "domain": "預測市場",
+ "storyId": "huang-divorce-bet",
+ "status": "待審",
+ "publishAt": "2026-11-30T15:00:00+08:00",
+ "createdAt": "2026-11-30T15:00:00+08:00",
+ "checkedAt": "2026-11-30T15:00:00+08:00",
+ "title": "黃仁勳的婚姻，有人在 Polymarket 押了 136 萬美元",
+ "body": "黃仁勳的婚姻，在 Polymarket 上有人押了 136 萬美元。\n⠀⠀\n「黃仁勳年底前離婚」這個盤口，成交量已經衝到約 136 萬美元，不過市場給的機率只有 4.5%。旁邊還有「年底前被捕」，機率 2.7%，也有 18 萬美元在賭。\n⠀⠀\n他本人這週四晚上還要上參議院聽證。\n⠀⠀\n預測市場什麼都能賭，連別人的家務事也不放過 😅",
+ "comment": "",
+ "reason": "大人物八卦＋荒謬賭盤，話題性最高。",
+ "score": 20,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-30T15:00:00+08:00",
+  "unconfirmed": [
+   "機率與成交量為 11/30 Polymarket 盤口數據，會變動"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "Polymarket：Jensen Huang arrested by...?",
+    "url": "https://polymarket.com/"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Polymarket：Jensen Huang divorce by...?",
+   "url": "https://polymarket.com/"
+  },
+  {
+   "label": "Polymarket：Jensen Huang arrested by...?",
+   "url": "https://polymarket.com/"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "date": "2026-11-30",
+ "slot": "晚間",
+ "domain": "加密交易所",
+ "storyId": "binance-hk-stocks",
+ "status": "待審",
+ "publishAt": "2026-11-30T15:00:00+08:00",
+ "createdAt": "2026-11-30T15:00:00+08:00",
+ "checkedAt": "2026-11-30T15:00:00+08:00",
+ "title": "明天起，在幣安可以用 USDC 買港股",
+ "body": "明天起，在幣安可以用 USDC 買港股。\n⠀⠀\n幣安宣布 12/1 開放 1,000 多檔港股和 ETF，用 USDC 就能下單，部分做成代幣化股票，可以 24 小時交易、5 美元起買。不過香港本地居民不能買。\n⠀⠀\n交易所越來越像券商，券商卻還在研究要不要碰加密。\n⠀⠀\n你會想在幣安買騰訊嗎？",
+ "comment": "",
+ "reason": "亞洲讀者有感、明天上線有時效。",
+ "score": 20,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-30T15:00:00+08:00",
+  "unconfirmed": [
+   "哪些國家可用、由哪家券商託管尚未公布"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "PR Newswire：幣安官方公告",
+    "url": "https://prnewswire.com/news-releases/binance-sets-out-evolution-into-global-financial-platform-with-hong-kong-equities-expanded-ai-tools-wider-payment-reach-and-a-broader-creator-ecosystem-302952079.html"
+   },
+   {
+    "label": "Bitcoin.com：幣安開放 USDC 交易港股",
+    "url": "https://news.bitcoin.com/exchanges/binance-unlocks-over-1000-hong-kong-stocks-for-global-usdc-trading/"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Business Standard（彭博）：幣安 12/1 起開放 1,000 多檔港股",
+   "url": "https://www.business-standard.com/amp/markets/cryptocurrency/binance-to-offer-trading-in-over-1-000-hong-kong-stocks-etfs-from-dec-1-126112900153_1.html"
+  },
+  {
+   "label": "PR Newswire：幣安官方公告",
+   "url": "https://prnewswire.com/news-releases/binance-sets-out-evolution-into-global-financial-platform-with-hong-kong-equities-expanded-ai-tools-wider-payment-reach-and-a-broader-creator-ecosystem-302952079.html"
+  },
+  {
+   "label": "Bitcoin.com：幣安開放 USDC 交易港股",
+   "url": "https://news.bitcoin.com/exchanges/binance-unlocks-over-1000-hong-kong-stocks-for-global-usdc-trading/"
+  }
+ ]
+}
