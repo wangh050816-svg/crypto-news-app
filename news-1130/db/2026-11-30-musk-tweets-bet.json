@@ -1,0 +1,36 @@
+{
+ "date": "2026-11-30",
+ "slot": "晚間",
+ "domain": "預測市場",
+ "storyId": "musk-tweets-bet",
+ "status": "待審",
+ "publishAt": "2026-11-30T16:00:00+08:00",
+ "createdAt": "2026-11-30T16:00:00+08:00",
+ "checkedAt": "2026-11-30T16:00:00+08:00",
+ "title": "有人花 177 萬美元，賭馬斯克一週發幾篇推文",
+ "body": "有人在 Polymarket 上，花了 177 萬美元賭「馬斯克這週會發幾篇推文」。\n⠀⠀\n盤口從 11/24 算到 12/1，切成每 20 篇一格。目前最熱門的是 320～339 篇，機率約 33%；押 340～359 篇的也有 27%。換算下來，大家覺得他一天要發將近 50 篇。\n⠀⠀\n光是過去 24 小時，這個盤口就成交了 72 萬美元。\n⠀⠀\n你一週發的文，有馬斯克一天多嗎？😂",
+ "comment": "",
+ "reason": "荒謬賭盤＋大人物，輕鬆好轉。",
+ "score": 18,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-30T16:00:00+08:00",
+  "unconfirmed": [
+   "機率與成交量會變動"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "Polymarket 盤口（11/30 下午抓取）",
+    "url": "https://polymarket.com/"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Polymarket 盤口（11/30 下午抓取）",
+   "url": "https://polymarket.com/"
+  }
+ ]
+}

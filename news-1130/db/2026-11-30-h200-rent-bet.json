@@ -1,0 +1,36 @@
+{
+ "date": "2026-11-30",
+ "slot": "晚間",
+ "domain": "AI 與預測市場",
+ "storyId": "h200-rent-bet",
+ "status": "待審",
+ "publishAt": "2026-11-30T16:00:00+08:00",
+ "createdAt": "2026-11-30T16:00:00+08:00",
+ "checkedAt": "2026-11-30T16:00:00+08:00",
+ "title": "連 AI 晶片的租金都能賭：H200 盤口成交近 100 萬",
+ "body": "現在連 AI 晶片的租金，都有人在下注。\n⠀⠀\nPolymarket 開了「H200 每小時平均租金」的盤口，賭 12 月的租金會落在哪。目前押高於 6.5 美元的機率 62.5%，高於 7 美元 37.5%，這個盤口總成交已經快 100 萬美元。\n⠀⠀\n黃仁勳週四聽證，主題剛好就是 H200 這類晶片能不能賣去中國。\n⠀⠀\n以前炒房炒股，現在連算力都能炒了。",
+ "comment": "",
+ "reason": "新奇題材＋接黃仁勳聽證。",
+ "score": 18,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-30T16:00:00+08:00",
+  "unconfirmed": [
+   "以 Ornn 的 H200 租金指數結算，為第三方數據"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "Polymarket 盤口（11/30 下午抓取）",
+    "url": "https://polymarket.com/"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Polymarket 盤口（11/30 下午抓取）",
+   "url": "https://polymarket.com/"
+  }
+ ]
+}
