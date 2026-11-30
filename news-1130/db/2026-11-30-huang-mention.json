@@ -8,7 +8,7 @@
  "createdAt": "2026-11-30T12:00:00+08:00",
  "checkedAt": "2026-11-30T12:00:00+08:00",
  "title": "黃仁勳還沒開口，有人已經在賭他會說哪些字",
- "body": "黃仁勳 12/3 還沒上國會，已經有人在賭他會說出哪些字。\n⠀⠀\nPolymarket 開了「提及市場」，賭黃仁勳聽證時會不會講到「H200」「中國」「間諜」或「婚外情」。目前押他會說「H200」的機率約 84%，被問到婚外情約 81%，不過這些盤口總成交還不到 1 萬美元。\n⠀⠀\n美國 CFTC 才警告過，這種盤口很容易被操縱。\n⠀⠀\n聽證還沒開，賭盤先開了，你押哪個字？",
+ "body": "黃仁勳 12/3 還沒上國會，已經有人在賭他會說出哪些字。\n⠀⠀\nPolymarket 開了一整排盤口：他講「H200」的機率 86.5%，講「中國」5 次以上 81%，講到「台灣」57%，講出「間諜」或「婚外情」也有 58.5%。不過整排加起來成交才 1 萬多美元。\n⠀⠀\n更扯的是，旁邊還有盤口在賭他今年會被爆出幾段婚外情。\n⠀⠀\n聽證還沒開，賭盤先開了，你押哪個字？",
  "comment": "",
  "reason": "預測市場＋黃仁勳，荒謬又有時效（12/3 前發）。",
  "score": 19,
@@ -17,7 +17,8 @@
   "status": "可發布",
   "updatedAt": "2026-11-30T12:00:00+08:00",
   "unconfirmed": [
-   "機率會隨時變動，發文前請再看一次"
+   "機率為 11/30 Polymarket 盤口價格，會隨時變動",
+   "「說出」指黃仁勳本人在聽證中講到該字"
   ],
   "crossChecked": true,
   "checkSources": [
@@ -32,6 +33,10 @@
   ]
  },
  "sources": [
+  {
+   "label": "Polymarket：What will Jensen Huang say during his Senate hearing?",
+   "url": "https://polymarket.com/"
+  },
   {
    "label": "Bitcoin.com：黃仁勳聽證前提及市場暴增",
    "url": "https://news.bitcoin.com/crypto-news/mention-markets-surge-ahead-of-jensen-huangs-senate-testimony/"
