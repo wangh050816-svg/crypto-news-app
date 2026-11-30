@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-01",
+ "slot": "晚間",
+ "domain": "資安",
+ "storyId": "address-poisoning",
+ "status": "待審",
+ "publishAt": "2026-12-01T17:30:00+08:00",
+ "createdAt": "2026-11-30T21:30:00+08:00",
+ "checkedAt": "2026-11-30T21:30:00+08:00",
+ "title": "轉帳前先測試 50 U，還是被騙走 5,000 萬美元",
+ "body": "⚠️ 轉帳前先測試了 50 U，最後還是被騙走 5,000 萬美元。\n⠀⠀\n去年 12 月，一位交易者先轉 50 USDT 測試，沒問題後，再從交易紀錄複製地址轉出 4,999 萬。結果那是駭客用 0.005 USDT 塞進紀錄的假地址，頭尾幾碼一模一樣。\n⠀⠀\n這招叫地址投毒，現在還天天有人中。我自己一律從地址簿貼，不從紀錄複製。",
+ "comment": "",
+ "reason": "資安實用文，和 iOS 警告（143 讚、223 分享）同類型；手法至今仍常見，讀者看完就能照做。",
+ "score": 21,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-30T21:30:00+08:00",
+  "unconfirmed": [
+   "案件發生在 2025/12/20，文中已寫「去年 12 月」"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "The Block：交易者遭地址投毒損失 5,000 萬美元",
+    "url": "https://www.theblock.co/news/ecosystems/2025-12-20-crypto-trader-loses-50-million-in-address-poisoning-attack-offers-1-million-bounty-for-return-383423"
+   },
+   {
+    "label": "Cointelegraph：複製錯地址損失 5,000 萬 USDT",
+    "url": "https://cointelegraph.com/news/address-poisoning-copy-paste-mistake-50m-usdt-loss"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "The Block：交易者遭地址投毒損失 5,000 萬美元",
+   "url": "https://www.theblock.co/news/ecosystems/2025-12-20-crypto-trader-loses-50-million-in-address-poisoning-attack-offers-1-million-bounty-for-return-383423"
+  },
+  {
+   "label": "Cointelegraph：複製錯地址損失 5,000 萬 USDT",
+   "url": "https://cointelegraph.com/news/address-poisoning-copy-paste-mistake-50m-usdt-loss"
+  },
+  {
+   "label": "CoinMarketCap：一小時內損失 5,000 萬",
+   "url": "https://coinmarketcap.com/academy/article/usdt-holder-loses-dollar50-million-in-one-hour-after-address-poisoning-scam"
+  }
+ ]
+}

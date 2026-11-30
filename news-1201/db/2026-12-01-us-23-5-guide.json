@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-01",
+ "slot": "晨間",
+ "domain": "美股",
+ "storyId": "us-23-5-guide",
+ "status": "待審",
+ "publishAt": "2026-12-01T08:30:00+08:00",
+ "createdAt": "2026-11-30T21:30:00+08:00",
+ "checkedAt": "2026-11-30T21:30:00+08:00",
+ "title": "下週一早上 10 點，台灣白天就能交易美股",
+ "body": "下週一早上 10 點，台灣白天就能交易美股了。\n⠀⠀\nNasdaq 預計 12/6（美東週日晚上）開放夜盤，換算台灣是週一到週五 10:00–17:00，台股還沒收盤，美股就開了。\n⠀⠀\n但夜盤只收限價單，掛單也少，市價單根本下不了。複委託要看券商，兆豐、富邦都在準備，不是每家當天就能用。\n⠀⠀\n我會先問自己的券商有沒有開，再決定要不要上班偷看美股 😅",
+ "comment": "",
+ "reason": "實用指南：跟台灣讀者作息直接相關、12/7 上線有時效，延續 iOS 警告那種「對大家有幫助」的路線。",
+ "score": 21,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-30T21:30:00+08:00",
+  "unconfirmed": [
+   "上線仍取決於 SIP 報價系統是否就緒，以交易所公告為準",
+   "各家台灣券商實際開通日未公布"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "Nasdaq：23/5 交易說明",
+    "url": "https://www.nasdaq.com/23-5-trading"
+   },
+   {
+    "label": "Nasdaq Trader：夜盤只收限價單（ETA2026-46）",
+    "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-46"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Nasdaq：23/5 交易說明",
+   "url": "https://www.nasdaq.com/23-5-trading"
+  },
+  {
+   "label": "Nasdaq Trader：夜盤只收限價單（ETA2026-46）",
+   "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-46"
+  },
+  {
+   "label": "工商時報：五大券商搶複委託夜盤",
+   "url": "https://www.ctee.com.tw/news/20261023700217-439901"
+  },
+  {
+   "label": "Yahoo股市：富邦拚首家、兆豐已開跑",
+   "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A123%E5%B0%8F%E6%99%82%E4%BA%A4%E6%98%93%E4%BE%86%E4%BA%86-%E5%8F%B0%E7%81%A3%E5%88%B8%E5%95%86%E6%90%B6%E5%8D%A1%E4%BD%8D-%E5%AF%8C%E9%82%A6%E6%8B%9A%E9%A6%96%E5%AE%B6-%E5%85%86%E8%B1%90%E5%B7%B2%E9%96%8B%E8%B7%91-033500972.html"
+  }
+ ]
+}
