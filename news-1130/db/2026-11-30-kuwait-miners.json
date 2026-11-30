@@ -1,0 +1,46 @@
+{
+ "date": "2026-11-30",
+ "slot": "主文",
+ "domain": "加密礦業",
+ "storyId": "kuwait-miners",
+ "status": "待審",
+ "publishAt": "2026-11-30T12:00:00+08:00",
+ "createdAt": "2026-11-30T12:00:00+08:00",
+ "checkedAt": "2026-11-30T12:00:00+08:00",
+ "title": "科威特抄家：5 間房子搜出 362 台礦機",
+ "body": "科威特警方衝進 5 間民宅，搜出 362 台比特幣礦機。\n⠀⠀\n科威特內政部說，一名科威特公民在 Sabah Al-Ahmad 的 5 處住宅偷偷挖礦，警方接到檢舉後查扣礦機、電腦和路由器，當事人也承認了。科威特 2023 年就全面禁止挖礦。\n⠀⠀\n有趣的是，今年 2 月才有一個挖礦案的被告被判無罪，法院認為現行法條不夠明確。\n⠀⠀\n挖礦挖到警察上門，這大概是最貴的一張電費帳單。",
+ "comment": "",
+ "reason": "抓包畫面感強、輕鬆好讀。",
+ "score": 19,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-30T12:00:00+08:00",
+  "unconfirmed": [],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "Times Kuwait：Sabah Al-Ahmad 查扣礦機",
+    "url": "https://timeskuwait.com/362-cryptocurrency-mining-devices-seized-from-five-homes-in-sabah-al-ahmad/"
+   },
+   {
+    "label": "Bitcoin.com：科威特住宅挖礦大掃蕩",
+    "url": "https://news.bitcoin.com/mining/kuwait-seizes-hundreds-of-bitcoin-miners-in-residential-mining-bust/"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Arab Times：5 間房子查扣 362 台礦機",
+   "url": "https://www.arabtimesonline.com/news/362-crypto-mining-devices-seized-from-five-homes-in-kuwaits-sabah-al-ahmad/"
+  },
+  {
+   "label": "Times Kuwait：Sabah Al-Ahmad 查扣礦機",
+   "url": "https://timeskuwait.com/362-cryptocurrency-mining-devices-seized-from-five-homes-in-sabah-al-ahmad/"
+  },
+  {
+   "label": "Bitcoin.com：科威特住宅挖礦大掃蕩",
+   "url": "https://news.bitcoin.com/mining/kuwait-seizes-hundreds-of-bitcoin-miners-in-residential-mining-bust/"
+  }
+ ]
+}

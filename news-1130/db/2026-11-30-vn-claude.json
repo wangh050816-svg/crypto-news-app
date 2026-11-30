@@ -1,0 +1,40 @@
+{
+ "date": "2026-11-30",
+ "slot": "主文",
+ "domain": "AI",
+ "storyId": "vn-claude",
+ "status": "待審",
+ "publishAt": "2026-11-30T12:00:00+08:00",
+ "createdAt": "2026-11-30T12:00:00+08:00",
+ "checkedAt": "2026-11-30T12:00:00+08:00",
+ "title": "越南新副業：七折賣 Claude 額度、出租 Mac mini",
+ "body": "越南最近流行一種副業：轉賣 AI 額度。\n⠀⠀\n據報導，越南社群上有人把 Claude 的 API 額度打七折出售，1,000 美元的額度賣 700。也有人出租裝好 Claude 的 Mac mini，客人多半是用不了 Claude 的中國用戶，月租約 100 美元起。\n⠀⠀\n但這違反服務條款，已經有賣家帳號被永久封鎖。\n⠀⠀\nAI 時代的新型代購，風險自負 😅",
+ "comment": "",
+ "reason": "新型灰色副業，好奇心強。",
+ "score": 19,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-11-30T12:00:00+08:00",
+  "unconfirmed": [
+   "折扣與租金來自社群貼文，未獨立證實"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "動區：越南興起 Claude 轉賣副業",
+    "url": "https://www.blocktempo.com/vietnam-mac-mini-rentals-resell-claude-credits-discount-chinese-bans/"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Unwire：越南 Claude 額度七折轉賣",
+   "url": "https://unwire.pro/2026/11/30/vietnam-claude-credits-resale-mac-mini/ai/"
+  },
+  {
+   "label": "動區：越南興起 Claude 轉賣副業",
+   "url": "https://www.blocktempo.com/vietnam-mac-mini-rentals-resell-claude-credits-discount-chinese-bans/"
+  }
+ ]
+}
