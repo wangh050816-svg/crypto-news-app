@@ -7,9 +7,9 @@
 // 尚無離婚申請報導 — Cybernews
 // 新台幣：163 萬 × 約 32.8 ≈ 5,350 萬元
 // 時間軸台灣時間：黃仁勳承認不忠、董事會調查 11/9；辭職 11/12（同 nvda-huang-update-1115.js）
-// 人物照：Jensen Huang Stanford 2026-04-30 010 (cropped)，攝影 Anderseidesvik，CC BY-SA 4.0（Wikimedia Commons），已去背、轉灰階
+// 人物照：Jensen Huang Stanford 2026-04-30 010 (cropped)，攝影 Anderseidesvik，CC BY-SA 4.0（Wikimedia Commons），已去背（彩色）
 const img=f=>'data:image/jpeg;base64,'+require('fs').readFileSync(__dirname+'/../assets/'+f).toString('base64');
-const face='data:image/png;base64,'+require('fs').readFileSync(__dirname+'/../assets/jensen-huang-stanford-2026-cutout.png').toString('base64');
+const face='data:image/png;base64,'+require('fs').readFileSync(__dirname+'/../assets/jensen-huang-stanford-2026-cutout-color.png').toString('base64');
 // NVDA 收盤 10/12–11/11（背景大線圖用）
 const month=[226.32,228.52,221.30,217.23,214.13,217.09,216.47,221.97,212.21,210.96,216.00,217.94,215.38,213.66,204.64,202.06,206.69,200.13,181.60,186.64,178.67,168.89,173.73,159.51];
 const spark=[202.06,206.69,200.13,181.60,186.64,178.67,168.89,173.73,159.51]; // 11/2–11/11 收盤＋盤後
