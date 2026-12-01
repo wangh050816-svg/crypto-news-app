@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-01",
+ "slot": "晚間",
+ "domain": "美股",
+ "storyId": "huang-hearing",
+ "status": "待審",
+ "publishAt": "2026-12-01T17:30:00+08:00",
+ "createdAt": "2026-12-01T10:30:00+08:00",
+ "checkedAt": "2026-12-01T10:30:00+08:00",
+ "title": "黃仁勳這週要被美國國會連問兩次",
+ "body": "黃仁勳這週要被美國國會連問兩次，第二次台灣人可以直接看直播。\n⠀⠀\n12/1 他先閉門接受眾議院委員會問話。12/3（四）台灣晚上 11 點，再上參議院銀行委員會公開聽證，他是唯一證人，主題是晶片出口管制。\n⠀⠀\n議員最想問的是：美國禁賣的 AI 晶片，到底有沒有流進中國。他上個月才因為婚外情對象被懷疑是中國間諜而辭職。\n⠀⠀\n週四晚上我會邊吃宵夜邊看，週五輝達概念股怎麼開，大概就看他怎麼答 🍜",
+ "comment": "📌 黃仁勳這週行程（台灣時間）\n12/1（二）眾議院閉門問話，不公開\n12/3（四）23:00 參議院銀行委員會公開聽證\n\n聽證名稱：Protecting America's AI Advantage: Oversight of U.S. Export Controls\n直播：banking.senate.gov",
+ "reason": "取代預測市場版本：改成實用預告（時間、怎麼看、跟台股的關係），本週最大人物事件。",
+ "score": 22,
+ "chart": "cards-4k/huang-hearing-1201-4k.png",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-12-01T10:30:00+08:00",
+  "unconfirmed": [
+   "12/1 閉門問話是哪幾個委員會，各家報導不一，文中只寫眾議院委員會",
+   "聽證長度未公布"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "The Hill：參院銀行委員會 12/3 聽證",
+    "url": "https://thehill.com/homenews/senate/6238064-nvidia-ceo-ai-hearing-december/"
+   },
+   {
+    "label": "Crypto Briefing：黃仁勳出席參院作證出口管制",
+    "url": "https://cryptobriefing.com/jensen-huang-senate-banking-testimony-export-controls/"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "The Hill：參院銀行委員會 12/3 聽證",
+   "url": "https://thehill.com/homenews/senate/6238064-nvidia-ceo-ai-hearing-december/"
+  },
+  {
+   "label": "Crypto Briefing：黃仁勳出席參院作證出口管制",
+   "url": "https://cryptobriefing.com/jensen-huang-senate-banking-testimony-export-controls/"
+  },
+  {
+   "label": "Axios：黃仁勳同意出席國會",
+   "url": "https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates"
+  },
+  {
+   "label": "Inc.：黃仁勳 12/1 眾議院閉門問話",
+   "url": "https://inc.com/melissa-angell/jensen-huang-testify-congress-nvidia-probe-china/91435429"
+  }
+ ]
+}
