@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-03",
+ "slot": "晚間",
+ "domain": "加密市場",
+ "storyId": "btc-crypto-scare-1203",
+ "status": "待審",
+ "publishAt": "2026-12-03T18:30:00+08:00",
+ "createdAt": "2026-12-03T17:55:00+08:00",
+ "checkedAt": "2026-12-03T17:55:00+08:00",
+ "title": "Cloudflare 執行長一句話，比特幣一個下午跌掉快 6,000 美元",
+ "body": "Cloudflare 執行長一句話，比特幣一個下午跌掉快 6,000 美元。\n⠀⠀\n他說收到一份不能公開的簡報，要大家「假設用 RSA 或橢圓曲線的系統都受影響」，而比特幣用的就是橢圓曲線。BTC 從 5.94 萬跌到 5.35 萬，一小時清算約 1.8 億美元。\n⠀⠀\n但目前沒證據顯示比特幣被破解，美國政府也說沒有立即威脅。\n⠀⠀\n被一份沒人看過的簡報嚇到賣在低點，才是我最怕的。",
+ "comment": "📌 今天發生什麼（台灣時間）\n12:00 BTC 約 5.94 萬\n13:00 Cloudflare 執行長發文後開始急跌，一小時清算約 1.8 億美元\n17:50 跌到 5.35 萬，跌破 11/21 低點\n\nAmazon、Anthropic、Apple、Google、微軟、OpenAI 等 8 家公司同時呼籲改用抗量子加密，但目前沒有比特幣被攻破的案例。",
+ "reason": "今天最大行情，有人物（Cloudflare CEO、馬斯克）、有恐慌、有讀者切身的問題「我的比特幣安全嗎」。",
+ "score": 24,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-12-03T17:55:00+08:00",
+  "unconfirmed": [
+   "簡報內容未公開",
+   "時間軸 13:00 為 K 線急跌開始時間，Prince 發文確切時間未查到原文",
+   "價格仍在變動，發文前重抓"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "The Defiant：Cloudflare CEO 示警 RSA 與橢圓曲線",
+    "url": "https://thedefiant.io/news/security/cloudflare-ceo-flags-rsa-and-elliptic-curve-risks"
+   },
+   {
+    "label": "Cryptopolitan：Cloudflare CEO 收到不公開簡報",
+    "url": "https://www.cryptopolitan.com/cloudflare-ceo-post-quantum-encryption-warning-bitcoin/"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "The Defiant：Cloudflare CEO 示警 RSA 與橢圓曲線",
+   "url": "https://thedefiant.io/news/security/cloudflare-ceo-flags-rsa-and-elliptic-curve-risks"
+  },
+  {
+   "label": "Cryptopolitan：Cloudflare CEO 收到不公開簡報",
+   "url": "https://www.cryptopolitan.com/cloudflare-ceo-post-quantum-encryption-warning-bitcoin/"
+  },
+  {
+   "label": "Forbes：比特幣恐慌、八大科技公司推抗量子加密",
+   "url": "https://www.forbes.com/sites/digital-assets/2026/12/03/significant-threat-panic-suddenly-sweeps-bitcoin-and-crypto-as-elon-musk-issues-very-important-nsa-update-warning/"
+  },
+  {
+   "label": "Investing.com：比特幣一度失守 5.6 萬、一小時清算 1.79 億",
+   "url": "https://hk.investing.com/news/cryptocurrency-news/article-1788321"
+  },
+  {
+   "label": "Binance 現貨 BTCUSDT（12/3 17:50 抓取）",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ]
+}
