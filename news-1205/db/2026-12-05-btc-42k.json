@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-05",
+ "slot": "晨間",
+ "domain": "加密市場",
+ "storyId": "btc-42k-1205",
+ "status": "待審",
+ "publishAt": "2026-12-05T08:30:00+08:00",
+ "createdAt": "2026-12-05T07:40:00+08:00",
+ "checkedAt": "2026-12-05T07:40:00+08:00",
+ "title": "比特幣三天跌掉快 3 成，一度跌到 42,000",
+ "body": "比特幣三天跌掉快 3 成，今早一度跌到 42,000。\n⠀⠀\n12/3 中午還有 5.9 萬。先是 Cloudflare 執行長說「假設 RSA、橢圓曲線都受影響」，接著美國國安局也要大家加快換加密。ETF 週四流出 7.16 億美元，價格回到 2024 年 2 月的水準。\n⠀⠀\n目前沒有比特幣被破解的案例，跌掉的是信心，不是程式碼。\n⠀⠀\n今天我只做一件事：把槓桿關掉，等冷靜。",
+ "comment": "📌 這三天（台灣時間）\n12/3 12:00　約 59,400\n12/3 18:00　52,800，跌破 11/21 低點\n12/5 02:00　跌破 49,000\n12/5 07:00　最低 42,000（幣安），2024 年 2 月以來最低\n\nETH 同期最低 1,300、SOL 最低 52。",
+ "reason": "延續 12/3 暴跌文的後續，破 4.5 萬是今天最大事件；結尾給讀者能照做的動作。",
+ "score": 24,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-12-05T07:40:00+08:00",
+  "unconfirmed": [
+   "國安局指引沒點名 RSA 或橢圓曲線",
+   "價格仍在變動，發文前重抓",
+   "各家清算總額估算 10～24 億美元差距大，文中不寫"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "TokenPost：BTC 跌破 43,000、日內跌 16.07%",
+    "url": "https://www.tokenpost.com/news/investing/68914"
+   },
+   {
+    "label": "PANews：BTC 跌破 43,000（OKX 數據）",
+    "url": "https://panews.io/articles/01a24350-0f87-74c8-ba36-abcf6b4a7d36"
+   },
+   {
+    "label": "Yahoo Finance：國安局呼籲加速轉換抗量子加密",
+    "url": "https://finance.yahoo.com/markets/crypto/article/bitcoin-breaks-below-50000-as-quantum-computing-fears-test-investor-confidence-181247104.html"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "TokenPost：BTC 跌破 43,000、日內跌 16.07%",
+   "url": "https://www.tokenpost.com/news/investing/68914"
+  },
+  {
+   "label": "PANews：BTC 跌破 43,000（OKX 數據）",
+   "url": "https://panews.io/articles/01a24350-0f87-74c8-ba36-abcf6b4a7d36"
+  },
+  {
+   "label": "Yahoo Finance：國安局呼籲加速轉換抗量子加密",
+   "url": "https://finance.yahoo.com/markets/crypto/article/bitcoin-breaks-below-50000-as-quantum-computing-fears-test-investor-confidence-181247104.html"
+  },
+  {
+   "label": "區塊周刊：ETF 單日淨流出 7.156 億美元",
+   "url": "https://blockweeks.com/hq/350331"
+  },
+  {
+   "label": "Binance BTCUSDT（12/5 07:00 低點 42,000；上次低於此價為 2024/2/1）",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ]
+}
