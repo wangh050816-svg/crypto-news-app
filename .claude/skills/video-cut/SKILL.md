@@ -15,6 +15,7 @@ description: 把一支教學錄影（例如 TradingView 畫圖講解）剪成精
    `curl -L -o shorts/src/<名稱>.mp4 "https://drive.usercontent.google.com/download?id=<檔案ID>&export=download&confirm=t"` 下載。
    使用者給好幾段影片要合併時：build.py 只吃一個 SRC，先用 ffmpeg concat 把它們接成一支（全部轉 30fps），project 檔裡記下每段的起點（例如 `B = 172.6`），段落時間寫成 `B + 秒數`。兩個連結可能是同一個檔案，下載後用 `cmp` 比對。
 2. 轉逐字稿：`pip install faster-whisper`，用 `medium` 模型、`language="zh"`、`word_timestamps=True`。
+   逐字稿有空白的地方不要以為沒講話：先用 RMS 看有沒有聲音，有聲音卻沒字就關掉 `initial_prompt`、`condition_on_previous_text=False` 單獨重轉那一段（ama-1204 的量子鋪陳就是這樣救回來的；有 initial_prompt 時 Whisper 還會把提示詞原樣吐出來當幻覺）。
    faster-whisper 的 `av` 版本可能不相容，要先用 ffmpeg 轉成 16k 的 wav，再把 numpy 陣列傳進去，不要直接傳檔名。
 3. 抽幾格畫面（ffmpeg `tile`）看圖表區在哪裡，決定 `CROP` / `CROP_LANDSCAPE`，寬高都要是偶數。每支錄影的版面可能不同（例如上方多了瀏覽器網址列），要用全解析度畫格加格線重新量。
 4. 挑段落寫進 `CLIPS`：先放一句鉤子，再照章節排。鉤子要短（約 3 秒、一句話），挑最有張力或最有動作的那句（例如「跌破中樞，可以進場做空」「你是抄在半山腰」），不要拿一大段解釋當開頭；用過的那句正文就不要再出現。每段寫 `s`、`e`（原片秒數，程式會自動對齊到最安靜的地方）、`chapter`、`caps`（字幕時間＋文字）、`zoom`（起始倍率、結束倍率、中心點 x、y 比例），以及可選的 `boom`（衝擊音效＋白閃）和 `punch`（快速推鏡）。
@@ -26,7 +27,7 @@ description: 把一支教學錄影（例如 TradingView 畫圖講解）剪成精
 - `LAYOUT = 'landscape'`：1920×1080，給 YouTube 用。不設就是直式 1080×1920（Shorts / Reels）。
 - `CAPTION_STYLE = 'plain'`：普通白色字幕（使用者偏好）。不設就是大字跳動、關鍵字變黃。
 - 長度：成品（含片尾）大約 1 分鐘就好，不是重點的都刪掉；原片內容多時只留鉤子＋各章最核心的一兩句，片尾縮到 9 秒（`dur=9, step=1.0, fade=.9, out=2.2`）。
-- `SPEED`：一般 1.0；需要濃縮到 1 分鐘時可以 1.1 左右「稍微加速」（chan-buy3 用 1.12，使用者接受）。
+- `SPEED`：一般 1.0；需要濃縮時最多 1.05～1.12（chan-buy3 1.12 可以；ama-1204 1.15 被嫌太快，改 1.05）。開頭鉤子要自然語速，不要再加 `squeeze=.15`；換主題時要有一句承接（例如「暴量的跌破」接到量子），不要硬切。
 - `DECLICK = True`（最重要）：去掉滑鼠點擊、滾輪、打字聲。偵測用 6–12kHz：突然暴增超過 ±30ms 中位數 4 倍、6ms 內結束；間隔 <15ms 的規律脈衝串是人聲的聲帶脈衝，要跳過。只壓 2kHz 以上（-35dB，峰值前 4ms 到後 7ms），2kHz 以下不動，所以不傷人聲。降噪前清 3 次、降噪後再清 2 次。驗收：用同一個偵測器掃成品，剩下的峰值要跟人聲的高頻差不多。不要用 LPC 補洞（會吃掉人聲），也不要用 ffmpeg adeclick（對滑鼠聲沒用）。驗收時只看「沒在講話的地方」（0–1.5kHz 很安靜）還有沒有偵測到點擊，要是 0；講話很大聲時偵測到的多半是人聲每 7–8ms 一次的聲帶脈衝，不是滑鼠。
 - `MUSIC_VOL = 0`：使用者不要背景音樂。
 - `DENOISE = True`、`HATS = 0`：人聲要降噪（RNNoise＋FFT 降噪，模型自動下載），背景音樂不要用白噪音做的鈸聲。
