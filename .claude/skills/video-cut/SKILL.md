@@ -13,6 +13,7 @@ description: 把一支教學錄影（例如 TradingView 畫圖講解）剪成精
 ## 流程
 1. 拿到影片：檔案超過 30MB 不能直接附加，請使用者給 Google Drive 分享連結。用
    `curl -L -o shorts/src/<名稱>.mp4 "https://drive.usercontent.google.com/download?id=<檔案ID>&export=download&confirm=t"` 下載。
+   使用者給好幾段影片要合併時：build.py 只吃一個 SRC，先用 ffmpeg concat 把它們接成一支（全部轉 30fps），project 檔裡記下每段的起點（例如 `B = 172.6`），段落時間寫成 `B + 秒數`。兩個連結可能是同一個檔案，下載後用 `cmp` 比對。
 2. 轉逐字稿：`pip install faster-whisper`，用 `medium` 模型、`language="zh"`、`word_timestamps=True`。
    faster-whisper 的 `av` 版本可能不相容，要先用 ffmpeg 轉成 16k 的 wav，再把 numpy 陣列傳進去，不要直接傳檔名。
 3. 抽幾格畫面（ffmpeg `tile`）看圖表區在哪裡，決定 `CROP` / `CROP_LANDSCAPE`，寬高都要是偶數。每支錄影的版面可能不同（例如上方多了瀏覽器網址列），要用全解析度畫格加格線重新量。
@@ -49,4 +50,5 @@ description: 把一支教學錄影（例如 TradingView 畫圖講解）剪成精
   - 開頭鉤子不會顯示 MARKS / KEYS（鉤子的聲音常取自後面的段落，時間會重疊）。
   - `CHAPTER_INTRO = True`：每章開始時標題先在中間浮現約 1 秒，再交給左上角，聲音不停。
 - 片尾文字可以用 `{discord}` 插入 `ICONS` 裡的圖示（`shorts/assets/discord.png`）。
+- 實盤分析片（畫面會一直平移）用 `KEYS` 重點卡標價位，不用 `MARKS` 畫線。
 - 片尾加 `FOOTER = '教學分享・非投資建議'`。不推薦特定幣種，也不保證報酬。
