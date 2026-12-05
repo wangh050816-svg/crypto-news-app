@@ -79,7 +79,7 @@ KEYS = [
 ]
 
 END_CARD = dict(dur=9, step=1.0, badge=270, fade=.9, out=2.2, boom=False, kwcolor=(232, 186, 110), lines=[
-    ('4萬9，守得住嗎？', 84),
+    ('4萬6～4萬9，撐得住嗎？', 84),
     ('完整分析　看 [分析區直播回放]', 66),
     ('[纏道漫長]　{discord} Discord 見', 52),
 ])
