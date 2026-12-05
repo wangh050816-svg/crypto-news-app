@@ -56,7 +56,7 @@ description: 把一支教學錄影（例如 TradingView 畫圖講解）剪成精
 - 片尾加 `FOOTER = '教學分享・非投資建議'`。不推薦特定幣種，也不保證報酬。
 
 ## 迷因影片（人物旁邊浮現標籤）
-- `python3 shorts/meme_label.py shorts/projects/<名稱>.py`，格式照 `projects/meme-1205.py`：`LABELS` 每個鏡頭一筆（`t0`、`t1`、`text`、`at` 標籤中心、`arrow` 箭頭指向頭、`size`）。
+- `python3 shorts/meme_label.py shorts/projects/<名稱>.py`，格式照 `projects/meme-1205.py`：`LABELS` 每個鏡頭一筆（`t0`、`t1`、`text`、`at` 標籤中心、`size`；`arrow` 可選，使用者預設不要箭頭）。
 - 只有那個人物出現的鏡頭才放標籤：用相鄰畫格灰階差異 >18 抓換鏡頭時間，`t0`/`t1` 就是鏡頭的起訖，鏡頭一切走標籤就消失。
 - 位置放在人物旁邊的空白處（例如白枕頭），每個鏡頭抽全解析度畫格加格線量；輸出後抽每個鏡頭的頭尾確認。
 

@@ -1,6 +1,6 @@
 # 用法：python3 shorts/meme_label.py shorts/projects/<名稱>.py
 # 迷因影片：只在指定的鏡頭裡，在人物旁邊浮現一個標籤（例如把病床上的男生標成「BTC」），鏡頭一切走標籤就消失。
-# 設定檔：SRC、OUT、LABELS = [dict(t0, t1, text, at=(x, y) 標籤中心, arrow=(x, y) 箭頭指向的位置, size)]
+# 設定檔：SRC、LABELS = [dict(t0, t1, text, at=(x, y) 標籤中心, size, arrow=(x, y) 可選：箭頭指向的位置)]
 import sys, os, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
