@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-07",
+ "slot": "主文",
+ "domain": "加密市場",
+ "storyId": "liquidation-week",
+ "status": "待審",
+ "publishAt": "2026-12-07T11:00:00+08:00",
+ "createdAt": "2026-12-07T11:00:00+08:00",
+ "checkedAt": "2026-12-07T11:00:00+08:00",
+ "title": "一天清算超過 35 億美元",
+ "body": "一天之內，超過 35 億美元的槓桿被強制平倉。\n⠀⠀\n12/4 比特幣從 5 萬多一路跌到 4.2 萬，被清掉的大多是做多的人。現貨 ETF 這週也流出 18 億美元，是史上第二多的一週。\n⠀⠀\n這週賺最多的，可能是什麼都沒做的人。",
+ "comment": "",
+ "reason": "暴跌後續，有「誰賠了」的切角；結尾吐槽。",
+ "score": 22,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-12-07T11:00:00+08:00",
+  "unconfirmed": [
+   "清算總額各家 35.5～39.1 億，文中寫「超過 35 億」",
+   "ETF 週流出 18 億引自 Farside，未直接核對原始表"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "Crypto Times：BTC 跌 17% 至 4.3 萬、清算 37.9 億",
+    "url": "https://www.cryptotimes.io/2026/12/05/bitcoin-price-crash-btc-plunges-17-to-43k-as-quantum-panic-3-79b-liquidations-hit/"
+   },
+   {
+    "label": "FinScans：BTC 跌至 41,980、清算 39.1 億",
+    "url": "https://finscans.com/news/2026/12/05/bitcoin-crashes-to-41980-as-391-billion-in-liquidations-hit"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "Crypto Times：BTC 跌 17% 至 4.3 萬、清算 37.9 億",
+   "url": "https://www.cryptotimes.io/2026/12/05/bitcoin-price-crash-btc-plunges-17-to-43k-as-quantum-panic-3-79b-liquidations-hit/"
+  },
+  {
+   "label": "FinScans：BTC 跌至 41,980、清算 39.1 億",
+   "url": "https://finscans.com/news/2026/12/05/bitcoin-crashes-to-41980-as-391-billion-in-liquidations-hit"
+  },
+  {
+   "label": "CTOL：ETF 週流出 18 億、史上第二大（Farside）",
+   "url": "https://www.ctol.digital/news/bitcoin-crash-december-2026-liquidations-quantum-security-institutional-risk/"
+  }
+ ]
+}

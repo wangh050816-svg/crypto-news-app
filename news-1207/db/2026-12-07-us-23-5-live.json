@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-07",
+ "slot": "主文",
+ "domain": "美股",
+ "storyId": "us-23-5-live",
+ "status": "待審",
+ "publishAt": "2026-12-07T11:00:00+08:00",
+ "createdAt": "2026-12-07T11:00:00+08:00",
+ "checkedAt": "2026-12-07T11:00:00+08:00",
+ "title": "美股今天早上 10 點正式開夜盤了",
+ "body": "美股今天早上 10 點正式開夜盤了。\n⠀⠀\n但要注意：夜盤只收限價單，掛單也少。過去夜間交易的價差，平均是白天的 3 倍，一張大單就能把價格推歪。\n⠀⠀\n上班偷看可以，下單記得掛限價 😅",
+ "comment": "",
+ "reason": "12/1 那篇的後續，今天實際上線、讀者馬上用得到。",
+ "score": 22,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-12-07T11:00:00+08:00",
+  "unconfirmed": [
+   "3 倍價差是上線前的夜間交易數據"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "CNBC：美國交易所開始 23/5 交易",
+    "url": "https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html"
+   },
+   {
+    "label": "Yahoo Finance：23/5 上線但夜盤流動性仍受擔憂（Citadel 價差 3.1 倍）",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/23-5-trading-arrives-nasdaq-233700313.html"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "CNBC：美國交易所開始 23/5 交易",
+   "url": "https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html"
+  },
+  {
+   "label": "Yahoo Finance：23/5 上線但夜盤流動性仍受擔憂（Citadel 價差 3.1 倍）",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/23-5-trading-arrives-nasdaq-233700313.html"
+  }
+ ]
+}

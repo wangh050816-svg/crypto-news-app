@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-07",
+ "slot": "主文",
+ "domain": "資安",
+ "storyId": "quantum-scam",
+ "status": "待審",
+ "publishAt": "2026-12-07T11:00:00+08:00",
+ "createdAt": "2026-12-07T11:00:00+08:00",
+ "checkedAt": "2026-12-07T11:00:00+08:00",
+ "title": "⚠️ 接下來一定會有人傳訊息叫你「把幣轉到抗量子錢包」",
+ "body": "⚠️ 接下來一定會有人傳訊息，叫你「把幣轉到抗量子錢包」。\n⠀⠀\n幣安已經提醒：它不會叫你轉到「量子安全錢包」，不會叫你點外部連結升級加密，也不會跟你要助記詞或 API。\n⠀⠀\n比特幣現在根本還沒有抗量子地址可以轉。叫你轉的，都是騙子。",
+ "comment": "",
+ "reason": "實用資安文，和 iOS 警告同類；暴跌後的恐慌正是詐騙最好下手的時候。",
+ "score": 22,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-12-07T11:00:00+08:00",
+  "unconfirmed": [
+   "幣安公告確切日期未確認"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "crypto.news：幣安稱加密貨幣沒有立即的量子威脅",
+    "url": "https://crypto.news/binance-says-crypto-faces-no-immediate-quantum-threat/"
+   },
+   {
+    "label": "HokaNews：幣安加速抗量子升級、提醒假遷移詐騙",
+    "url": "https://www.hokanews.com/2026/12/binance-accelerates-post-quantum.html"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "crypto.news：幣安稱加密貨幣沒有立即的量子威脅",
+   "url": "https://crypto.news/binance-says-crypto-faces-no-immediate-quantum-threat/"
+  },
+  {
+   "label": "HokaNews：幣安加速抗量子升級、提醒假遷移詐騙",
+   "url": "https://www.hokanews.com/2026/12/binance-accelerates-post-quantum.html"
+  },
+  {
+   "label": "Crypto Times：幣安把 150 億美元 BTC 移到新冷錢包",
+   "url": "https://www.cryptotimes.io/2026/12/07/binance-moves-15-billion-in-bitcoin-to-cold-wallets-under-post-quantum-plan/"
+  }
+ ]
+}
