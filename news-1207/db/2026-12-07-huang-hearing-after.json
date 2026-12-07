@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-07",
+ "slot": "主文",
+ "domain": "美股",
+ "storyId": "huang-hearing-after",
+ "status": "待審",
+ "publishAt": "2026-12-07T12:00:00+08:00",
+ "createdAt": "2026-12-07T12:00:00+08:00",
+ "checkedAt": "2026-12-07T12:00:00+08:00",
+ "title": "黃仁勳在國會承認了兩件事，輝達隔天跌了快 8%",
+ "body": "黃仁勳在國會承認了兩件事，輝達隔天跌了快 8%。\n⠀⠀\n第一，婚外情沒有先跟董事會報告。第二，裝了輝達晶片的電腦，確實有被走私到中國。他說會加強配合出口管制、增設合規團隊。\n⠀⠀\n聽證當天股價只小跌，市場是睡一覺才反應過來的。",
+ "comment": "",
+ "reason": "接 12/1 預告的後續；有人物、有承認、有股價反應。",
+ "score": 22,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-12-07T12:00:00+08:00",
+  "unconfirmed": [
+   "週五下跌也有 Semafor 報導輝達可能延後交 10-Q 的影響，文中只寫時間先後"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "CBS News：黃仁勳聽證不順，輝達週五收跌近 8%",
+    "url": "https://www.cbsnews.com/news/jensen-huang-senate-hearing-nvidia-china-megaspeed/"
+   },
+   {
+    "label": "NBC News：參議員質詢 AI 晶片流向中國",
+    "url": "https://www.nbcnews.com/politics/trump-administration/live-blog/trump-nvidia-jensen-huang-congress-ai-china-live-updates-rcna612436"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "CBS News：黃仁勳聽證不順，輝達週五收跌近 8%",
+   "url": "https://www.cbsnews.com/news/jensen-huang-senate-hearing-nvidia-china-megaspeed/"
+  },
+  {
+   "label": "NBC News：參議員質詢 AI 晶片流向中國",
+   "url": "https://www.nbcnews.com/politics/trump-administration/live-blog/trump-nvidia-jensen-huang-congress-ai-china-live-updates-rcna612436"
+  },
+  {
+   "label": "Yahoo Finance：黃仁勳被質詢後輝達下跌",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-stock-falls-jensen-huang-120706225.html"
+  }
+ ]
+}

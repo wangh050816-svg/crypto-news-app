@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-07",
+ "slot": "主文",
+ "domain": "美股",
+ "storyId": "nfp-hike",
+ "status": "待審",
+ "publishAt": "2026-12-07T12:00:00+08:00",
+ "createdAt": "2026-12-07T12:00:00+08:00",
+ "checkedAt": "2026-12-07T12:00:00+08:00",
+ "title": "美國 11 月少了 6,000 個工作，Fed 還是可能升息",
+ "body": "美國 11 月少了 6,000 個工作，Fed 下週還是很可能升息。\n⠀⠀\n非農原本預期增加約 9 萬，結果是負的。但失業率反而從 4.1% 降到 4.0%，是 2024 年 5 月以來最低。\n⠀⠀\n市場現在押 12/10 凌晨 3 點升息一碼的機率超過 9 成。工作變少還要升息，這次 Fed 怕的是通膨。",
+ "comment": "",
+ "reason": "反直覺：數據變差但仍升息；連到下週 FOMC，讀者用得到時間。",
+ "score": 22,
+ "chart": "",
+ "verify": {
+  "status": "可發布",
+  "updatedAt": "2026-12-07T12:00:00+08:00",
+  "unconfirmed": [
+   "「Fed 怕的是通膨」是解讀",
+   "FedWatch 機率各家 94～99%，文中寫「超過 9 成」",
+   "建議發前到 BLS 原表再核一次 -6,000 與 4.0%"
+  ],
+  "crossChecked": true,
+  "checkSources": [
+   {
+    "label": "CNBC：11 月非農預期",
+    "url": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html"
+   },
+   {
+    "label": "Babypips：11 月非農減少 6,000",
+    "url": "https://www.babypips.com/news/headline-us-jobs-report-november-2026-payrolls-fall-6000-fed"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "CNBC：11 月非農預期",
+   "url": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html"
+  },
+  {
+   "label": "Babypips：11 月非農減少 6,000",
+   "url": "https://www.babypips.com/news/headline-us-jobs-report-november-2026-payrolls-fall-6000-fed"
+  },
+  {
+   "label": "Babypips：非農轉負，升息仍幾乎確定（FedWatch 95.6%）",
+   "url": "https://www.babypips.com/news/headline-us-payrolls-fell-fed-rate-hike-locked-in-2026-12-07"
+  }
+ ]
+}
