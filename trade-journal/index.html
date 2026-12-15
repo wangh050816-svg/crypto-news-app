@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交易復盤本</title>
+<meta name="claude:search" content="一本交易復盤記事本：每一筆交易寫下文字、貼上K線截圖，按一下就由 Claude 整理成進場理由、做對做錯與教訓。上方黑色資訊列顯示筆數、勝率與累計盈虧，下方是可搜尋、可依標籤篩選的復盤清單，還能一鍵產生整體回顧。也可稱為交易日誌、trading journal、復盤筆記。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0a0a0a,#f1f1f1);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#181818);--red:#e4002b;--green:light-dark(#00874d,#2fd08a);--loss:light-dark(#d1002a,#ff4d6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:#0a0a0a;color:#fff;border-top:8px solid var(--red);padding-block:28px 24px}
+header .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:800 clamp(34px,5vw,52px)/1.05 "Archivo","Noto Sans TC",sans-serif;font-stretch:112%;margin:0;letter-spacing:-.01em}
+header p{margin:6px 0 0;color:#bdbdbd;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;border-top:1px solid #333}
+.stat{padding:14px 12px 0 0}
+.stat b{display:block;font:800 clamp(26px,4vw,44px)/1.05 "Archivo",sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{color:#a8a8a8;font-size:14px}
+.pos{color:var(--green)}.neg{color:var(--loss)}
+header .pos{color:#2fd08a}header .neg{color:#ff4d6a}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button,.btn{font:600 15px/1 "Archivo","Noto Sans TC",sans-serif;min-height:44px;padding:0 16px;border-radius:0;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.dark{background:var(--ink);color:var(--bg)}
+header button{border-color:#fff;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.card:focus-visible,.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,textarea,select{font:16px/1.5 "Archivo","Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:0;padding:10px 12px;width:100%;min-height:44px}
+textarea{resize:vertical;min-height:150px}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+main{padding-block:28px 64px}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+h2{font:800 22px/1.2 "Archivo","Noto Sans TC",sans-serif;font-stretch:112%;margin:0 0 14px;padding-top:10px;border-top:4px solid var(--ink)}
+.composer{position:sticky;top:16px}
+@media(max-width:900px){.composer{position:static}}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.seg{display:flex;border:1.5px solid var(--line)}
+.seg button{flex:1;border:0;min-height:41px;padding:0 6px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.drop{border:2px dashed var(--line);padding:14px;text-align:center;color:var(--mute);font-size:14px;margin:10px 0;cursor:pointer}
+.drop.on{border-color:var(--red);color:var(--ink)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.thumbs figure{margin:0;position:relative;width:84px;height:64px;background:var(--soft)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:2px;right:2px;min-height:26px;width:26px;padding:0;background:#000c;color:#fff;border:0;font-size:14px}
+.thumbs .up{position:absolute;inset:0;display:grid;place-items:center;background:#000a;color:#fff;font-size:12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar input{flex:1 1 200px;width:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{font:500 14px/1 "Noto Sans TC",sans-serif;min-height:34px;padding:0 12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:0;border-top:1px solid var(--line)}
+.card{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;text-align:start;color:inherit;font:inherit;width:100%;border-left:0;border-right:0;border-top:0;min-height:auto}
+.card:hover{background:var(--soft)}
+.card .d{font:800 15px/1.2 "Archivo",sans-serif;font-variant-numeric:tabular-nums}
+.card .d small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.card h3{margin:0 0 4px;font:700 17px/1.35 "Noto Sans TC",sans-serif}
+.card p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .r{text-align:end;font:800 18px/1.2 "Archivo",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card .r small{display:block;font:400 13px/1.4 "Noto Sans TC",sans-serif;color:var(--mute)}
+.card img{width:72px;height:48px;object-fit:cover;display:block;margin-top:6px;background:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font-size:13px;padding:1px 8px;background:var(--soft);color:var(--ink)}
+.tag.raw{color:var(--red);background:transparent;border:1px solid var(--red)}
+.empty{padding:48px 20px;text-align:center;border:2px solid var(--ink)}
+.empty b{display:block;font:800 26px/1.2 "Archivo","Noto Sans TC",sans-serif;font-stretch:112%;margin-bottom:8px}
+.empty p{color:var(--mute);margin:0 auto;max-width:44ch}
+dialog{border:0;padding:0;width:min(860px,100vw - 24px);max-height:calc(100vh - 24px);background:var(--bg);color:var(--ink);border-top:8px solid var(--red)}
+dialog::backdrop{background:#000b}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:20px 20px 0}
+.dh h2{border:0;padding:0;margin:0;font-size:clamp(22px,3vw,30px)}
+.db{padding:16px 20px 24px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:15px;margin-bottom:14px}
+.meta b{color:var(--ink)}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:16px}
+.gal img{height:220px;max-width:none;scroll-snap-align:start;cursor:zoom-in;background:var(--soft)}
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+@media(max-width:640px){.sec{grid-template-columns:minmax(0,1fr)}}
+.sec h4{margin:0 0 6px;font:700 15px/1.3 "Noto Sans TC",sans-serif;padding-top:8px;border-top:2px solid var(--ink)}
+.sec h4.bad{border-color:var(--red);color:var(--red)}
+.sec h4.good{border-color:var(--green);color:var(--green)}
+.sec ul{margin:0;padding-left:1.2em}.sec li{margin:2px 0}
+.sec p{margin:0}
+.lead{font-size:18px;line-height:1.55;margin:0 0 16px;padding:12px 14px;background:var(--soft)}
+.raw{white-space:pre-wrap;font-size:15px;color:var(--ink);background:var(--soft);padding:12px 14px;margin-top:8px}
+details summary{cursor:pointer;color:var(--mute);margin-top:18px;min-height:32px}
+.ef{display:grid;gap:10px}
+.ef textarea{min-height:90px}
+.zoom{position:fixed;inset:0;background:#000e;display:none;place-items:center;z-index:9;cursor:zoom-out;padding:12px}
+.zoom.on{display:grid}.zoom img{max-width:100%;max-height:100%}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;display:none;gap:12px;align-items:center;z-index:10;max-width:calc(100vw - 32px)}
+.toast.on{display:flex}.toast button{color:var(--bg);border-color:var(--bg);min-height:36px}
+.busy{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.busy{animation:none}}
+.ins h4{margin-top:4px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>交易復盤本</h1><p>每筆交易留下文字和截圖，Claude 幫你整理成可以回頭看的教訓。</p></div>
+    <button id="insBtn" type="button">整體回顧</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sN">0</b><span>筆復盤</span></div>
+    <div class="stat"><b id="sW">–</b><span>勝率</span></div>
+    <div class="stat"><b id="sP">–</b><span>累計盈虧 (U)</span></div>
+    <div class="stat"><b id="sM">–</b><span>本月盈虧 (U)</span></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+  <section class="composer" aria-labelledby="newH">
+    <h2 id="newH">新增一筆復盤</h2>
+    <div class="row">
+      <div><label for="fDate">日期</label><input id="fDate" type="date"></div>
+      <div><label for="fSym">幣種</label><input id="fSym" placeholder="BTC" autocomplete="off"></div>
+      <div><label for="fPnl">盈虧 U</label><input id="fPnl" type="number" step="any" inputmode="decimal" placeholder="-120"></div>
+    </div>
+    <label>方向</label>
+    <div class="seg" id="fDir" role="group" aria-label="方向">
+      <button type="button" data-v="long" aria-pressed="false">做多</button>
+      <button type="button" data-v="short" aria-pressed="false">做空</button>
+      <button type="button" data-v="" aria-pressed="true">不填</button>
+    </div>
+    <div style="margin-top:10px"><label for="fText">想到什麼就寫什麼</label>
+    <textarea id="fText" placeholder="為什麼進場、在哪裡出場、當下的心情、事後覺得哪裡不對……隨便寫，整理交給 Claude。截圖可以直接貼上 (Ctrl/⌘+V)。"></textarea></div>
+    <div class="drop" id="drop" tabindex="0" role="button">拖曳、貼上或點這裡加入截圖</div>
+    <input id="fFile" type="file" accept="image/*" multiple hidden>
+    <div class="thumbs" id="fThumbs"></div>
+    <div class="acts">
+      <button class="pri" id="saveAi" type="button">儲存並讓 Claude 整理</button>
+      <button id="save" type="button">只儲存</button>
+    </div>
+    <p class="hint" id="fHint">草稿會自動留在這台裝置上，直到你儲存。</p>
+  </section>
+
+  <section aria-labelledby="listH">
+    <h2 id="listH">復盤紀錄</h2>
+    <div class="bar">
+      <input id="q" type="search" placeholder="搜尋幣種、內容、教訓…" aria-label="搜尋">
+      <select id="sort" aria-label="排序" style="width:auto"><option value="new">最新在前</option><option value="old">最舊在前</option><option value="win">賺最多</option><option value="loss">虧最多</option></select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="list" id="list"><div class="empty"><b>讀取中…</b><p>正在載入你的復盤。</p></div></div>
+  </section>
+</div></main>
+
+<dialog id="dlg" aria-labelledby="dT"><div class="dh"><h2 id="dT"></h2><button type="button" id="dX" aria-label="關閉">關閉</button></div><div class="db" id="dB"></div></dialog>
+<dialog id="ins" aria-labelledby="iT"><div class="dh"><h2 id="iT">整體回顧</h2><button type="button" id="iX" aria-label="關閉">關閉</button></div><div class="db" id="iB"></div></dialog>
+<div class="zoom" id="zoom"><img alt="放大的截圖" id="zImg"></div>
+<div class="toast" id="toast" role="status"><span id="tMsg"></span><button type="button" id="tBtn" hidden>復原</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=n=>n==null||isNaN(n)?'–':(n>0?'+':'')+Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const cls=n=>n>0?'pos':n<0?'neg':'';
+const DIR={long:'做多',short:'做空'};
+const RES={win:'獲利',loss:'虧損',be:'打平'};
+const safeUrl=u=>typeof u==='string'&&(u.startsWith('/_blob/')||u.startsWith('https://'))?u:'';
+const imgUrl=im=>safeUrl(im?.url)||(im?.id?'/_blob/'+encodeURIComponent(im.id):'');
+
+let db=null,assets=null,sample=null,canImg=false;
+let entries=[],loaded=false,filt={res:'',tag:''},openId=null,editing=false;
+let pend=[]; // composer images {id,url,blob,local,uploading}
+let dir='';
+
+// ---------- toast ----------
+let tTimer,undoFn=null;
+function toast(msg,undo){$('#tMsg').textContent=msg;undoFn=undo||null;$('#tBtn').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>$('#toast').classList.remove('on'),undo?8000:3500)}
+$('#tBtn').onclick=()=>{const f=undoFn;undoFn=null;$('#toast').classList.remove('on');f&&f()};
+
+// ---------- draft ----------
+const DK='tj-draft';
+function saveDraft(){try{localStorage.setItem(DK,JSON.stringify({date:$('#fDate').value,sym:$('#fSym').value,pnl:$('#fPnl').value,text:$('#fText').value,dir,imgs:pend.filter(p=>p.id).map(p=>({id:p.id,url:p.url}))}))}catch(e){}}
+function loadDraft(){let d={};try{d=JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){}
+  $('#fDate').value=d.date||today();$('#fSym').value=d.sym||'';$('#fPnl').value=d.pnl||'';$('#fText').value=d.text||'';setDir(d.dir||'');
+  pend=(d.imgs||[]).map(x=>({id:x.id,url:x.url}));drawThumbs()}
+function setDir(v){dir=v;document.querySelectorAll('#fDir button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))}
+document.querySelectorAll('#fDir button').forEach(b=>b.onclick=()=>{setDir(b.dataset.v);saveDraft()});
+['#fDate','#fSym','#fPnl','#fText'].forEach(s=>$(s).addEventListener('input',saveDraft));
+
+// ---------- images ----------
+async function shrink(file){
+  try{const bmp=await createImageBitmap(file);const m=1800,k=Math.min(1,m/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.86))}catch(e){return file}}
+async function addFiles(files,target,redraw){
+  const list=[...files].filter(f=>f.type.startsWith('image/'));
+  if(!list.length)return;
+  if(!assets){toast('目前無法上傳圖片（需要以擁有者身分開啟）');return}
+  for(const f of list){
+    const it={local:URL.createObjectURL(f),uploading:true};target.push(it);redraw();
+    try{const blob=await shrink(f);it.blob=blob;const r=await assets.upload(blob);it.id=r.id;it.url=r.url}
+    catch(e){target.splice(target.indexOf(it),1);toast('圖片上傳失敗：'+(e?.message||'請再試一次'))}
+    it.uploading=false;redraw();
+  }
+}
+function thumbsHtml(arr){return arr.map((p,i)=>`<figure><img alt="截圖 ${i+1}" src="${esc(p.local||imgUrl(p))}">${p.uploading?'<span class="up">上傳中</span>':''}<button type="button" data-rm="${i}" aria-label="移除截圖 ${i+1}">×</button></figure>`).join('')}
+function drawThumbs(){$('#fThumbs').innerHTML=thumbsHtml(pend);saveDraft()}
+$('#fThumbs').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){pend.splice(+b.dataset.rm,1);drawThumbs()}};
+const drop=$('#drop');
+drop.onclick=()=>$('#fFile').click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#fFile').click()}};
+$('#fFile').onchange=e=>{addFiles(e.target.files,pend,drawThumbs);e.target.value=''};
+['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('on')));
+drop.addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files,pend,drawThumbs)});
+document.addEventListener('paste',e=>{
+  const fs=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);
+  if(!fs.length)return;e.preventDefault();
+  if($('#dlg').open&&editing){addFiles(fs,editImgs,drawEditThumbs)}else addFiles(fs,pend,drawThumbs)});
+
+// ---------- stats / list ----------
+function stats(){
+  const n=entries.length,withRes=entries.filter(e=>resOf(e)!=='unknown'),wins=withRes.filter(e=>resOf(e)==='win').length;
+  const tot=entries.reduce((s,e)=>s+(typeof e.pnl==='number'?e.pnl:0),0);
+  const m=today().slice(0,7),mon=entries.filter(e=>(e.date||'').startsWith(m)).reduce((s,e)=>s+(typeof e.pnl==='number'?e.pnl:0),0);
+  const hasP=entries.some(e=>typeof e.pnl==='number');
+  $('#sN').textContent=n;
+  $('#sW').textContent=withRes.length?Math.round(wins/withRes.length*100)+'%':'–';
+  const sp=$('#sP');sp.textContent=hasP?fmt(tot):'–';sp.className=cls(tot);
+  const sm=$('#sM');sm.textContent=hasP?fmt(mon):'–';sm.className=cls(mon);
+}
+function resOf(e){if(typeof e.pnl==='number')return e.pnl>0?'win':e.pnl<0?'loss':'be';return e.ai?.result&&RES[e.ai.result]?e.ai.result:'unknown'}
+function tagsOf(e){return [...new Set([...(e.ai?.tags||[]),...(e.ai?.wrong?.length?[]:[])])].filter(t=>typeof t==='string')}
+function drawChips(){
+  const cnt={};entries.forEach(e=>tagsOf(e).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,14);
+  const res=[['','全部'],['win','獲利'],['loss','虧損'],['raw','未整理']];
+  $('#chips').innerHTML=res.map(([v,l])=>`<button class="chip" type="button" data-res="${v}" aria-pressed="${filt.res===v&&!filt.tag}">${l}</button>`).join('')+
+    top.map(([t,c])=>`<button class="chip" type="button" data-tag="${esc(t)}" aria-pressed="${filt.tag===t}">#${esc(t)} ${c}</button>`).join('');
+}
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+  if(b.dataset.tag!=null){filt.tag=filt.tag===b.dataset.tag?'':b.dataset.tag;filt.res=''}else{filt.res=b.dataset.res;filt.tag=''}
+  drawChips();drawList()};
+$('#q').addEventListener('input',()=>drawList());
+$('#sort').onchange=()=>drawList();
+function drawList(){
+  const box=$('#list');
+  if(!loaded)return;
+  if(!entries.length){box.innerHTML=`<div class="empty"><b>還沒有任何復盤</b><p>在左邊寫下你的第一筆：一段文字、一張截圖就夠了。按「儲存並讓 Claude 整理」，會幫你拆出進場理由、做對做錯和教訓。</p></div>`;return}
+  const q=$('#q').value.trim().toLowerCase();
+  let arr=entries.filter(e=>{
+    if(filt.res==='raw'&&e.ai)return false;
+    if(filt.res&&filt.res!=='raw'&&resOf(e)!==filt.res)return false;
+    if(filt.tag&&!tagsOf(e).includes(filt.tag))return false;
+    if(q){const h=[e.symbol,e.text,e.ai?.title,e.ai?.summary,...(e.ai?.lessons||[]),...(e.ai?.wrong||[]),...(e.ai?.right||[]),...tagsOf(e)].join(' ').toLowerCase();if(!h.includes(q))return false}
+    return true});
+  const s=$('#sort').value;
+  arr.sort((a,b)=>s==='old'?(a.date+a.createdAt).localeCompare(b.date+b.createdAt):s==='win'?(b.pnl??-1e15)-(a.pnl??-1e15):s==='loss'?(a.pnl??1e15)-(b.pnl??1e15):(b.date+b.createdAt).localeCompare(a.date+a.createdAt));
+  if(!arr.length){box.innerHTML=`<div class="empty"><b>沒有符合的紀錄</b><p>換個關鍵字或篩選看看。</p></div>`;return}
+  box.innerHTML=arr.map(e=>{
+    const d=(e.date||'').split('-');const im=e.images?.[0];
+    const title=e.ai?.title||(e.text||'').split('\n')[0].slice(0,60)||'（沒有文字）';
+    const sub=e.ai?.summary||(e.ai?'':(e.text||'').slice(60,200));
+    return `<button class="card" type="button" data-id="${esc(e.id)}">
+      <div class="d">${esc(d[1]||'')}/${esc(d[2]||'')}<small>${esc(d[0]||'')}</small>${im?`<img alt="" loading="lazy" src="${esc(imgUrl(im))}">`:''}</div>
+      <div><h3>${esc(e.symbol?e.symbol.toUpperCase()+' · ':'')}${esc(title)}</h3><p>${esc(sub)}</p>
+        <div class="tags">${e.ai?'':'<span class="tag raw">未整理</span>'}${tagsOf(e).slice(0,4).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div></div>
+      <div class="r ${cls(e.pnl)}">${typeof e.pnl==='number'?esc(fmt(e.pnl)):''}<small>${esc(DIR[e.direction]||'')}${e.images?.length?' · '+e.images.length+' 圖':''}</small></div>
+    </button>`}).join('');
+}
+$('#list').onclick=e=>{const c=e.target.closest('.card');if(c)openEntry(c.dataset.id)};
+
+// ---------- save ----------
+function busy(btn,on,label){btn.disabled=on;if(on){btn.dataset.l=btn.textContent;btn.innerHTML='<span class="busy"></span> '+esc(label)}else if(btn.dataset.l)btn.textContent=btn.dataset.l}
+async function save(withAi){
+  if(!db){toast('無法連到資料庫，請稍後再試');return}
+  if(pend.some(p=>p.uploading)){toast('圖片還在上傳，請稍候');return}
+  const text=$('#fText').value.trim();
+  if(!text&&!pend.length){toast('先寫點東西或放張截圖');$('#fText').focus();return}
+  const pnlRaw=$('#fPnl').value.trim();const now=new Date().toISOString();
+  const doc={date:$('#fDate').value||today(),symbol:$('#fSym').value.trim(),direction:dir,pnl:pnlRaw===''?null:Number(pnlRaw),text,images:pend.filter(p=>p.id).map(p=>({id:p.id,url:p.url})),ai:null,createdAt:now,updatedAt:now};
+  const blobs=pend.map(p=>p.blob).filter(Boolean);
+  const b=withAi?$('#saveAi'):$('#save');busy(b,true,'儲存中');
+  try{
+    const ref=db.collection('reviews').doc();await ref.set(doc);
+    pend=[];$('#fText').value='';$('#fPnl').value='';$('#fSym').value='';setDir('');$('#fDate').value=today();drawThumbs();
+    try{localStorage.removeItem(DK)}catch(e){}
+    toast('已儲存');
+    if(withAi){busy(b,false);openEntry(ref.id);organize(ref.id,blobs)}
+  }catch(e){toast(e?.code==='quota_exceeded'?'空間已滿，刪掉一些舊紀錄再試':'儲存失敗：'+(e?.message||''))}
+  busy(b,false);
+}
+$('#save').onclick=()=>save(false);
+$('#saveAi').onclick=()=>save(true);
+
+// ---------- Claude organize ----------
+async function blobsFor(e){const out=[];for(const im of (e.images||[]).slice(0,6)){try{const r=await fetch(imgUrl(im));if(r.ok)out.push(await r.blob())}catch(x){}}return out}
+let aiBusy=new Set();
+async function organize(id,blobs){
+  const e=entries.find(x=>x.id===id)||(await db.doc('reviews/'+id).get().then(s=>s.exists?{id,...s.data()}:null));
+  if(!e)return;
+  if(!sample){toast('這個檢視無法呼叫 Claude');return}
+  aiBusy.add(id);if(openId===id)renderDetail();
+  try{
+    let imgs=[];if(canImg){imgs=blobs?.length?blobs:await blobsFor(e)}
+    const prompt=`你是一位嚴格但友善的交易教練，幫交易者把一筆交易的「復盤筆記」整理清楚。請用繁體中文。
+只根據使用者寫的內容與附上的截圖（如有），不要編造沒提到的價格或事實；不確定就留空字串或 null。
+使用者填的欄位：日期=${e.date||''}；幣種=${e.symbol||'未填'}；方向=${DIR[e.direction]||'未填'}；盈虧(U)=${e.pnl??'未填'}
+附圖數量：${imgs.length}
+使用者的原始筆記（可能很亂）：
+"""
+${e.text||'（沒有文字，只有截圖）'}
+"""
+只回傳 JSON，格式：
+{"title":"15字內標題，點出這筆交易的重點","symbol":"幣種代號，沒提到就空字串","direction":"long|short|","timeframe":"週期如 15m/1h/4h，沒有就空字串","entry":"進場價或區間文字","exit":"出場價或區間文字","pnl":數字或null,"result":"win|loss|be|unknown","summary":"一兩句話說這筆交易發生了什麼","setup":"進場理由/型態","execution":"執行過程與出場經過","right":["做對的地方"],"wrong":["做錯的地方，具體"],"lessons":["下次可以照做的具體規則"],"emotion":"當下情緒狀態，沒提到就空字串","tags":["2到5個短標籤，例如 追高、提前止盈、沒設停損、趨勢單、FOMO"],"score":1到5的整數（執行紀律分，不是盈虧）}`;
+    const r=await sample.json(prompt,imgs.length?{images:imgs,modelTier:'default'}:{modelTier:'default'});
+    if(!r||typeof r!=='object')throw new Error('Claude 沒有回傳內容');
+    const arr=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.trim()).slice(0,10):[];
+    const str=v=>typeof v==='string'?v.slice(0,600):'';
+    const ai={title:str(r.title),summary:str(r.summary),setup:str(r.setup),execution:str(r.execution),timeframe:str(r.timeframe),entry:str(r.entry),exit:str(r.exit),emotion:str(r.emotion),right:arr(r.right),wrong:arr(r.wrong),lessons:arr(r.lessons),tags:arr(r.tags).map(t=>t.replace(/^#/,'').slice(0,16)),result:['win','loss','be','unknown'].includes(r.result)?r.result:'unknown',score:Number.isInteger(r.score)&&r.score>=1&&r.score<=5?r.score:null,at:new Date().toISOString()};
+    const patch={ai,updatedAt:new Date().toISOString()};
+    const cur=entries.find(x=>x.id===id)||e;
+    if(!cur.symbol&&ai&&str(r.symbol))patch.symbol=str(r.symbol).slice(0,20);
+    if(!cur.direction&&(r.direction==='long'||r.direction==='short'))patch.direction=r.direction;
+    if(cur.pnl==null&&typeof r.pnl==='number'&&isFinite(r.pnl))patch.pnl=r.pnl;
+    await db.doc('reviews/'+id).update(patch);
+    toast('Claude 整理好了');
+  }catch(err){
+    toast(err?.code==='not_granted'?'需要允許這個頁面呼叫 Claude':err?.code==='rate_limited'?'Claude 現在太忙，稍後再按「重新整理」':'整理失敗：'+(err?.message||'請再試一次'));
+  }
+  aiBusy.delete(id);if(openId===id)renderDetail();
+}
+
+// ---------- detail ----------
+let editImgs=[];
+function openEntry(id){openId=id;editing=false;renderDetail();const d=$('#dlg');if(!d.open)d.showModal()}
+function li(a){return a?.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p class="note">—</p>'}
+function renderDetail(){
+  const e=entries.find(x=>x.id===openId);const B=$('#dB');
+  if(!e){$('#dT').textContent='這筆已刪除';B.innerHTML='';return}
+  if(editing)return renderEdit(e);
+  const a=e.ai;const isBusy=aiBusy.has(e.id);
+  $('#dT').textContent=(e.symbol?e.symbol.toUpperCase()+' · ':'')+(a?.title||'未整理的復盤');
+  B.innerHTML=`<div class="meta"><span>${esc(e.date)}</span>${e.direction?`<span><b>${esc(DIR[e.direction])}</b></span>`:''}${typeof e.pnl==='number'?`<span class="${cls(e.pnl)}"><b>${esc(fmt(e.pnl))} U</b></span>`:''}${a?.timeframe?`<span>週期 <b>${esc(a.timeframe)}</b></span>`:''}${a?.entry?`<span>進 <b>${esc(a.entry)}</b></span>`:''}${a?.exit?`<span>出 <b>${esc(a.exit)}</b></span>`:''}${a?.score?`<span>紀律分 <b>${a.score}/5</b></span>`:''}</div>
+  ${e.images?.length?`<div class="gal">${e.images.map((im,i)=>`<img alt="截圖 ${i+1}" src="${esc(imgUrl(im))}" data-z>`).join('')}</div>`:''}
+  ${isBusy?`<p class="lead"><span class="busy"></span> Claude 正在讀你的筆記和截圖…</p>`:a?`<p class="lead">${esc(a.summary)}</p>
+  <div class="sec">
+    <div><h4>進場理由</h4><p>${esc(a.setup||'—')}</p></div>
+    <div><h4>執行與出場</h4><p>${esc(a.execution||'—')}</p></div>
+    <div><h4 class="good">做對的</h4>${li(a.right)}</div>
+    <div><h4 class="bad">做錯的</h4>${li(a.wrong)}</div>
+    <div><h4>下次的規則</h4>${li(a.lessons)}</div>
+    <div><h4>情緒</h4><p>${esc(a.emotion||'—')}</p><div class="tags" style="margin-top:10px">${(a.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div></div>
+  </div>`:`<p class="lead">還沒整理。按下面的「讓 Claude 整理」。</p>`}
+  <details ${a?'':'open'}><summary>原始筆記</summary><div class="raw">${esc(e.text||'（沒有文字）')}</div></details>
+  <div class="acts" style="margin-top:20px">
+    <button class="pri" type="button" id="dAi" ${isBusy||!sample?'disabled':''}>${a?'重新整理':'讓 Claude 整理'}</button>
+    <button type="button" id="dEd">編輯</button>
+    <button type="button" id="dDel">刪除</button>
+  </div>${sample?'':'<p class="hint">這個檢視無法呼叫 Claude，可以回到對話叫我幫你整理。</p>'}`;
+  $('#dAi').onclick=()=>organize(e.id);
+  $('#dEd').onclick=()=>{editing=true;editImgs=(e.images||[]).map(x=>({...x}));renderDetail()};
+  $('#dDel').onclick=()=>del(e);
+}
+function drawEditThumbs(){const t=$('#eThumbs');if(t)t.innerHTML=thumbsHtml(editImgs)}
+function renderEdit(e){
+  const a=e.ai||{};const B=$('#dB');$('#dT').textContent='編輯復盤';
+  const ta=(id,l,v)=>`<div><label for="${id}">${l}（一行一點）</label><textarea id="${id}">${esc((v||[]).join('\n'))}</textarea></div>`;
+  B.innerHTML=`<div class="ef">
+   <div class="row" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><label for="eDate">日期</label><input id="eDate" type="date" value="${esc(e.date)}"></div><div><label for="eSym">幣種</label><input id="eSym" value="${esc(e.symbol)}"></div><div><label for="eDir">方向</label><select id="eDir"><option value="">不填</option><option value="long" ${e.direction==='long'?'selected':''}>做多</option><option value="short" ${e.direction==='short'?'selected':''}>做空</option></select></div><div><label for="ePnl">盈虧 U</label><input id="ePnl" type="number" step="any" value="${e.pnl??''}"></div></div>
+   <div><label for="eText">原始筆記</label><textarea id="eText">${esc(e.text)}</textarea></div>
+   <div><label>截圖</label><div class="thumbs" id="eThumbs"></div><button type="button" id="eAdd">加入截圖</button><input id="eFile" type="file" accept="image/*" multiple hidden></div>
+   ${e.ai?`<div><label for="eTitle">標題</label><input id="eTitle" value="${esc(a.title)}"></div><div><label for="eSum">摘要</label><textarea id="eSum" style="min-height:70px">${esc(a.summary)}</textarea></div>
+   ${ta('eRight','做對的',a.right)}${ta('eWrong','做錯的',a.wrong)}${ta('eLess','下次的規則',a.lessons)}<div><label for="eTags">標籤（用逗號分隔）</label><input id="eTags" value="${esc((a.tags||[]).join(', '))}"></div>`:''}
+   <div class="acts"><button class="dark" type="button" id="eSave">儲存修改</button><button type="button" id="eCancel">取消</button></div></div>`;
+  drawEditThumbs();
+  $('#eThumbs').onclick=ev=>{const b=ev.target.closest('[data-rm]');if(b){editImgs.splice(+b.dataset.rm,1);drawEditThumbs()}};
+  $('#eAdd').onclick=()=>$('#eFile').click();
+  $('#eFile').onchange=ev=>{addFiles(ev.target.files,editImgs,drawEditThumbs);ev.target.value=''};
+  $('#eCancel').onclick=()=>{editing=false;renderDetail()};
+  $('#eSave').onclick=async()=>{
+    if(editImgs.some(p=>p.uploading)){toast('圖片還在上傳，請稍候');return}
+    const lines=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
+    const p=$('#ePnl').value.trim();
+    const next={...e};delete next.id;
+    Object.assign(next,{date:$('#eDate').value||e.date,symbol:$('#eSym').value.trim(),direction:$('#eDir').value,pnl:p===''?null:Number(p),text:$('#eText').value,images:editImgs.filter(x=>x.id).map(x=>({id:x.id,url:x.url})),updatedAt:new Date().toISOString()});
+    if(e.ai)next.ai={...e.ai,title:$('#eTitle').value.trim(),summary:$('#eSum').value.trim(),right:lines('#eRight'),wrong:lines('#eWrong'),lessons:lines('#eLess'),tags:$('#eTags').value.split(/[,，]/).map(s=>s.trim().replace(/^#/,'')).filter(Boolean)};
+    const btn=$('#eSave');busy(btn,true,'儲存中');
+    try{await db.doc('reviews/'+e.id).set(next);editing=false;toast('已更新');renderDetail()}catch(err){busy(btn,false);toast('儲存失敗：'+(err?.message||''))}
+  };
+}
+async function del(e){
+  const data={...e};delete data.id;
+  try{await db.doc('reviews/'+e.id).delete();$('#dlg').close();
+    toast('已刪除這筆復盤',async()=>{try{await db.doc('reviews/'+e.id).set(data);toast('已復原')}catch(x){toast('復原失敗')}})}
+  catch(x){toast('刪除失敗')}
+}
+$('#dX').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('close',()=>{openId=null;editing=false});
+$('#dB').addEventListener('click',e=>{const i=e.target.closest('[data-z]');if(i){$('#zImg').src=i.src;$('#zoom').classList.add('on')}});
+$('#zoom').onclick=()=>$('#zoom').classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#zoom').classList.remove('on')});
+
+// ---------- overall insights ----------
+let lastIns=null;
+function renderIns(){
+  const B=$('#iB');const r=lastIns;
+  if(!r){B.innerHTML=`<p class="lead">讓 Claude 看過你所有整理好的復盤，找出重複的錯誤、你的強項，和該寫進交易計畫的規則。</p><div class="acts"><button class="pri" type="button" id="iRun" ${sample?'':'disabled'}>開始回顧</button></div>`;}
+  else B.innerHTML=`<p class="note">根據 ${r.n} 筆復盤，${esc((r.at||'').slice(0,10))} 產生</p><p class="lead">${esc(r.headline)}</p>
+   <div class="sec ins">
+    <div><h4 class="bad">反覆出現的錯誤</h4>${li((r.mistakes||[]).map(m=>typeof m==='string'?m:`${m.text}${m.count?`（${m.count} 次）`:''}`))}</div>
+    <div><h4 class="good">你的強項</h4>${li(r.strengths)}</div>
+    <div><h4>看到的模式</h4>${li(r.patterns)}</div>
+    <div><h4>寫進交易計畫的規則</h4>${li(r.rules)}</div>
+   </div><p class="lead" style="margin-top:18px"><b>下一週專注：</b>${esc(r.focus)}</p>
+   <div class="acts"><button type="button" id="iRun" ${sample?'':'disabled'}>重新回顧</button></div>`;
+  const b=$('#iRun');if(b)b.onclick=runIns;
+}
+async function runIns(){
+  const done=entries.filter(e=>e.ai);
+  if(done.length<2){toast('至少要有 2 筆整理好的復盤');return}
+  const b=$('#iRun');busy(b,true,'Claude 回顧中');
+  const data=done.slice(0,150).map(e=>({d:e.date,s:e.symbol,dir:e.direction,pnl:e.pnl,res:resOf(e),sum:e.ai.summary,setup:e.ai.setup,wrong:e.ai.wrong,right:e.ai.right,lessons:e.ai.lessons,emo:e.ai.emotion,tags:e.ai.tags,score:e.ai.score}));
+  try{
+    const r=await sample.json(`你是交易教練。以下是一位交易者整理過的 ${data.length} 筆復盤（JSON）。請用繁體中文找出跨交易的規律，具體、直接，引用數字。不要編造資料裡沒有的事。
+${JSON.stringify(data)}
+只回傳 JSON：{"headline":"一句最重要的結論","mistakes":[{"text":"重複犯的錯","count":次數}],"strengths":["做得好的習慣"],"patterns":["盈虧與幣種、方向、情緒、型態之間的關係"],"rules":["3到6條可執行的交易規則"],"focus":"下一週只專注一件事"}`,{modelTier:'complex'});
+    const arr=v=>Array.isArray(v)?v.slice(0,10):[];
+    lastIns={headline:String(r.headline||''),mistakes:arr(r.mistakes).map(m=>typeof m==='string'?m:{text:String(m?.text||''),count:Number(m?.count)||0}),strengths:arr(r.strengths).map(String),patterns:arr(r.patterns).map(String),rules:arr(r.rules).map(String),focus:String(r.focus||''),n:data.length,at:new Date().toISOString()};
+    try{await db.doc('insights/latest').set(lastIns)}catch(x){}
+    renderIns();
+  }catch(err){busy(b,false);toast(err?.code==='rate_limited'?'Claude 現在太忙，稍後再試':'回顧失敗：'+(err?.message||''))}
+}
+$('#insBtn').onclick=()=>{renderIns();$('#ins').showModal()};
+$('#iX').onclick=()=>$('#ins').close();
+
+// ---------- boot ----------
+loadDraft();
+(async()=>{
+  db=await claude.use('db');
+  if(!db){loaded=true;$('#list').innerHTML='<div class="empty"><b>無法連到資料庫</b><p>請登入並以擁有者身分開啟這個頁面。</p></div>';return}
+  const timer=setTimeout(()=>{if(!loaded)$('#list').innerHTML='<div class="empty"><b>還連不上</b><p>資料暫時讀不到，網路恢復後會自動出現。</p></div>'},10000);
+  db.collection('reviews').onSnapshot(s=>{
+    if(!s.metadata.fromCache||s.size){clearTimeout(timer);loaded=true}
+    if(!loaded)return;
+    entries=s.docs.map(d=>({id:d.id,...d.data()}));
+    stats();drawChips();drawList();if(openId&&!editing)renderDetail();
+  },err=>{clearTimeout(timer);loaded=true;$('#list').innerHTML=`<div class="empty"><b>讀取失敗</b><p>${esc(err?.message||'')}</p></div>`});
+  db.doc('insights/latest').get().then(s=>{if(s.exists)lastIns=s.data()}).catch(()=>{});
+})();
+(async()=>{assets=await claude.use('assets');if(!assets){drop.textContent='這個檢視無法上傳圖片'}})();
+(async()=>{sample=await claude.use('sample');if(sample){try{canImg=!!(await sample.limits())?.images}catch(e){}}if(!sample){$('#saveAi').textContent='儲存';$('#insBtn').disabled=true}})();
+}
+</script>
+</body>
+</html>
