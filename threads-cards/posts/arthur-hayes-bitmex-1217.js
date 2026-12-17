@@ -3,7 +3,8 @@
 // 2013 年夏天在香港被花旗裁員（Delta One 交易員）— Wikipedia、Bloomberg、Euromoney、CoinDesk
 // 被裁後接觸比特幣 — Bloomberg、Euromoney
 // 2014 年 28 歲與 Ben Delo、Samuel Reed 共同創辦 BitMEX（1985 年生）— Wikipedia、Bloomberg、CryptoSlate
-// 2020 年 10 月卸任 BitMEX — Wikipedia
+// 2020 遭美國起訴違反銀行保密法、卸任；2022/2 認罪，5 月判緩刑 2 年（前 6 個月居家監禁）、各沒收 1,000 萬美元；2025/3 川普特赦 — Bloomberg、Yahoo、The Block、CoinMarketCap
+// BitMEX 交易所至今仍在營運
 const img=f=>'data:image/jpeg;base64,'+require('fs').readFileSync(__dirname+'/../assets/'+f).toString('base64');
 
 // NVDA 收盤 10/12–11/11（背景大線圖用）
@@ -42,15 +43,15 @@ POST({
     // 標籤與標題
     const L=80;
     g+=`<text x="${L-4}" y="168" class="ti2">被花旗裁員後</text>`;
-    g+=`<text x="${L-4}" y="252" class="ti2">他創辦了 <tspan fill="${T.fg}" style="font-family:Inter;font-weight:800">BitMEX</tspan></text>`;
+    g+=`<text x="${L-4}" y="252" class="ti2">創辦 <tspan fill="${T.fg}" style="font-family:Inter;font-weight:800">BitMEX</tspan> 大起大落</text>`;
     g+=`<line x1="${L}" x2="${L+120}" y1="292" y2="292" stroke="${T.fg}" stroke-width="3"/>`;
     // 時間軸
     const ev=[
       ['2013','在香港被花旗裁員','',0],
-      ['2013','開始研究比特幣','',0],
       ['2014','28 歲創辦 BitMEX','',1],
-      ['之後','成全球最大比特幣期貨所之一','',0],
-      ['2020','卸任 BitMEX 職務','',2],
+      ['2020','遭美國起訴，卸任','',0],
+      ['2022','認罪，緩刑 2 年','',0],
+      ['2025','獲川普特赦','',2],
     ];
     const NX=L+18, Y0=356, DY=98;
     g+=`<line x1="${NX}" x2="${NX}" y1="${Y0}" y2="${Y0+DY*3}" stroke="url(#tl)" stroke-width="4"/>`;
@@ -91,9 +92,9 @@ POST({
     // 3 創辦
     y=605;
     g+=box(y,200);
-    g+=`<text x="${RX+28}" y="${y+48}" class="lb">共同創辦夥伴</text>`;
-    g+=`<text x="${RX+26}" y="${y+126}" style="font-size:48px;font-weight:900;fill:${T.text}"><tspan style="font-family:Inter;font-size:66px;font-weight:800">3</tspan> 人創業</text>`;
-    g+=`<text x="${RX+28}" y="${y+172}" class="lb">與 Ben Delo、Samuel Reed</text>`;
+    g+=`<text x="${RX+28}" y="${y+48}" class="lb">違反《銀行保密法》</text>`;
+    g+=`<text x="${RX+26}" y="${y+126}" style="font-size:42px;font-weight:900;fill:${T.text}">沒收 <tspan style="font-family:Inter;font-size:58px;font-weight:800">1,000</tspan> 萬美元</text>`;
+    g+=`<text x="${RX+28}" y="${y+172}" class="lb"><tspan style="font-family:Inter">2025</tspan> 年獲特赦</text>`;
     g+=`</g>`;
     g+=`<style>.ti2{fill:${T.text};font-size:76px;font-weight:900;letter-spacing:1px}.ev{fill:${T.dim};font-size:31px;font-weight:500}.lb{fill:${T.dim};font-size:29px;font-weight:500}</style>`;
     return g;
