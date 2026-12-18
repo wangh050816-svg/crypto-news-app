@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>交易復盤本</title>
-<meta name="claude:search" content="一本交易復盤記事本：每一筆交易寫下文字、貼上K線截圖，按一下就由 Claude 整理成進場理由、做對做錯與教訓。上方黑色資訊列顯示筆數、勝率與累計盈虧，下方是可搜尋、可依標籤篩選的復盤清單，還能一鍵產生整體回顧。也可稱為交易日誌、trading journal、復盤筆記。">
+<meta name="claude:search" content="一本交易復盤記事本：交易筆記和K線截圖由 Claude 整理成進場理由、做對做錯與教訓後收進來。上方黑色資訊列顯示筆數、勝率與累計盈虧，下方是可搜尋、可依標籤篩選的復盤清單，還能一鍵產生整體回顧。也可稱為交易日誌、trading journal、復盤筆記。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ input,textarea,select{font:16px/1.5 "Archivo","Noto Sans TC",sans-serif;color:va
 textarea{resize:vertical;min-height:150px}
 label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
 main{padding-block:28px 64px}
-.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:32px;align-items:start}
+.grid{display:block}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 h2{font:800 22px/1.2 "Archivo","Noto Sans TC",sans-serif;font-stretch:112%;margin:0 0 14px;padding-top:10px;border-top:4px solid var(--ink)}
 .composer{position:sticky;top:16px}
@@ -112,7 +112,7 @@ details summary{cursor:pointer;color:var(--mute);margin-top:18px;min-height:32px
 <body>
 <header class="band"><div class="wrap">
   <div class="top">
-    <div><h1>交易復盤本</h1><p>每筆交易留下文字和截圖，Claude 幫你整理成可以回頭看的教訓。</p></div>
+    <div><h1>交易復盤本</h1><p>把筆記和對話丟給 Claude，整理好的復盤都收在這裡。</p></div>
     <button id="insBtn" type="button">整體回顧</button>
   </div>
   <div class="stats">
@@ -124,31 +124,6 @@ details summary{cursor:pointer;color:var(--mute);margin-top:18px;min-height:32px
 </div></header>
 
 <main class="band"><div class="wrap grid">
-  <section class="composer" aria-labelledby="newH">
-    <h2 id="newH">新增一筆復盤</h2>
-    <div class="row">
-      <div><label for="fDate">日期</label><input id="fDate" type="date"></div>
-      <div><label for="fSym">幣種</label><input id="fSym" placeholder="BTC" autocomplete="off"></div>
-      <div><label for="fPnl">盈虧 U</label><input id="fPnl" type="number" step="any" inputmode="decimal" placeholder="-120"></div>
-    </div>
-    <label>方向</label>
-    <div class="seg" id="fDir" role="group" aria-label="方向">
-      <button type="button" data-v="long" aria-pressed="false">做多</button>
-      <button type="button" data-v="short" aria-pressed="false">做空</button>
-      <button type="button" data-v="" aria-pressed="true">不填</button>
-    </div>
-    <div style="margin-top:10px"><label for="fText">想到什麼就寫什麼</label>
-    <textarea id="fText" placeholder="為什麼進場、在哪裡出場、當下的心情、事後覺得哪裡不對……隨便寫，整理交給 Claude。截圖可以直接貼上 (Ctrl/⌘+V)。"></textarea></div>
-    <div class="drop" id="drop" tabindex="0" role="button">拖曳、貼上或點這裡加入截圖</div>
-    <input id="fFile" type="file" accept="image/*" multiple hidden>
-    <div class="thumbs" id="fThumbs"></div>
-    <div class="acts">
-      <button class="pri" id="saveAi" type="button">儲存並讓 Claude 整理</button>
-      <button id="save" type="button">只儲存</button>
-    </div>
-    <p class="hint" id="fHint">草稿會自動留在這台裝置上，直到你儲存。</p>
-  </section>
-
   <section aria-labelledby="listH">
     <h2 id="listH">復盤紀錄</h2>
     <div class="bar">
@@ -187,16 +162,6 @@ let tTimer,undoFn=null;
 function toast(msg,undo){$('#tMsg').textContent=msg;undoFn=undo||null;$('#tBtn').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>$('#toast').classList.remove('on'),undo?8000:3500)}
 $('#tBtn').onclick=()=>{const f=undoFn;undoFn=null;$('#toast').classList.remove('on');f&&f()};
 
-// ---------- draft ----------
-const DK='tj-draft';
-function saveDraft(){try{localStorage.setItem(DK,JSON.stringify({date:$('#fDate').value,sym:$('#fSym').value,pnl:$('#fPnl').value,text:$('#fText').value,dir,imgs:pend.filter(p=>p.id).map(p=>({id:p.id,url:p.url}))}))}catch(e){}}
-function loadDraft(){let d={};try{d=JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){}
-  $('#fDate').value=d.date||today();$('#fSym').value=d.sym||'';$('#fPnl').value=d.pnl||'';$('#fText').value=d.text||'';setDir(d.dir||'');
-  pend=(d.imgs||[]).map(x=>({id:x.id,url:x.url}));drawThumbs()}
-function setDir(v){dir=v;document.querySelectorAll('#fDir button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))}
-document.querySelectorAll('#fDir button').forEach(b=>b.onclick=()=>{setDir(b.dataset.v);saveDraft()});
-['#fDate','#fSym','#fPnl','#fText'].forEach(s=>$(s).addEventListener('input',saveDraft));
-
 // ---------- images ----------
 async function shrink(file){
   try{const bmp=await createImageBitmap(file);const m=1800,k=Math.min(1,m/Math.max(bmp.width,bmp.height));
@@ -215,19 +180,10 @@ async function addFiles(files,target,redraw){
   }
 }
 function thumbsHtml(arr){return arr.map((p,i)=>`<figure><img alt="截圖 ${i+1}" src="${esc(p.local||imgUrl(p))}">${p.uploading?'<span class="up">上傳中</span>':''}<button type="button" data-rm="${i}" aria-label="移除截圖 ${i+1}">×</button></figure>`).join('')}
-function drawThumbs(){$('#fThumbs').innerHTML=thumbsHtml(pend);saveDraft()}
-$('#fThumbs').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){pend.splice(+b.dataset.rm,1);drawThumbs()}};
-const drop=$('#drop');
-drop.onclick=()=>$('#fFile').click();
-drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#fFile').click()}};
-$('#fFile').onchange=e=>{addFiles(e.target.files,pend,drawThumbs);e.target.value=''};
-['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
-['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('on')));
-drop.addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files,pend,drawThumbs)});
 document.addEventListener('paste',e=>{
   const fs=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);
-  if(!fs.length)return;e.preventDefault();
-  if($('#dlg').open&&editing){addFiles(fs,editImgs,drawEditThumbs)}else addFiles(fs,pend,drawThumbs)});
+  if(!fs.length||!($('#dlg').open&&editing))return;e.preventDefault();
+  addFiles(fs,editImgs,drawEditThumbs)});
 
 // ---------- stats / list ----------
 function stats(){
@@ -257,7 +213,7 @@ $('#sort').onchange=()=>drawList();
 function drawList(){
   const box=$('#list');
   if(!loaded)return;
-  if(!entries.length){box.innerHTML=`<div class="empty"><b>還沒有任何復盤</b><p>在左邊寫下你的第一筆：一段文字、一張截圖就夠了。按「儲存並讓 Claude 整理」，會幫你拆出進場理由、做對做錯和教訓。</p></div>`;return}
+  if(!entries.length){box.innerHTML=`<div class="empty"><b>還沒有任何復盤</b><p>把交易筆記、截圖或對話紀錄傳給 Claude，整理好會出現在這裡。</p></div>`;return}
   const q=$('#q').value.trim().toLowerCase();
   let arr=entries.filter(e=>{
     if(filt.res==='raw'&&e.ai)return false;
@@ -283,27 +239,6 @@ $('#list').onclick=e=>{const c=e.target.closest('.card');if(c)openEntry(c.datase
 
 // ---------- save ----------
 function busy(btn,on,label){btn.disabled=on;if(on){btn.dataset.l=btn.textContent;btn.innerHTML='<span class="busy"></span> '+esc(label)}else if(btn.dataset.l)btn.textContent=btn.dataset.l}
-async function save(withAi){
-  if(!db){toast('無法連到資料庫，請稍後再試');return}
-  if(pend.some(p=>p.uploading)){toast('圖片還在上傳，請稍候');return}
-  const text=$('#fText').value.trim();
-  if(!text&&!pend.length){toast('先寫點東西或放張截圖');$('#fText').focus();return}
-  const pnlRaw=$('#fPnl').value.trim();const now=new Date().toISOString();
-  const doc={date:$('#fDate').value||today(),symbol:$('#fSym').value.trim(),direction:dir,pnl:pnlRaw===''?null:Number(pnlRaw),text,images:pend.filter(p=>p.id).map(p=>({id:p.id,url:p.url})),ai:null,createdAt:now,updatedAt:now};
-  const blobs=pend.map(p=>p.blob).filter(Boolean);
-  const b=withAi?$('#saveAi'):$('#save');busy(b,true,'儲存中');
-  try{
-    const ref=db.collection('reviews').doc();await ref.set(doc);
-    pend=[];$('#fText').value='';$('#fPnl').value='';$('#fSym').value='';setDir('');$('#fDate').value=today();drawThumbs();
-    try{localStorage.removeItem(DK)}catch(e){}
-    toast('已儲存');
-    if(withAi){busy(b,false);openEntry(ref.id);organize(ref.id,blobs)}
-  }catch(e){toast(e?.code==='quota_exceeded'?'空間已滿，刪掉一些舊紀錄再試':'儲存失敗：'+(e?.message||''))}
-  busy(b,false);
-}
-$('#save').onclick=()=>save(false);
-$('#saveAi').onclick=()=>save(true);
-
 // ---------- Claude organize ----------
 async function blobsFor(e){const out=[];for(const im of (e.images||[]).slice(0,6)){try{const r=await fetch(imgUrl(im));if(r.ok)out.push(await r.blob())}catch(x){}}return out}
 let aiBusy=new Set();
@@ -446,7 +381,6 @@ $('#insBtn').onclick=()=>{renderIns();$('#ins').showModal()};
 $('#iX').onclick=()=>$('#ins').close();
 
 // ---------- boot ----------
-loadDraft();
 (async()=>{
   db=await claude.use('db');
   if(!db){loaded=true;$('#list').innerHTML='<div class="empty"><b>無法連到資料庫</b><p>請登入並以擁有者身分開啟這個頁面。</p></div>';return}
@@ -459,8 +393,8 @@ loadDraft();
   },err=>{clearTimeout(timer);loaded=true;$('#list').innerHTML=`<div class="empty"><b>讀取失敗</b><p>${esc(err?.message||'')}</p></div>`});
   db.doc('insights/latest').get().then(s=>{if(s.exists)lastIns=s.data()}).catch(()=>{});
 })();
-(async()=>{assets=await claude.use('assets');if(!assets){drop.textContent='這個檢視無法上傳圖片'}})();
-(async()=>{sample=await claude.use('sample');if(sample){try{canImg=!!(await sample.limits())?.images}catch(e){}}if(!sample){$('#saveAi').textContent='儲存';$('#insBtn').disabled=true}})();
+(async()=>{assets=await claude.use('assets');})();
+(async()=>{sample=await claude.use('sample');if(sample){try{canImg=!!(await sample.limits())?.images}catch(e){}}if(!sample){$('#insBtn').disabled=true}})();
 }
 </script>
 </body>
