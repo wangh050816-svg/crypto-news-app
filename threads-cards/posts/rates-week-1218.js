@@ -1,13 +1,13 @@
-// 12/17：ECB 存款利率 +25bp 至 2.75%；BoE 5-4 維持 4%（Cointelegraph、CNBC、Reuters、Bloomberg）。那斯達克收 24,420.18（+4.1%），標普 7,196.60（+3.2%）（Yahoo）。BTC Coinbase 12/18 02 時高點 46,444；12/17 前一日低點約 42,450。BoJ 12/18 預期升息至 31 年高（Reuters）。美光盤後跌約 5-6%（Seeking Alpha、Investing.com）
+// 12/17：ECB 存款利率 +25bp 至 2.75%；BoE 5-4 維持 4%（Cointelegraph、CNBC、Reuters、Bloomberg）。12/18：BoJ 7-2 將無擔保隔夜拆款利率引導至約 1.5%，12/21 生效（BoJ 官方聲明 k261218a；Kyodo、Nikkei）
 const card=require('./lib-textcard.js');
-POST({caption:'升息週的反彈。',theme:'ink',width:1600,height:900,
-  title:'歐洲升息、英國按兵不動，比特幣反彈到 4.6 萬',titleSize:50,titleY:100,footer:['',''],
+POST({caption:'三大央行週。',theme:'ink',width:1600,height:900,
+  title:'三大央行週：歐洲升息、英國按兵不動、日本升到 1.5%',titleSize:48,titleY:100,footer:['',''],
   draw:card({y0:230,gap:26,lines:[
-    ['週四央行雙會議',44,true],
+    ['這週三大央行，兩個升息',44,true],
     ['歐洲央行升息 1 碼，存款利率 2.75%',40,false],
     ['英國央行 5 比 4 維持 4%，市場原本預期升息',40,false],
-    ['今天輪到日本央行',48,true],
-    ['市場預期升到 31 年來最高',36,false],
+    ['日本央行 7 比 2 升息到 1.5%',48,true],
+    ['12 月 21 日生效',36,false],
   ],
-  stats:[['那斯達克','+4.1%','週四收盤'],['比特幣高點','46,444','今晨 Coinbase'],['前低','42,450','週三']]}),
+  stats:[['歐洲央行','2.75%','升 1 碼'],['英國央行','4%','5 比 4 維持'],['日本央行','1.5%','7 比 2 升息']]}),
 });
