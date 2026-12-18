@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>交易復盤本</title>
-<meta name="claude:search" content="一本交易復盤記事本：交易筆記和K線截圖由 Claude 整理成進場理由、做對做錯與教訓後收進來。上方黑色資訊列顯示筆數、勝率與累計盈虧，下方是可搜尋、可依標籤篩選的復盤清單，還能一鍵產生整體回顧。也可稱為交易日誌、trading journal、復盤筆記。">
+<meta name="claude:search" content="一本交易復盤記事本：交易筆記和K線截圖由 Claude 整理成進場理由、做對做錯與教訓後收進來，另有觀念卡整理每個交易觀念的定義、重點和例子。上方黑色資訊列顯示復盤筆數與觀念卡數，下方是可搜尋、可依標籤篩選的復盤清單，還能一鍵產生整體回顧。也可稱為交易日誌、trading journal、復盤筆記。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +19,7 @@ header{background:#0a0a0a;color:#fff;border-top:8px solid var(--red);padding-blo
 header .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 h1{font:800 clamp(34px,5vw,52px)/1.05 "Archivo","Noto Sans TC",sans-serif;font-stretch:112%;margin:0;letter-spacing:-.01em}
 header p{margin:6px 0 0;color:#bdbdbd;font-size:15px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;border-top:1px solid #333}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;margin-top:24px;border-top:1px solid #333}
 .stat{padding:14px 12px 0 0}
 .stat b{display:block;font:800 clamp(26px,4vw,44px)/1.05 "Archivo",sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat span{color:#a8a8a8;font-size:14px}
@@ -57,6 +57,19 @@ h2{font:800 22px/1.2 "Archivo","Noto Sans TC",sans-serif;font-stretch:112%;margi
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
 .bar input{flex:1 1 200px;width:auto}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs{display:flex;margin-bottom:22px;border-bottom:2px solid var(--ink)}
+.tabs button{border:0;border-bottom:5px solid transparent;font-size:17px;padding:0 18px;margin-bottom:-2px}
+.tabs button[aria-selected=true]{border-bottom-color:var(--red)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.cc{display:block;text-align:start;padding:16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);min-height:150px;font:inherit;line-height:1.55}
+.cc:hover{background:var(--soft)}
+.cc b{font:800 20px/1.25 "Noto Sans TC",sans-serif;display:block;margin-bottom:6px}
+.cc p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cc small{display:block;margin-top:10px;color:var(--red);font-size:13px}
+.ex{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:44px;font:inherit;font-size:15px;background:none;color:var(--ink)}
+.ex:hover{background:var(--soft)}.ex span{color:var(--mute)}
+.rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:18px}
+.rel>span{font-size:14px;color:var(--mute)}
 .chip{font:500 14px/1 "Noto Sans TC",sans-serif;min-height:34px;padding:0 12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .list{display:grid;gap:0;border-top:1px solid var(--line)}
@@ -117,14 +130,13 @@ details summary{cursor:pointer;color:var(--mute);margin-top:18px;min-height:32px
   </div>
   <div class="stats">
     <div class="stat"><b id="sN">0</b><span>筆復盤</span></div>
-    <div class="stat"><b id="sW">–</b><span>勝率</span></div>
-    <div class="stat"><b id="sP">–</b><span>累計盈虧 (U)</span></div>
-    <div class="stat"><b id="sM">–</b><span>本月盈虧 (U)</span></div>
+    <div class="stat"><b id="sC">0</b><span>張觀念卡</span></div>
   </div>
 </div></header>
 
 <main class="band"><div class="wrap grid">
-  <section aria-labelledby="listH">
+  <nav class="tabs" role="tablist" aria-label="切換頁面"><button type="button" role="tab" id="tR" aria-selected="true" aria-controls="vR">復盤紀錄</button><button type="button" role="tab" id="tC" aria-selected="false" aria-controls="vC">觀念卡</button></nav>
+  <section aria-labelledby="listH" id="vR" role="tabpanel">
     <h2 id="listH">復盤紀錄</h2>
     <div class="bar">
       <input id="q" type="search" placeholder="搜尋幣種、內容、教訓…" aria-label="搜尋">
@@ -132,6 +144,15 @@ details summary{cursor:pointer;color:var(--mute);margin-top:18px;min-height:32px
     </div>
     <div class="chips" id="chips"></div>
     <div class="list" id="list"><div class="empty"><b>讀取中…</b><p>正在載入你的復盤。</p></div></div>
+  </section>
+  <section aria-labelledby="cH" id="vC" role="tabpanel" hidden>
+    <h2 id="cH">觀念卡</h2>
+    <div class="bar">
+      <input id="cq" type="search" placeholder="搜尋觀念…" aria-label="搜尋觀念">
+      <button type="button" class="dark" id="cNew">新增觀念</button>
+    </div>
+    <p class="hint" style="margin:-4px 0 16px">每張卡下面的例子會自動從復盤紀錄裡找：標籤或規則提到這個觀念的就會列出來。</p>
+    <div class="cgrid" id="cgrid"><div class="empty"><b>讀取中…</b></div></div>
   </section>
 </div></main>
 
@@ -186,16 +207,7 @@ document.addEventListener('paste',e=>{
   addFiles(fs,editImgs,drawEditThumbs)});
 
 // ---------- stats / list ----------
-function stats(){
-  const n=entries.length,withRes=entries.filter(e=>resOf(e)!=='unknown'),wins=withRes.filter(e=>resOf(e)==='win').length;
-  const tot=entries.reduce((s,e)=>s+(typeof e.pnl==='number'?e.pnl:0),0);
-  const m=today().slice(0,7),mon=entries.filter(e=>(e.date||'').startsWith(m)).reduce((s,e)=>s+(typeof e.pnl==='number'?e.pnl:0),0);
-  const hasP=entries.some(e=>typeof e.pnl==='number');
-  $('#sN').textContent=n;
-  $('#sW').textContent=withRes.length?Math.round(wins/withRes.length*100)+'%':'–';
-  const sp=$('#sP');sp.textContent=hasP?fmt(tot):'–';sp.className=cls(tot);
-  const sm=$('#sM');sm.textContent=hasP?fmt(mon):'–';sm.className=cls(mon);
-}
+function stats(){$('#sN').textContent=entries.length;$('#sC').textContent=concepts.length}
 function resOf(e){if(typeof e.pnl==='number')return e.pnl>0?'win':e.pnl<0?'loss':'be';return e.ai?.result&&RES[e.ai.result]?e.ai.result:'unknown'}
 function tagsOf(e){return [...new Set([...(e.ai?.tags||[]),...(e.ai?.wrong?.length?[]:[])])].filter(t=>typeof t==='string')}
 function drawChips(){
@@ -279,7 +291,7 @@ ${e.text||'（沒有文字，只有截圖）'}
 
 // ---------- detail ----------
 let editImgs=[];
-function openEntry(id){openId=id;editing=false;renderDetail();const d=$('#dlg');if(!d.open)d.showModal()}
+function openEntry(id){openCid=null;cEditing=false;openId=id;editing=false;renderDetail();const d=$('#dlg');if(!d.open)d.showModal()}
 function li(a){return a?.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p class="note">—</p>'}
 function renderDetail(){
   const e=entries.find(x=>x.id===openId);const B=$('#dB');
@@ -298,6 +310,7 @@ function renderDetail(){
     <div><h4>下次的規則</h4>${li(a.lessons)}</div>
     <div><h4>情緒</h4><p>${esc(a.emotion||'—')}</p><div class="tags" style="margin-top:10px">${(a.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div></div>
   </div>`:`<p class="lead">還沒整理。按下面的「讓 Claude 整理」。</p>`}
+  ${relHtml(e)}
   <details ${a?'':'open'}><summary>原始筆記</summary><div class="raw">${esc(e.text||'（沒有文字）')}</div></details>
   <div class="acts" style="margin-top:20px">
     <button class="pri" type="button" id="dAi" ${isBusy||!sample?'disabled':''}>${a?'重新整理':'讓 Claude 整理'}</button>
@@ -342,7 +355,64 @@ async function del(e){
   catch(x){toast('刪除失敗')}
 }
 $('#dX').onclick=()=>$('#dlg').close();
-$('#dlg').addEventListener('close',()=>{openId=null;editing=false});
+$('#dlg').addEventListener('close',()=>{openId=null;editing=false;openCid=null;cEditing=false});
+$('#dB').addEventListener('click',ev=>{const c=ev.target.closest('[data-cid]');if(c){openConcept(c.dataset.cid);return}const o=ev.target.closest('[data-open]');if(o)openEntry(o.dataset.open)});
+
+// ---------- concept cards ----------
+let concepts=[],openCid=null,cEditing=false;
+const kw=c=>[c.name,...(c.aliases||[])].filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().toLowerCase());
+function matchC(c,e){const k=kw(c);if(!k.length)return false;const tags=(e.ai?.tags||[]).map(t=>String(t).toLowerCase());const hay=[e.ai?.title,...(e.ai?.lessons||[])].join(' ').toLowerCase();return k.some(w=>tags.includes(w)||hay.includes(w))}
+const examplesOf=c=>entries.filter(e=>matchC(c,e)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+function relHtml(e){const r=concepts.filter(c=>matchC(c,e));return r.length?`<div class="rel"><span>相關觀念</span>${r.map(c=>`<button type="button" class="chip" data-cid="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>`:''}
+function sortC(a,b){return (a.order??999)-(b.order??999)||String(a.name).localeCompare(String(b.name))}
+let cLoaded=false;
+function drawConcepts(){
+  const g=$('#cgrid');if(!cLoaded)return;
+  if(!concepts.length){g.innerHTML=`<div class="empty"><b>還沒有觀念卡</b><p>按「新增觀念」，用你自己的話寫一句定義。</p></div>`;return}
+  const q=$('#cq').value.trim().toLowerCase();
+  const arr=concepts.filter(c=>!q||[c.name,c.def,...(c.aliases||[]),...(c.points||[])].join(' ').toLowerCase().includes(q)).sort(sortC);
+  g.innerHTML=arr.length?arr.map(c=>{const n=examplesOf(c).length;return `<button type="button" class="cc" data-cid="${esc(c.id)}"><b>${esc(c.name)}</b><p>${esc(c.def)}</p><small>${n?n+' 筆例子':'還沒有例子'}</small></button>`}).join(''):`<div class="empty"><b>沒有符合的觀念</b></div>`;
+}
+$('#cgrid').onclick=e=>{const b=e.target.closest('[data-cid]');if(b)openConcept(b.dataset.cid)};
+$('#cq').addEventListener('input',drawConcepts);
+$('#cNew').onclick=()=>{openId=null;openCid='__new';cEditing=true;renderConcept();const d=$('#dlg');if(!d.open)d.showModal()};
+function openConcept(id){openId=null;editing=false;openCid=id;cEditing=false;renderConcept();const d=$('#dlg');if(!d.open)d.showModal()}
+function renderConcept(){
+  const B=$('#dB');const c=openCid==='__new'?{name:'',aliases:[],def:'',points:[]}:concepts.find(x=>x.id===openCid);
+  if(!c){$('#dT').textContent='這張卡已刪除';B.innerHTML='';return}
+  if(cEditing){
+    $('#dT').textContent=openCid==='__new'?'新增觀念':'編輯觀念';
+    B.innerHTML=`<div class="ef">
+      <div><label for="cName">名稱</label><input id="cName" value="${esc(c.name)}"></div>
+      <div><label for="cDef">一句話定義（用自己的話）</label><textarea id="cDef" style="min-height:90px">${esc(c.def)}</textarea></div>
+      <div><label for="cPts">重點（一行一點）</label><textarea id="cPts">${esc((c.points||[]).join('\n'))}</textarea></div>
+      <div><label for="cAl">其他叫法（用逗號分隔，用來自動找例子）</label><input id="cAl" value="${esc((c.aliases||[]).join(', '))}"></div>
+      <div class="acts"><button class="dark" type="button" id="cSave">儲存</button><button type="button" id="cCancel">取消</button></div></div>`;
+    $('#cCancel').onclick=()=>{if(openCid==='__new')$('#dlg').close();else{cEditing=false;renderConcept()}};
+    $('#cSave').onclick=async()=>{
+      const name=$('#cName').value.trim();if(!name){toast('先填名稱');$('#cName').focus();return}
+      const data={name,def:$('#cDef').value.trim(),points:$('#cPts').value.split('\n').map(x=>x.trim()).filter(Boolean),aliases:$('#cAl').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean),order:c.order??(concepts.length+1),updatedAt:new Date().toISOString()};
+      const b=$('#cSave');busy(b,true,'儲存中');
+      try{const ref=openCid==='__new'?db.collection('concepts').doc():db.doc('concepts/'+openCid);await ref.set(data);openCid=ref.id;cEditing=false;toast('已儲存');renderConcept()}
+      catch(err){busy(b,false);toast('儲存失敗：'+(err?.message||''))}
+    };
+    return;
+  }
+  const ex=examplesOf(c);
+  $('#dT').textContent=c.name;
+  B.innerHTML=`<p class="lead">${esc(c.def||'還沒寫定義')}</p>
+   <div class="sec"><div><h4>重點</h4>${li(c.points)}</div>
+   <div><h4>例子（${ex.length}）</h4>${ex.length?ex.map(e=>`<button type="button" class="ex" data-open="${esc(e.id)}"><span>${esc(e.date)}</span><b>${esc((e.symbol?e.symbol.toUpperCase()+' · ':'')+(e.ai?.title||''))}</b></button>`).join(''):'<p class="note">還沒有紀錄提到這個觀念。</p>'}</div></div>
+   ${c.aliases?.length?`<div class="tags" style="margin-top:16px">${c.aliases.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
+   <div class="acts" style="margin-top:20px"><button type="button" id="cEd">編輯</button><button type="button" id="cDel">刪除</button></div>`;
+  $('#cEd').onclick=()=>{cEditing=true;renderConcept()};
+  $('#cDel').onclick=async()=>{const data={...c};delete data.id;try{await db.doc('concepts/'+c.id).delete();$('#dlg').close();toast('已刪除觀念卡',async()=>{try{await db.doc('concepts/'+c.id).set(data);toast('已復原')}catch(x){toast('復原失敗')}})}catch(x){toast('刪除失敗')}};
+}
+function view(v){const c=v==='concepts';$('#vR').hidden=c;$('#vC').hidden=!c;$('#tR').setAttribute('aria-selected',String(!c));$('#tC').setAttribute('aria-selected',String(c))}
+$('#tR').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);view('')};
+$('#tC').onclick=()=>{location.hash='concepts';view('concepts')};
+addEventListener('hashchange',()=>view(location.hash.slice(1)));
+view(location.hash.slice(1));
 $('#dB').addEventListener('click',e=>{const i=e.target.closest('[data-z]');if(i){$('#zImg').src=i.src;$('#zoom').classList.add('on')}});
 $('#zoom').onclick=()=>$('#zoom').classList.remove('on');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#zoom').classList.remove('on')});
@@ -389,8 +459,9 @@ $('#iX').onclick=()=>$('#ins').close();
     if(!s.metadata.fromCache||s.size){clearTimeout(timer);loaded=true}
     if(!loaded)return;
     entries=s.docs.map(d=>({id:d.id,...d.data()}));
-    stats();drawChips();drawList();if(openId&&!editing)renderDetail();
+    stats();drawChips();drawList();drawConcepts();if(openId&&!editing)renderDetail();if(openCid&&!cEditing)renderConcept();
   },err=>{clearTimeout(timer);loaded=true;$('#list').innerHTML=`<div class="empty"><b>讀取失敗</b><p>${esc(err?.message||'')}</p></div>`});
+  db.collection('concepts').onSnapshot(s=>{cLoaded=true;concepts=s.docs.map(d=>({id:d.id,...d.data()}));stats();drawConcepts();if(openCid&&!cEditing)renderConcept();if(openId&&!editing)renderDetail()},err=>{cLoaded=true;$('#cgrid').innerHTML=`<div class="empty"><b>讀取失敗</b><p>${esc(err?.message||'')}</p></div>`});
   db.doc('insights/latest').get().then(s=>{if(s.exists)lastIns=s.data()}).catch(()=>{});
 })();
 (async()=>{assets=await claude.use('assets');})();
