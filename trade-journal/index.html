@@ -229,6 +229,7 @@ document.addEventListener('paste',e=>{
 
 // ---------- stats / list ----------
 const isNote=e=>e.kind==='note';
+const vid=e=>/^https:\/\/(www\.youtube\.com|youtu\.be)\//.test(e.url||'')?`<p style="margin:-6px 0 16px"><a class="btn" href="${esc(e.url)}" target="_blank" rel="noopener">▶ 看原影片</a></p>`:'';
 function stats(){$('#sN').textContent=entries.filter(e=>!isNote(e)).length;$('#sNo').textContent=entries.filter(isNote).length;$('#sC').textContent=concepts.length}
 function drawNotes(){
   const box=$('#nlist');if(!loaded)return;
@@ -236,7 +237,7 @@ function drawNotes(){
   if(!all.length){box.innerHTML=`<div class="empty"><b>還沒有學習筆記</b><p>影片、課程、文章的重點丟給 Claude，整理好會放在這裡。</p></div>`;return}
   const q=$('#nq').value.trim().toLowerCase();
   const arr=all.filter(e=>!q||[e.ai?.title,e.ai?.summary,e.text,...(e.ai?.tags||[]),...(e.ai?.sections||[]).flatMap(x=>[x.h,x.p,...(x.items||[]),...(x.steps||[])])].join(' ').toLowerCase().includes(q));
-  box.innerHTML=arr.length?arr.map(e=>`<button type="button" class="nc" data-open="${esc(e.id)}"><small>${esc(e.date)}${e.source?' · '+esc(e.source):''}</small><b>${esc(e.ai?.title||'未命名筆記')}</b><p>${esc(e.ai?.summary||'')}</p><div class="tags">${(e.ai?.sections||[]).length?`<span class="tag">${e.ai.sections.length} 個段落</span>`:''}${(e.ai?.tags||[]).filter(t=>t!=='學習筆記').slice(0,5).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div></button>`).join(''):`<div class="empty"><b>沒有符合的筆記</b></div>`;
+  box.innerHTML=arr.length?arr.map(e=>`<button type="button" class="nc" data-open="${esc(e.id)}"><small>${esc(e.date)}${e.source?' · '+esc(e.source):''}${e.url?' · ▶ 有影片連結':''}</small><b>${esc(e.ai?.title||'未命名筆記')}</b><p>${esc(e.ai?.summary||'')}</p><div class="tags">${(e.ai?.sections||[]).length?`<span class="tag">${e.ai.sections.length} 個段落</span>`:''}${(e.ai?.tags||[]).filter(t=>t!=='學習筆記').slice(0,5).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div></button>`).join(''):`<div class="empty"><b>沒有符合的筆記</b></div>`;
 }
 function resOf(e){if(typeof e.pnl==='number')return e.pnl>0?'win':e.pnl<0?'loss':'be';return e.ai?.result&&RES[e.ai.result]?e.ai.result:'unknown'}
 function tagsOf(e){return [...new Set([...(e.ai?.tags||[]),...(e.ai?.wrong?.length?[]:[])])].filter(t=>typeof t==='string')}
@@ -332,7 +333,7 @@ function renderDetail(){
   $('#dT').textContent=(e.symbol?e.symbol.toUpperCase()+' · ':'')+(a?.title||'未整理的復盤');
   B.innerHTML=`<div class="meta"><span>${esc(e.date)}</span>${e.direction?`<span><b>${esc(DIR[e.direction])}</b></span>`:''}${typeof e.pnl==='number'?`<span class="${cls(e.pnl)}"><b>${esc(fmt(e.pnl))} U</b></span>`:''}${a?.timeframe?`<span>週期 <b>${esc(a.timeframe)}</b></span>`:''}${a?.entry?`<span>進 <b>${esc(a.entry)}</b></span>`:''}${a?.exit?`<span>出 <b>${esc(a.exit)}</b></span>`:''}${a?.score?`<span>紀律分 <b>${a.score}/5</b></span>`:''}</div>
   ${e.images?.length?`<div class="gal">${e.images.map((im,i)=>`<figure><img alt="${esc(im.cap?(im.date?im.date+' ':'')+im.cap:'截圖 '+(i+1))}" src="${esc(imgUrl(im))}" data-z data-cap="${esc((im.date?im.date+'　':'')+(im.cap||''))}">${im.cap||im.date?`<figcaption>${im.date?`<b>${esc(im.date)}</b>`:''}${esc(im.cap||'')}</figcaption>`:''}</figure>`).join('')}</div><p class="galn">共 ${e.images.length} 張，左右滑動看，點圖放大</p>`:''}
-  ${isBusy?`<p class="lead"><span class="busy"></span> Claude 正在讀你的筆記和截圖…</p>`:a&&Array.isArray(a.sections)&&a.sections.length?`<p class="lead">${esc(a.summary)}</p>
+  ${isBusy?`<p class="lead"><span class="busy"></span> Claude 正在讀你的筆記和截圖…</p>`:a&&Array.isArray(a.sections)&&a.sections.length?`<p class="lead">${esc(a.summary)}</p>${vid(e)}
   <nav class="toc">${a.sections.map((x,i)=>`<a href="#" data-sec="${i}">${esc(x.h)}</a>`).join('')}</nav>
   <div class="notes">${a.sections.map((x,i)=>`<section id="ns${i}"><h4>${esc(x.h)}</h4>${x.p?`<p>${esc(x.p)}</p>`:''}${(x.steps||[]).length?'<ol>'+x.steps.map(t=>`<li>${esc(t)}</li>`).join('')+'</ol>':''}${(x.items||[]).length?li(x.items):''}</section>`).join('')}</div>
   <div class="tags" style="margin-top:14px">${(a.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div>`:a?`<p class="lead">${esc(a.summary)}</p>
