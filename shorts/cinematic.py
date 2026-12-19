@@ -108,7 +108,7 @@ def vignette(strength=.38):
 SAFE = (60, 105, 1253, 705)      # 原片 K 線區裡乾淨的部分（不含工具列、買賣按鈕），16:9
 def fullbleed(fr, zoom=1.0, cx=.5, cy=.5, region=None):
     """K 線滿版：裁切區域放大到 1920×1080，調色＋銳化。"""
-    h, w = fr.shape[:2]
+    h, w = fr.shape[:2]; zoom = max(zoom, 1.0)
     if region is None and SAFE: region0 = SAFE
     else: region0 = None
     if region0 and zoom == 1.0: region = region0
@@ -118,6 +118,7 @@ def fullbleed(fr, zoom=1.0, cx=.5, cy=.5, region=None):
     if region: x0, y0, rw, rh = region
     else:
         rw, rh = w / zoom, h / zoom; x0 = min(max(cx * w - rw / 2, 0), w - rw); y0 = min(max(cy * h - rh / 2, 0), h - rh)
+    x0, y0 = max(x0, 0), max(y0, 0); rw, rh = min(rw, w - x0), min(rh, h - y0)
     im = Image.fromarray(grade(fr)).resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + rw, y0 + rh))   # 次像素裁切，推鏡不抖
     return im.filter(ImageFilter.UnsharpMask(radius=1.4, percent=60, threshold=2)).convert('RGBA'), (x0, y0, rw, rh)
 

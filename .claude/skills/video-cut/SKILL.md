@@ -90,3 +90,5 @@ description: 把一支教學錄影（例如 TradingView 畫圖講解）剪成精
   - 輸出 H.264 High、yuv420p、CFR 30（`-fps_mode cfr`）、AAC 48kHz、`-shortest`、`+faststart`。
   - 驗收：ffprobe 檢查所有幀間隔都是 1/30、影音長度差 <0.05s；用相鄰幀差找孤立停格、突跳和黑幀，再抽格目視。
 - 使用者偏好：結尾「從 K 線到買賣點」維持橫向時間軸＋圓點依序亮起的版本（試過結構演化動畫，使用者選擇保留原版）。
+- 照片推鏡用「成片時間」計時（不是原片秒數，否則去停頓的剪接點會讓推鏡跳）。推鏡等速、換鏡時仍在動，不要減速停住再切。轉場期間舊畫面要繼續渲染、繼續動，不能用凍結的最後一格。
+- 原片 TradingView 上的「纏中說禪」文字標籤要去掉：`cine_render.py` 的 `clean()` 每格用模板（`shorts/assets/wm_chanzhong.npy`）比對位置，再用 OpenCV inpaint 修補（需要 `opencv-python-headless`）。

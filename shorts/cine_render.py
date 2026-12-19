@@ -253,7 +253,7 @@ def photo(name):
     return _ph[name]
 def kenburns(img, p, z0=1.04, z1=1.12, ax=.5, ay=.5, size=(W, H)):
     """緩慢推近：從 z0 推到 z1，裁成目標比例。"""
-    tw, th = size; iw, ih = img.size; base = max(tw / iw, th / ih); z = base * (z0 + (z1 - z0) * ease_io(p))
+    tw, th = size; iw, ih = img.size; base = max(tw / iw, th / ih); z = base * (z0 + (z1 - z0) * min(p, 1.3))   # 等速推近（起步在 r_photo 柔和加速），換鏡時仍在動，不會先停住再切
     cw, ch = tw / z, th / z; x0 = min(max(ax * iw - cw / 2, 0), iw - cw); y0 = min(max(ay * ih - ch / 2, 0), ih - ch)
     return img.resize(size, Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch)).convert('RGBA')   # 次像素，慢推不抖
 def credit(im, name):
@@ -268,7 +268,7 @@ def feather_mask(side, frac=.56, soft=260):
         _feather[k] = Image.fromarray((np.repeat(a[None, :], H, 0) * 255).astype(np.uint8))
     return _feather[k]
 def r_photo(fr, st, sc):
-    k = st - sc['o0']; dur = sc['t1'] - sc['t0']; p = k / max(dur, .1); mode = sc.get('mode', 'full')
+    k = sc['_lt']; dur = sc['t1'] - sc['t0']; p = (k - .3 * (1 - math.exp(-k / .3))) / max(dur * .85, .1); mode = sc.get('mode', 'full')
     ph = photo(sc['img'])
     if mode == 'full':
         im = kenburns(ph, p, *sc.get('kb', (1.04, 1.12, .5, .5)))
@@ -316,12 +316,21 @@ def transition(k, a, b, q):
         return o_
     return Image.blend(a, b, e)
 
+# 去除原片 TradingView 上的「纏中說禪」文字標籤（含選取框與滑鼠游標）：每格模板比對位置，再用周圍背景修補
+import cv2
+_WM = np.load(os.path.join(ROOT, 'shorts/assets/wm_chanzhong.npy'))
+def clean(a):
+    g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY); r = cv2.matchTemplate(g, _WM, cv2.TM_CCOEFF_NORMED); _, mx, _, (x, y) = cv2.minMaxLoc(r)
+    if mx < .55: return a
+    th, tw = _WM.shape; m = np.zeros(g.shape, np.uint8); m[max(y - 9, 0):y + th + 18, max(x - 11, 0):x + tw + 24] = 255
+    return cv2.inpaint(np.ascontiguousarray(a), m, 6, cv2.INPAINT_TELEA)
+
 FR = {}
 def grab(t):
     if t not in FR:
         r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.3f}', '-i', SRC, '-frames:v', '1', '-vf', f'crop={CW_}:{CH_}:{CX_}:{CY_}',
                             '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
-        FR[t] = np.frombuffer(r, np.uint8).reshape(CH_, CW_, 3)
+        FR[t] = clean(np.frombuffer(r, np.uint8).reshape(CH_, CW_, 3))
     return FR[t]
 CX_, CY_, CW_, CH_ = P['CHART']
 SCENES = P.get('SCENES', [])
@@ -330,9 +339,26 @@ def scene_at(st):
         if sc['t0'] <= st < sc['t1']: return sc
     return None
 
+def draw(sc, kind, fr, st, t, lt, chap, ch_t):
+    if kind == 'quote': im = r_quote(fr, st, sc)
+    elif kind == 'name':
+        foc = sc.get('focus', [[0, None]])[0][1] if sc.get('focus') else None
+        dfn = sc['defs'][foc][0][1] if foc is not None else None
+        im = sc_name(fr, st - sc['o0'], focus=foc, define=dfn, mini=zone_mini if foc == 0 else None)
+    elif kind == 'zoom': im = sc_zoom(grab(sc['freeze']), lt, sc['box'], sc['to'], sc['label'], sc.get('sub', ''))
+    elif kind == 'data': im = sc_data(fr, lt, sc['csv'], sc.get('big', sc['label']), sc['source'])
+    elif kind == 'zone': im = r_zone(fr, st, sc)
+    elif kind == 'map': im = r_map(fr, st, sc)
+    elif kind == 'rail': im = r_title(fr, st, sc)
+    elif kind == 'photo': im = r_photo(fr, st, sc)
+    else:
+        kk = t - ch_t; im, _ = fullbleed(fr, zoom=1.0 + .05 * min(kk / 12, 1), cx=.5, cy=.45)
+        im.alpha_composite(vignette(.3)); chapter_title(im, kk, chap)
+    return im
+
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', FPS_RATE, '-i', '-',
                         '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p', os.path.join(OUT, 'video.mp4')], stdin=subprocess.PIPE)
-EVENTS = []; prev_ch, ch_t = None, 0; last_im = None; last_key = None; tr = None; last_kind = None; last_ch = None
+EVENTS = []; prev_ch, ch_t = None, 0; last_im = None; last_key = None; tr = None; last_kind = None; last_ch = None; prev_draw = None; last_fr = None
 for ci, c in enumerate(clips):
     if c['chapter'] != prev_ch:
         prev_ch, ch_t = c['chapter'], c['t0']
@@ -346,40 +372,34 @@ for ci, c in enumerate(clips):
             dd.stdout.close(); dd.wait()
     fr = None
     for i, (buf, st) in enumerate(frames()):
-        if len(buf) == CW_ * CH_ * 3: fr = np.frombuffer(buf, np.uint8).reshape(CH_, CW_, 3)
+        if len(buf) == CW_ * CH_ * 3: fr = clean(np.frombuffer(buf, np.uint8).reshape(CH_, CW_, 3))
         t = c['t0'] + i / FPS; sc = scene_at(st)
         if sc and 'o0' not in sc:
-            sc['o0'] = st; EVENTS.append(('scene', t))
+            sc['o0'] = st; sc['ot0'] = t; EVENTS.append(('scene', t))
             for nt, _ in sc.get('nodes', []): EVENTS.append(('node', t + (nt - st) / 1.0))
         kind = sc['kind'] if sc else None
-        if kind == 'quote': im = r_quote(fr, st, sc)
-        elif kind == 'name':
-            foc = sc.get('focus', [[0, None]])[0][1] if sc.get('focus') else None
-            dfn = sc['defs'][foc][0][1] if foc is not None else None
-            im = sc_name(fr, st - sc['o0'], focus=foc, define=dfn, mini=zone_mini if foc == 0 else None)
-        elif kind == 'zoom': im = sc_zoom(grab(sc['freeze']), st - sc['o0'], sc['box'], sc['to'], sc['label'], sc.get('sub', ''))
-        elif kind == 'data': im = sc_data(fr, st - sc['o0'], sc['csv'], sc.get('big', sc['label']), sc['source'])
-        elif kind == 'zone': im = r_zone(fr, st, sc)
-        elif kind == 'map': im = r_map(fr, st, sc)
-        elif kind == 'rail': im = r_title(fr, st, sc)
-        elif kind == 'photo': im = r_photo(fr, st, sc)
-        else:
-            kk = t - ch_t; im, _ = fullbleed(fr, zoom=1.0 + .05 * min(kk / 12, 1), cx=.5, cy=.45)
-            im.alpha_composite(vignette(.3)); chapter_title(im, kk, c['chapter'])
+        lt = (t - sc['ot0']) if sc else 0          # 場景內的「成片時間」：連續動態都用它，去掉停頓的剪接點不會讓推鏡跳格
+        if sc: sc['_lt'] = lt
+        im = draw(sc, kind, fr, st, t, lt, c['chapter'], ch_t)
         # 轉場不再全部交叉淡化：依情境輪替 擦出 / 推移 / 穿越推進 / 光圈 / 暗場 / 單次閃白
         key = id(sc) if sc else ('chart', c['chapter'])
         if last_key is not None and key != last_key:
             tk_ = sc.get('tr') if sc and sc.get('tr') else ('dip' if c['chapter'] != last_ch else 'wipe' if kind == 'photo' else
                    'push' if last_kind == 'photo' else 'zoom' if kind in ('zoom', 'data') else 'iris' if kind in ('name', 'zone') else 'fade')
-            tr = (last_im, t, tk_); EVENTS.append(('trans', t, tk_))
+            tr = (last_im, t, tk_, prev_draw); EVENTS.append(('trans', t, tk_))
         elif last_key is not None and i == 0 and ci:      # 同一場景內的剪接點：0.2 秒微溶接，背景 K 線不硬跳
-            tr = (last_im, t, 'cut')
+            tr = (last_im, t, 'cut', None)
         if tr and t - tr[1] < TDUR.get(tr[2], .45):
-            im = transition(tr[2], tr[0], im, (t - tr[1]) / TDUR.get(tr[2], .45))
+            old = tr[0]
+            if tr[3] is not None:      # 舊畫面在轉場期間繼續動（不凍結成靜止圖）
+                psc, pkind, pchap, pch_t, pst, pt = tr[3]; ost = pst + (t - pt)     # 舊場景用自己的時間往前推
+                if psc is not None: psc['_lt'] = t - psc['ot0']
+                old = draw(psc, pkind, last_fr, ost, t, psc['_lt'] if psc else 0, pchap, pch_t)
+            im = transition(tr[2], old, im, (t - tr[1]) / TDUR.get(tr[2], .45))
         if sc and sc.get('flash_at') and 0 <= st - sc['flash_at'] < .5:     # 單次閃光（香檳金），落在關鍵句
             if 'flashed' not in sc: sc['flashed'] = 1; EVENTS.append(('trans', t, 'flash'))
             q_ = (st - sc['flash_at']) / .5; im.alpha_composite(Image.new('RGBA', (W, H), (255, 240, 214, int(255 * .36 * ease_io(min(1, q_ / .3)) * (1 - max(0, q_ - .3) / .7) ** 2))))
-        last_key, last_kind, last_ch = key, kind, c['chapter']; last_im = im.copy()
+        last_key, last_kind, last_ch = key, kind, c['chapter']; last_im = im.copy(); prev_draw = (sc, kind, c['chapter'], ch_t, st, t); last_fr = fr
         im.alpha_composite(low_gradient())
         if kind != 'quote':
             for s_, e_, img in caps:
