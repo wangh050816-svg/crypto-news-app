@@ -81,3 +81,4 @@ description: 把一支教學錄影（例如 TradingView 畫圖講解）剪成精
 - 轉場（參考「影片多元化技能」）：不要全部交叉淡化。預設規則：換章 `dip`（壓暗再亮）、進圖片 `wipe`（柔邊擦出）、離開圖片 `push`（視差推移）、進局部放大或數據 `zoom`（穿越推進）、進名詞拆解或中樞 `iris`（柔光圈），其他 `fade`。場景可用 `tr=` 指定；`flash_at=` 全片只用一次，放在最關鍵那一句。推移、擦出、推進配很輕的 whoosh。
 - 配樂：真實曲目優先，用 Mixkit 免費授權（可商用、免署名，但不能單獨轉散布，所以 mp3 放 `shorts/out/_music/`、不進 git）。直接下載 `https://assets.mixkit.co/music/<id>/<id>.mp3`（網頁常 429）。`MUSIC_FILE`、`MUSIC_START`、`MUSIC_VOL`（約 .24）；腳本會先把曲子降速 1/SPEED，成片加速後回到原曲速度；人聲出現自動壓低 60%。講解類選安靜的（598 we-will-get-it 最穩）。
 - 長度與檢查同 Editorial：60 秒內、SPEED 1.1–1.25、0 秒進鉤子；渲染完 ffprobe 對影音長度、抽格看缺字、遮擋、圖片融合。沒有 NLE 專案檔，專案 .py 就是可二次修改的時間軸。
+- 交付：高畫質 `final.mp4`（crf 16）＋手機輕量版 `final-mobile.mp4`（`-crf 21 -maxrate 7M -bufsize 14M`，約 10–15MB，音訊直接複製）。
