@@ -72,3 +72,12 @@ description: 把一支教學錄影（例如 TradingView 畫圖講解）剪成精
 - 聲音：去點擊＋降噪沿用 build.py；低音量氛圍音（`MUSIC_VOL` 約 .3，人聲出現自動壓低、每個和弦慢起慢收不爆音）＋細緻音效（換章低頻、地圖節點輕點）。
 - 輸出維持原片 1080p、原幀率；渲染完用 ffprobe 確認影像與聲音長度一致，並抽格檢查缺字、遮擋、對位。
 
+
+## Cinematic 風格（目前版本，使用者認可；取代上面 Editorial 的「左圖右文」版面）
+- 渲染器：`python3 shorts/cine_render.py shorts/projects/<名稱>.py`（視覺元件在 `shorts/cinematic.py`；`python3 shorts/cinematic.py frames` 先出 3–5 張風格幀給使用者確認再跑全片）。範例專案 `projects/ed-intro.py`。
+- 方向：現代財經媒體 motion graphics ＋ 電影級金融紀錄片。K 線滿版或大面積（`SAFE` 裁掉 TradingView 工具列），背景是低對比市場質感（模糊 K 線、格線、價格數字、銅色光暈），大字重的動態標題（`[ ]` 包起來的字是香檳金漸層），遮罩、層次、慢推鏡、數據動畫。不要固定左圖右文、不要英文角標、細線和裝飾字。畫面要亮、對比夠。
+- 字幕：置中底部、大字（54px Bold），最多兩行，鉤子期間不放。右上角固定「教學分享 · 非投資建議」。
+- 真實圖片：用 Unsplash API（`$UNSPLASH_ACCESS_KEY`，`Authorization: Client-ID`），每支 4–6 處、每處 2–4 秒；下載前必須呼叫 `links.download_location`，攝影師署名寫在畫面右下（Photo: 名字 / Unsplash）和貼文說明裡，記錄在 `shorts/assets/unsplash/credits.json`。`photo` 場景有 `full`（滿版慢推＋大字）和 `inset`（K 線在後、圖片羽化遮罩貼一側）；圖片降飽和＋銅色調，跟黑金風格融合。
+- 轉場（參考「影片多元化技能」）：不要全部交叉淡化。預設規則：換章 `dip`（壓暗再亮）、進圖片 `wipe`（柔邊擦出）、離開圖片 `push`（視差推移）、進局部放大或數據 `zoom`（穿越推進）、進名詞拆解或中樞 `iris`（柔光圈），其他 `fade`。場景可用 `tr=` 指定；`flash_at=` 全片只用一次，放在最關鍵那一句。推移、擦出、推進配很輕的 whoosh。
+- 配樂：真實曲目優先，用 Mixkit 免費授權（可商用、免署名，但不能單獨轉散布，所以 mp3 放 `shorts/out/_music/`、不進 git）。直接下載 `https://assets.mixkit.co/music/<id>/<id>.mp3`（網頁常 429）。`MUSIC_FILE`、`MUSIC_START`、`MUSIC_VOL`（約 .24）；腳本會先把曲子降速 1/SPEED，成片加速後回到原曲速度；人聲出現自動壓低 60%。講解類選安靜的（598 we-will-get-it 最穩）。
+- 長度與檢查同 Editorial：60 秒內、SPEED 1.1–1.25、0 秒進鉤子；渲染完 ffprobe 對影音長度、抽格看缺字、遮擋、圖片融合。沒有 NLE 專案檔，專案 .py 就是可二次修改的時間軸。

@@ -10,7 +10,9 @@ SRC = 'shorts/src/ed1.mp4'
 CHART = (70, 128, 1440, 810)      # 原片裡 K 線圖的區域
 SQUEEZE = .25
 SPEED = 1.18
-MUSIC_VOL = .30
+MUSIC_VOL = .24
+MUSIC_FILE = 'shorts/out/_music/598-we-will-get-it.mp3'   # Mixkit 免費授權；mp3 不進 git（fetch：assets.mixkit.co/music/598/598.mp3）
+MUSIC_START = 4.0
 FOOTER = '教學分享 · 非投資建議'
 CHAPTERS = {'c1': ('01', '認識纏論'), 'c2': ('02', '纏｜中樞'), 'c3': ('03', '禪｜破解之道'), 'c4': ('04', '學習地圖')}
 
@@ -42,20 +44,27 @@ SCENES = [
     dict(kind='quote', t0=154.0, t1=162.5, label='纏中說禪的最終境界',
          lines=[(156.84, '將糾纏的行情與人心，'), (159.9, '轉變成[不糾纏]的狀態。')]),
     dict(kind='name', t0=73.3, t1=75.7),
-    dict(kind='rail', t0=63.3, t1=68.4, label='ORIGIN', y=300,
-         lines=[(63.5, '中國原創', 34), (65.86, '技術分析交易理論', 20)]),
-    dict(kind='data', t0=182.5, t1=186.6, label='A 股 · 上證指數', title='[月收盤] 1997 – 2026', draw=2.4,
+    # Unsplash 真實照片（shorts/assets/unsplash，credits.json 有攝影師與連結）
+    dict(kind='photo', img='shanghai', mode='full', t0=63.3, t1=68.4, kb=(1.02, 1.1, .45, .55), ty=470,
+         lines=[(63.5, '中國原創', 128), (65.86, '技術分析交易理論', 52)]),
+    dict(kind='data', t0=182.5, t1=186.6, label='A 股 · 上證指數', big='A 股 · [上證指數]', title='[月收盤] 1997 – 2026', draw=2.4,
          csv='shorts/assets/sse-composite-monthly.csv', source='資料：Yahoo Finance（000001.SS，月線收盤）'),
     dict(kind='name', t0=101.7, t1=105.7, focus=[(102.0, 0)], defs={0: [(102.94, '價格的重疊區間', 44)]}),
     # K 線局部放大：用原片 40s 那一格（講者畫的中樞框），講到「中樞／陣地戰」時推近並描出中樞
-    dict(kind='zoom', t0=109.8, t1=117.2, freeze=40.0, to=(150, 200, 900, 506), box=(251, 345, 1353, 541),
+    dict(kind='zoom', t0=109.8, t1=114.6, freeze=40.0, to=(150, 200, 900, 506), box=(251, 345, 1353, 541),
          zdur=1.2, odelay=.7, label='中樞', sub='多空博弈的區域'),
-    dict(kind='zone', t0=117.3, t1=121.3, dur=1.8, words=[(119.92, '貪婪', (.30, .06)), (120.8, '糾結', (.55, .06))]),
+    dict(kind='photo', img='chess', mode='inset', side='right', t0=114.6, t1=117.25, ty=380,
+         lines=[(115.24, '多空博弈', 128)]),
+    dict(kind='photo', img='stress', mode='full', t0=117.3, t1=121.3, kb=(1.06, 1.14, .5, .35), ty=430,
+         lines=[(119.42, '人性的', 52), (119.92, '貪婪', 128), (120.8, '與糾結', 128)]),
     dict(kind='name', t0=138.6, t1=141.05, focus=[(139.0, 3)], defs={3: [(139.9, '破解之道', 44)]}),
-    dict(kind='zone', t0=141.05, t1=153.8,
-         breakout=dict(t=145.08, labels=[(145.08, '破解之道'), (148.24, '開竅'), (149.5, '領悟'), (152.88, '平靜')])),
-    dict(kind='rail', t0=198.4, t1=206.3, label='NOTE', y=300,
-         lines=[(198.5, '全新的交易體系', 30), (202.82, '邏輯與規則較複雜', 20)]),
+    dict(kind='zone', t0=141.05, t1=149.75, flash_at=145.08,   # 全片唯一一次閃光：突破中樞那一刻
+         breakout=dict(t=145.08, labels=[(145.08, '破解之道'), (148.24, '開竅'), (149.5, '領悟')])),
+    dict(kind='photo', img='zen', mode='full', t0=149.75, t1=153.8, kb=(1.03, 1.1, .55, .45), ty=430,
+         lines=[(150.3, '困境中', 52), (152.88, '找到平靜', 128)]),
+    dict(kind='photo', img='rope', mode='inset', side='left', t0=198.4, t1=202.75, ty=380,
+         lines=[(198.5, '全新的', 52), (200.3, '交易體系', 128)]),
+    dict(kind='rail', t0=202.75, t1=206.3, lines=[(202.82, '邏輯與規則', 128), (203.9, '比較複雜', 52)]),
     dict(kind='map', t0=216.3, t1=240.8, label='ROADMAP', title='從 K 線到[買賣點]',
          nodes=[(218.46, 'K 線'), (219.38, '分型'), (220.24, '筆'), (220.66, '線段'), (221.76, '中樞'), (222.56, '走勢類型'), (239.68, '買賣點')]),
 ]
@@ -71,5 +80,7 @@ CAPTION = '''
 最終境界：把糾纏的行情與人心，變成不糾纏的狀態。
 
 教學分享 · 非投資建議
+圖片：Unsplash（Freeman Zhou、Felix Mittermeier、Vitaly Gariev、Cezar Sampaio、Robert Zunikoff）
+數據：Yahoo Finance 上證指數（000001.SS）月線
 #纏論 #纏中說禪 #中樞 #技術分析 #比特幣
 '''
