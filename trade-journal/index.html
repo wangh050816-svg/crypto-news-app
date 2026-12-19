@@ -103,7 +103,10 @@ dialog::backdrop{background:#000b}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:15px;margin-bottom:14px}
 .meta b{color:var(--ink)}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:6px;padding-bottom:6px}
-.gal img{height:min(62vh,520px);width:auto;max-width:none;flex:none;scroll-snap-align:start;cursor:zoom-in;background:var(--soft)}
+.gal figure{margin:0;flex:none;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;max-width:min(88vw,720px)}
+.gal img{height:auto;width:auto;max-height:min(62vh,520px);max-width:100%;align-self:flex-start;cursor:zoom-in;background:var(--soft)}
+.gal figcaption{font-size:13px;line-height:1.45;color:var(--ink,inherit)}
+.gal figcaption b{display:inline-block;background:#e4002b;color:#fff;padding:0 6px;margin-right:6px;font-weight:700}
 .galn{font-size:13px;color:var(--mute);margin:0 0 16px}
 .sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
 @media(max-width:640px){.sec{grid-template-columns:minmax(0,1fr)}dialog{width:100vw;max-width:100vw;max-height:100%;height:100%;margin:0}.dh{padding:16px 16px 0}.db{padding:12px 16px 32px}}
@@ -124,7 +127,8 @@ details summary{cursor:pointer;color:var(--mute);margin-top:18px;min-height:32px
 .ef{display:grid;gap:10px}
 .ef textarea{min-height:90px}
 .zoom{position:fixed;inset:0;background:#000e;display:none;place-items:center;z-index:9;cursor:zoom-out;padding:12px}
-.zoom.on{display:grid}.zoom img{max-width:100%;max-height:100%}
+.zoom.on{display:grid}.zoom>div{display:flex;flex-direction:column;align-items:center}.zoom img{max-width:100%;max-height:calc(100vh - 80px)}
+.zoom p{color:#fff;margin:8px 0 0;font-size:14px;text-align:center}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;display:none;gap:12px;align-items:center;z-index:10;max-width:calc(100vw - 32px)}
 .toast.on{display:flex}.toast button{color:var(--bg);border-color:var(--bg);min-height:36px}
 .busy{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
@@ -174,9 +178,8 @@ details summary{cursor:pointer;color:var(--mute);margin-top:18px;min-height:32px
   </section>
 </div></main>
 
-<dialog id="dlg" aria-labelledby="dT"><div class="dh"><h2 id="dT"></h2><button type="button" id="dX" aria-label="關閉">關閉</button></div><div class="db" id="dB"></div></dialog>
+<dialog id="dlg" aria-labelledby="dT"><div class="dh"><h2 id="dT"></h2><button type="button" id="dX" aria-label="關閉">關閉</button></div><div class="db" id="dB"></div><div class="zoom" id="zoom"><div><img alt="放大的截圖" id="zImg"><p id="zCap"></p></div></div></dialog>
 <dialog id="ins" aria-labelledby="iT"><div class="dh"><h2 id="iT">整體回顧</h2><button type="button" id="iX" aria-label="關閉">關閉</button></div><div class="db" id="iB"></div></dialog>
-<div class="zoom" id="zoom"><img alt="放大的截圖" id="zImg"></div>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button type="button" id="tBtn" hidden>復原</button></div>
 
 <script>
@@ -328,7 +331,7 @@ function renderDetail(){
   const a=e.ai;const isBusy=aiBusy.has(e.id);
   $('#dT').textContent=(e.symbol?e.symbol.toUpperCase()+' · ':'')+(a?.title||'未整理的復盤');
   B.innerHTML=`<div class="meta"><span>${esc(e.date)}</span>${e.direction?`<span><b>${esc(DIR[e.direction])}</b></span>`:''}${typeof e.pnl==='number'?`<span class="${cls(e.pnl)}"><b>${esc(fmt(e.pnl))} U</b></span>`:''}${a?.timeframe?`<span>週期 <b>${esc(a.timeframe)}</b></span>`:''}${a?.entry?`<span>進 <b>${esc(a.entry)}</b></span>`:''}${a?.exit?`<span>出 <b>${esc(a.exit)}</b></span>`:''}${a?.score?`<span>紀律分 <b>${a.score}/5</b></span>`:''}</div>
-  ${e.images?.length?`<div class="gal">${e.images.map((im,i)=>`<img alt="截圖 ${i+1}" src="${esc(imgUrl(im))}" data-z>`).join('')}</div><p class="galn">共 ${e.images.length} 張，左右滑動看，點圖放大</p>`:''}
+  ${e.images?.length?`<div class="gal">${e.images.map((im,i)=>`<figure><img alt="${esc(im.cap?(im.date?im.date+' ':'')+im.cap:'截圖 '+(i+1))}" src="${esc(imgUrl(im))}" data-z data-cap="${esc((im.date?im.date+'　':'')+(im.cap||''))}">${im.cap||im.date?`<figcaption>${im.date?`<b>${esc(im.date)}</b>`:''}${esc(im.cap||'')}</figcaption>`:''}</figure>`).join('')}</div><p class="galn">共 ${e.images.length} 張，左右滑動看，點圖放大</p>`:''}
   ${isBusy?`<p class="lead"><span class="busy"></span> Claude 正在讀你的筆記和截圖…</p>`:a&&Array.isArray(a.sections)&&a.sections.length?`<p class="lead">${esc(a.summary)}</p>
   <nav class="toc">${a.sections.map((x,i)=>`<a href="#" data-sec="${i}">${esc(x.h)}</a>`).join('')}</nav>
   <div class="notes">${a.sections.map((x,i)=>`<section id="ns${i}"><h4>${esc(x.h)}</h4>${x.p?`<p>${esc(x.p)}</p>`:''}${(x.steps||[]).length?'<ol>'+x.steps.map(t=>`<li>${esc(t)}</li>`).join('')+'</ol>':''}${(x.items||[]).length?li(x.items):''}</section>`).join('')}</div>
@@ -373,7 +376,7 @@ function renderEdit(e){
     const lines=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
     const p=$('#ePnl').value.trim();
     const next={...e};delete next.id;
-    Object.assign(next,{date:$('#eDate').value||e.date,symbol:$('#eSym').value.trim(),direction:$('#eDir').value,pnl:p===''?null:Number(p),text:$('#eText').value,images:editImgs.filter(x=>x.id).map(x=>({id:x.id,url:x.url})),updatedAt:new Date().toISOString()});
+    Object.assign(next,{date:$('#eDate').value||e.date,symbol:$('#eSym').value.trim(),direction:$('#eDir').value,pnl:p===''?null:Number(p),text:$('#eText').value,images:editImgs.filter(x=>x.id).map(x=>{const o={id:x.id,url:x.url};if(x.cap)o.cap=x.cap;if(x.date)o.date=x.date;return o}),updatedAt:new Date().toISOString()});
     if(e.ai)next.ai={...e.ai,title:$('#eTitle').value.trim(),summary:$('#eSum').value.trim(),right:lines('#eRight'),wrong:lines('#eWrong'),lessons:lines('#eLess'),tags:$('#eTags').value.split(/[,，]/).map(s=>s.trim().replace(/^#/,'')).filter(Boolean)};
     const btn=$('#eSave');busy(btn,true,'儲存中');
     try{await db.doc('reviews/'+e.id).set(next);editing=false;toast('已更新');renderDetail()}catch(err){busy(btn,false);toast('儲存失敗：'+(err?.message||''))}
@@ -447,7 +450,7 @@ $('#tC').onclick=()=>{location.hash='concepts';view('concepts')};
 $('#tN').onclick=()=>{location.hash='notes';view('notes')};
 addEventListener('hashchange',()=>view(location.hash.slice(1)));
 view(location.hash.slice(1));
-$('#dB').addEventListener('click',e=>{const i=e.target.closest('[data-z]');if(i){$('#zImg').src=i.src;$('#zoom').classList.add('on')}});
+$('#dB').addEventListener('click',e=>{const i=e.target.closest('[data-z]');if(i){$('#zImg').src=i.src;$('#zCap').textContent=i.dataset.cap||'';$('#zoom').classList.add('on')}});
 $('#zoom').onclick=()=>$('#zoom').classList.remove('on');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#zoom').classList.remove('on')});
 
