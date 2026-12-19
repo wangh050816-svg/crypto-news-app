@@ -18,8 +18,10 @@ exec(open(sys.argv[1], encoding='utf-8').read(), P)
 NAME = os.path.splitext(os.path.basename(sys.argv[1]))[0]
 OUT = os.path.join(HERE, 'out', NAME); os.makedirs(OUT, exist_ok=True)
 SRC = os.path.join(ROOT, P['SRC'])
-FPS, SR = P.get('FPS', 30), 44100
-SPEED = P.get('SPEED', 1.0)                       # 語速（atempo 保持音高）；畫面同倍率，最後重新取樣回原幀率
+SR = 44100
+SPEED = P.get('SPEED', 1.0)                       # 語速（atempo 保持音高）
+FPS_OUT = P.get('FPS', 30); FPS = FPS_OUT / SPEED  # 以 FPS_OUT/SPEED 算圖，加速後剛好回到 30 fps，不丟格（推鏡才順）
+FPS_RATE = f'{FPS_OUT * 1000}/{round(SPEED * 1000)}'
 W, H = 1920, 1080                                  # 維持原片 1080p
 
 INK, PANEL, TEXT, GOLD = (21, 23, 27), (38, 42, 48), (245, 245, 245), (197, 165, 117)
@@ -253,7 +255,7 @@ def kenburns(img, p, z0=1.04, z1=1.12, ax=.5, ay=.5, size=(W, H)):
     """緩慢推近：從 z0 推到 z1，裁成目標比例。"""
     tw, th = size; iw, ih = img.size; base = max(tw / iw, th / ih); z = base * (z0 + (z1 - z0) * ease_io(p))
     cw, ch = tw / z, th / z; x0 = min(max(ax * iw - cw / 2, 0), iw - cw); y0 = min(max(ay * ih - ch / 2, 0), ih - ch)
-    return img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize(size, Image.BICUBIC).convert('RGBA')
+    return img.resize(size, Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch)).convert('RGBA')   # 次像素，慢推不抖
 def credit(im, name):
     c = CREDITS[name]; f = text(f'Photo: {c["photographer"].split()[0]} {c["photographer"].split()[-1]} / Unsplash', 18, 500, MUTED)
     put(im, f, W - 96 - f.width, 1046 - f.height)
@@ -288,7 +290,7 @@ def r_photo(fr, st, sc):
     return im
 
 
-TDUR = {'dip': .6, 'push': .42, 'zoom': .4, 'iris': .5, 'wipe': .5, 'flash': .5, 'fade': .4}
+TDUR = {'cut': .2, 'dip': .6, 'push': .42, 'zoom': .4, 'iris': .5, 'wipe': .5, 'flash': .5, 'fade': .4}
 _yy, _xx = np.mgrid[0:H, 0:W]; _RAD = np.hypot(_xx - W / 2, (_yy - H / 2) * 1.1); _XR = np.arange(W)[None, :].repeat(H, 0)
 def _scale(img, z):
     w_, h_ = int(W * z), int(H * z); r_ = img.resize((w_, h_), Image.BILINEAR)
@@ -328,7 +330,7 @@ def scene_at(st):
         if sc['t0'] <= st < sc['t1']: return sc
     return None
 
-enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', FPS_RATE, '-i', '-',
                         '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p', os.path.join(OUT, 'video.mp4')], stdin=subprocess.PIPE)
 EVENTS = []; prev_ch, ch_t = None, 0; last_im = None; last_key = None; tr = None; last_kind = None; last_ch = None
 for ci, c in enumerate(clips):
@@ -338,7 +340,7 @@ for ci, c in enumerate(clips):
     plan = [(c['s'], c['n'])] if c.get('free_video') else [(a_, round((b_ - a_) * FPS)) for a_, b_ in c['segs']]
     def frames():
         for a_, m_ in plan:
-            dd = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{a_:.3f}', '-i', SRC, '-t', f'{m_ / FPS + .2:.3f}', '-r', str(FPS), '-frames:v', str(m_),
+            dd = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{a_:.3f}', '-i', SRC, '-t', f'{m_ / FPS + .2:.3f}', '-r', FPS_RATE, '-frames:v', str(m_),
                                    '-vf', f'crop={CW_}:{CH_}:{CX_}:{CY_}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
             for k_ in range(m_): yield dd.stdout.read(CW_ * CH_ * 3), a_ + k_ / FPS
             dd.stdout.close(); dd.wait()
@@ -370,16 +372,21 @@ for ci, c in enumerate(clips):
             tk_ = sc.get('tr') if sc and sc.get('tr') else ('dip' if c['chapter'] != last_ch else 'wipe' if kind == 'photo' else
                    'push' if last_kind == 'photo' else 'zoom' if kind in ('zoom', 'data') else 'iris' if kind in ('name', 'zone') else 'fade')
             tr = (last_im, t, tk_); EVENTS.append(('trans', t, tk_))
+        elif last_key is not None and i == 0 and ci:      # 同一場景內的剪接點：0.2 秒微溶接，背景 K 線不硬跳
+            tr = (last_im, t, 'cut')
         if tr and t - tr[1] < TDUR.get(tr[2], .45):
             im = transition(tr[2], tr[0], im, (t - tr[1]) / TDUR.get(tr[2], .45))
         if sc and sc.get('flash_at') and 0 <= st - sc['flash_at'] < .5:     # 單次閃光（香檳金），落在關鍵句
             if 'flashed' not in sc: sc['flashed'] = 1; EVENTS.append(('trans', t, 'flash'))
-            q_ = (st - sc['flash_at']) / .5; im.alpha_composite(Image.new('RGBA', (W, H), (255, 240, 214, int(255 * .42 * (1 - q_) ** 2))))
+            q_ = (st - sc['flash_at']) / .5; im.alpha_composite(Image.new('RGBA', (W, H), (255, 240, 214, int(255 * .36 * ease_io(min(1, q_ / .3)) * (1 - max(0, q_ - .3) / .7) ** 2))))
         last_key, last_kind, last_ch = key, kind, c['chapter']; last_im = im.copy()
         im.alpha_composite(low_gradient())
         if kind != 'quote':
             for s_, e_, img in caps:
-                if s_ <= t < e_: draw_caption(im, img, ease((t - s_) / .15))
+                if s_ <= t < e_:   # 淡入；後面沒有緊接的字幕就在段落結束前淡出（不突然消失）
+                    nxt = any(abs(a2 - e_) < .05 for a2, _, _ in caps)
+                    fout = 1 if nxt else ease((e_ - t) / .18)
+                    draw_caption(im, img, min(ease((t - s_) / .15), fout))
         footer(im)
         enc.stdin.write(im.convert('RGB').tobytes())
     print(f"  {c['t0']:6.1f}s  {c['caps'][0][1] if c.get('caps') else ''}", flush=True)
@@ -395,6 +402,7 @@ for i in range(round(END * FPS)):
     footer(im)
     a = min(1, max(0, (END - t) / .9))
     if a < 1: dark(im, 255 * (1 - a))
+    if t < .5 and last_im is not None: im = Image.blend(last_im, im, ease_io(t / .5))   # 柔和溶接進片尾，不硬切
     enc.stdin.write(im.convert('RGB').tobytes())
 enc.stdin.close(); enc.wait()
 
@@ -452,7 +460,7 @@ mix = voice + music + sfx
 write_wav(os.path.join(OUT, 'audio.wav'), np.tanh(mix * 1.05) * .92)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(OUT, 'video.mp4'), '-i', os.path.join(OUT, 'audio.wav'),
                 '-filter_complex', f'[0:v]setpts=PTS/{SPEED}[v];[1:a]atempo={SPEED},loudnorm=I=-14:TP=-1.5[a]', '-map', '[v]', '-map', '[a]',
-                '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac', '-b:a', '192k',
+                '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', str(FPS_OUT), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-fps_mode', 'cfr',
                 '-movflags', '+faststart', os.path.join(OUT, 'final.mp4')], check=True)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(P.get('COVER_AT', 2.0)), '-i', os.path.join(OUT, 'final.mp4'), '-frames:v', '1',
                 os.path.join(OUT, 'cover.png')], check=True)

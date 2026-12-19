@@ -82,3 +82,11 @@ description: 把一支教學錄影（例如 TradingView 畫圖講解）剪成精
 - 配樂：真實曲目優先，用 Mixkit 免費授權（可商用、免署名，但不能單獨轉散布，所以 mp3 放 `shorts/out/_music/`、不進 git）。直接下載 `https://assets.mixkit.co/music/<id>/<id>.mp3`（網頁常 429）。`MUSIC_FILE`、`MUSIC_START`、`MUSIC_VOL`（約 .24）；腳本會先把曲子降速 1/SPEED，成片加速後回到原曲速度；人聲出現自動壓低 60%。講解類選安靜的（598 we-will-get-it 最穩）。
 - 長度與檢查同 Editorial：60 秒內、SPEED 1.1–1.25、0 秒進鉤子；渲染完 ffprobe 對影音長度、抽格看缺字、遮擋、圖片融合。沒有 NLE 專案檔，專案 .py 就是可二次修改的時間軸。
 - 交付：高畫質 `final.mp4`（crf 16）＋手機輕量版 `final-mobile.mp4`（`-crf 21 -maxrate 7M -bufsize 14M`，約 10–15MB，音訊直接複製）。
+- 流暢度（使用者會抓卡頓）：
+  - 加速不能靠 setpts 丟格。算圖幀率用 `FPS/SPEED`，加速後剛好是 CFR 30，一格都不掉。
+  - 推鏡、裁切一律用次像素（PIL `resize(box=...)`），不要 `int()` 裁切，否則慢推會一格一格抖。
+  - 字幕要淡入，沒有緊接的下一句就在段落結束前淡出。
+  - 同場景內剪接點加 0.2 秒微溶接；閃光要有漸亮；片尾用溶接進場，不硬切。
+  - 輸出 H.264 High、yuv420p、CFR 30（`-fps_mode cfr`）、AAC 48kHz、`-shortest`、`+faststart`。
+  - 驗收：ffprobe 檢查所有幀間隔都是 1/30、影音長度差 <0.05s；用相鄰幀差找孤立停格、突跳和黑幀，再抽格目視。
+- 使用者偏好：結尾「從 K 線到買賣點」維持橫向時間軸＋圓點依序亮起的版本（試過結構演化動畫，使用者選擇保留原版）。

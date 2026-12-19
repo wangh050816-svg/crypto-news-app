@@ -118,14 +118,14 @@ def fullbleed(fr, zoom=1.0, cx=.5, cy=.5, region=None):
     if region: x0, y0, rw, rh = region
     else:
         rw, rh = w / zoom, h / zoom; x0 = min(max(cx * w - rw / 2, 0), w - rw); y0 = min(max(cy * h - rh / 2, 0), h - rh)
-    im = Image.fromarray(grade(fr)).crop((int(x0), int(y0), int(x0 + rw), int(y0 + rh))).resize((W, H), Image.LANCZOS)
+    im = Image.fromarray(grade(fr)).resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + rw, y0 + rh))   # 次像素裁切，推鏡不抖
     return im.filter(ImageFilter.UnsharpMask(radius=1.4, percent=60, threshold=2)).convert('RGBA'), (x0, y0, rw, rh)
 
 def depth_bg(fr, t=0.0, darkness=.55, seed=3):
     """景深背景：放大模糊的實盤 K 線（緩慢推移）＋網格＋價格數字紋理＋銅金光暈。"""
     h, w = fr.shape[:2]; z = 1.35 + .02 * t
     rw, rh = w / z, h / z; x0 = (w - rw) * (.35 + .01 * t % .3); y0 = (h - rh) * .45
-    im = Image.fromarray(grade(fr, lift=0)).crop((int(x0), int(y0), int(x0 + rw), int(y0 + rh))).resize((W, H), Image.BILINEAR)
+    im = Image.fromarray(grade(fr, lift=0)).resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + rw, y0 + rh))
     im = im.filter(ImageFilter.GaussianBlur(7)).convert('RGBA')
     im.alpha_composite(Image.new('RGBA', (W, H), INK + (int(255 * darkness),)))
     lay = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(lay)
