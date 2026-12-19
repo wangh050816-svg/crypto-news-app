@@ -192,6 +192,15 @@ def text_img(text, size, color, kwcolor, stroke=10, maxw=1000):
     out = Image.new('RGBA', im.size); out.paste((0, 0, 0, 255), (0, 6), sh); out.alpha_composite(im)
     return out
 
+CLEAN = P.get('STYLE') == 'clean'   # clean：字幕和標題放在半透明深色圓角底框裡，配色統一成白字＋金色重點
+GOLD = (232, 186, 110)
+def boxed(img, pad=(30, 12), alpha=175, bar=True):
+    w, h = img.width + pad[0] * 2, img.height + pad[1] * 2
+    out = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(out)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), min(h // 2, 22), fill=(14, 16, 22, alpha))
+    if bar: d.rounded_rectangle((0, 14, 5, h - 14), 3, fill=GOLD + (255,))
+    out.alpha_composite(img, (pad[0], pad[1]))
+    return out
 PLAIN = P.get('CAPTION_STYLE') == 'plain'   # plain：普通白字，不變色、不跳動
 def src2out(c, t):   # 原片時間 → 這段輸出裡的秒數（squeeze 過的段落要扣掉拿掉的停頓）
     o = 0
@@ -206,7 +215,8 @@ for c in clips:
     for i, (t, txt) in enumerate(cs):
         a = c['t0'] + src2out(c, t)
         b = c['t0'] + (src2out(c, cs[i + 1][0]) if i + 1 < len(cs) else c['n'] / FPS)
-        if PLAIN: caps.append((a, b, text_img(txt.replace('[', '').replace(']', ''), 62 if LAND else 80, C['text'], C['text'], stroke=5 if LAND else 6, maxw=W - 160)))
+        if CLEAN: caps.append((a, b, boxed(text_img(txt.replace('[', '').replace(']', ''), 52, C['text'], C['text'], stroke=0, maxw=W - 320), pad=(34, 4))))
+        elif PLAIN: caps.append((a, b, text_img(txt.replace('[', '').replace(']', ''), 62 if LAND else 80, C['text'], C['text'], stroke=5 if LAND else 6, maxw=W - 160)))
         else: caps.append((a, b, text_img(txt, 100, C['text'], C['accent'])))
 
 # ---------- 背景、外框 ----------
@@ -233,7 +243,7 @@ else:
 # 橫式：下方加一層漸層，白字幕比較清楚
 SHADE = Image.new('RGBA', (W, H))
 if LAND:
-    g = np.zeros((H, W, 4), np.uint8); a_ = np.clip((np.arange(H) - (H - 300)) / 300, 0, 1) * 170
+    g = np.zeros((H, W, 4), np.uint8); a_ = np.clip((np.arange(H) - (H - 300)) / 300, 0, 1) * (70 if P.get('STYLE') == 'clean' else 170)
     g[..., 3] = a_[:, None].astype(np.uint8); SHADE = Image.fromarray(g, 'RGBA')
 
 def ease(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3
@@ -249,7 +259,8 @@ def title_imgs(ch_):
         pill.alpha_composite(tg, (15, (ph - tg.height) // 2))
         if LAND: size = 88 if ch_ == 'hook' else 50
         else: size = 104 if ch_ == 'hook' else 84
-        title_cache[ch_] = (pill, text_img(ttl, size, C['text'], C['hot'], stroke=7))
+        if CLEAN: title_cache[ch_] = (pill, boxed(text_img(ttl, 80 if ch_ == 'hook' else 44, C['text'], GOLD, stroke=0), pad=(26, 4) if ch_ != 'hook' else (40, 10), bar=False))
+        else: title_cache[ch_] = (pill, text_img(ttl, size, C['text'], C['hot'], stroke=7))
     return title_cache[ch_]
 
 # ---------- 畫每一格 ----------
@@ -259,6 +270,7 @@ rnd = random.Random(3)
 SHAKE, FLASH = P.get('SHAKE', 6), P.get('FLASH', 70)   # 晃動幅度（像素）、白閃強度（0–255）
 
 FOOT = text_img(P['FOOTER'], 26 if LAND else 30, (200, 205, 215) if LAND else C['dim'], C['dim'], stroke=3 if LAND else 0) if P.get('FOOTER') else None
+if FOOT and CLEAN: FOOT = boxed(text_img(P['FOOTER'], 24, (205, 210, 220), (205, 210, 220), stroke=0), pad=(16, 0), alpha=140, bar=False)
 
 # 講師徽章：開頭鉤子不出現，之後固定在右上角
 BD = P.get('BADGE')
@@ -321,13 +333,17 @@ def draw_keys(im):
         card.putalpha(card.split()[3].point(lambda v: int(v * max(a, 0))))
         im.alpha_composite(card, (W - wd - 40 + int((1 - max(a, 0)) * 30), 250))
 
+HDQ = bool(P.get('HD'))   # HD：圖表用 Lanczos 放大＋輕微銳化，最後輸出 2560×1440（YouTube 給 1440p 比較高的位元率）
+
 def compose_land(chart, t, ch_, ch_start):
     dx = dy = 0
     for b in booms:
         if 0 <= t - b < .35:
             k = (1 - (t - b) / .35) * SHAKE; dx, dy = rnd.uniform(-k, k), rnd.uniform(-k, k)
     im = Image.new('RGBA', (W, H))
-    im.paste(chart.resize((W + 32, H + 18), Image.BILINEAR), (int(-16 + dx), int(-9 + dy)))
+    cr = chart.resize((W + 32, H + 18), Image.LANCZOS if HDQ else Image.BILINEAR)
+    if HDQ: cr = cr.filter(ImageFilter.UnsharpMask(radius=1.4, percent=55, threshold=2))
+    im.paste(cr, (int(-16 + dx), int(-9 + dy)))
     im.alpha_composite(SHADE)
     draw_marks(im); draw_keys(im)
     # 左上角：章節標籤＋標題（開頭鉤子放大在畫面上方中間）
@@ -335,7 +351,8 @@ def compose_land(chart, t, ch_, ch_start):
     INTRO = P.get('CHAPTER_INTRO') and ch_ not in ('hook',) and t >= 0
     if INTRO and t - ch_start < 1.1:   # 章節開場：標題先在中間浮現，再交給左上角
         k_ = t - ch_start; a = min(k_ / .25, 1) * min((1.1 - k_) / .3, 1)
-        big = title_cache.setdefault(('big', ch_), (text_img(P['CHAPTERS'][ch_][0], 46, GOLD, GOLD, stroke=6), text_img(P['CHAPTERS'][ch_][1], 96, C['text'], C['hot'], stroke=8)))
+        if CLEAN: big = title_cache.setdefault(('big', ch_), (text_img(P['CHAPTERS'][ch_][0], 40, GOLD, GOLD, stroke=0), boxed(text_img(P['CHAPTERS'][ch_][1], 84, C['text'], GOLD, stroke=0), pad=(48, 14))))
+        else: big = title_cache.setdefault(('big', ch_), (text_img(P['CHAPTERS'][ch_][0], 46, GOLD, GOLD, stroke=6), text_img(P['CHAPTERS'][ch_][1], 96, C['text'], C['hot'], stroke=8)))
         y_ = 300
         for img in big:
             lay = img.copy(); lay.putalpha(lay.split()[3].point(lambda v: int(v * max(a, 0))))
@@ -347,7 +364,7 @@ def compose_land(chart, t, ch_, ch_start):
         lay = img.copy(); lay.putalpha(lay.split()[3].point(lambda v: int(v * max(a, 0))))
         im.alpha_composite(lay, (int(x - (1 - max(a, 0)) * 30), y))
     for s, e, img in caps:
-        if s <= t < e: im.alpha_composite(img, ((W - img.width) // 2, H - 95 - img.height // 2))
+        if s <= t < e: im.alpha_composite(img, ((W - img.width) // 2, H - (100 if CLEAN else 95) - img.height // 2))
     if FOOT: im.alpha_composite(FOOT, (W - FOOT.width - 30, H - FOOT.height - 12))
     if BD and t >= BADGE_T0 and ch_ not in BD.get('skip', []):
         a = ease((t - BADGE_T0) / .6); b = BADGE_S.copy(); b.putalpha(b.split()[3].point(lambda v: int(v * a)))
@@ -400,7 +417,7 @@ def zoom_crop(fr, z, fx, fy):
     return Image.fromarray(LUT[fr]).crop((int(x0), int(y0), int(x0 + zw), int(y0 + zh)))
 
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                        '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', os.path.join(OUT, 'video.mp4')], stdin=subprocess.PIPE)
+                        '-c:v', 'libx264', '-preset', 'medium', '-crf', '14' if P.get('HD') else '18', '-pix_fmt', 'yuv420p', os.path.join(OUT, 'video.mp4')], stdin=subprocess.PIPE)
 ch_start, prev = 0, None
 last = None
 for c in clips:
@@ -528,9 +545,10 @@ st = np.stack([mix, mix], 1)
 with wave.open(os.path.join(OUT, 'audio.wav'), 'w') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes())
 
+HDH = int(P.get('HD') or H); HDW = HDH * W // H
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(OUT, 'video.mp4'), '-i', os.path.join(OUT, 'audio.wav'),
-                '-filter_complex', f'[0:v]setpts=PTS/{SPEED}[v];[1:a]atempo={SPEED},loudnorm=I=-14:TP=-1.5[a]',
-                '-map', '[v]', '-map', '[a]', '-r', str(FPS), '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p',
+                '-filter_complex', f'[0:v]setpts=PTS/{SPEED}' + (f',scale={HDW}:{HDH}:flags=lanczos' if P.get('HD') else '') + f'[v];[1:a]atempo={SPEED},loudnorm=I=-14:TP=-1.5[a]',
+                '-map', '[v]', '-map', '[a]', '-r', str(FPS), '-c:v', 'libx264', '-crf', '16' if P.get('HD') else '20', '-preset', 'medium', '-pix_fmt', 'yuv420p',
                 '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', os.path.join(OUT, 'final.mp4')], check=True)
 
 # 封面：第一個有 hook 的畫面
