@@ -240,7 +240,7 @@ html{scroll-padding-top:150px}
   </section>
 
   <section aria-labelledby="l-queue" id="queue">
-    <div class="section-head"><p class="label" id="l-queue">發文排程｜未來 7 天</p><span class="note">每天 11:00、19:30 各一篇；點卡片直接打開全文</span></div>
+    <div class="section-head"><p class="label" id="l-queue">發文排程｜未來 7 天</p><span class="note">中午 12–15 點、晚上 19–23 點各一篇；點卡片直接打開全文</span></div>
     <div class="queue" id="queueBox"><div class="panel empty">讀取中…</div></div>
     <div class="panel unsched" id="unsched" hidden></div>
   </section>
@@ -828,9 +828,9 @@ function renderQueue(){
   const keys = new Set(days.map(d=>d.k));
   const sch = posts.filter(p => isISO(whenOf(p)) && keys.has(dayKey(whenOf(p))));
   box.innerHTML = days.map(d => {
-    const slot = am => sch.filter(p => dayKey(whenOf(p))===d.k && (twParts(whenOf(p)).h < 15) === am).sort((a,b)=>String(whenOf(a)).localeCompare(String(whenOf(b))));
+    const slot = am => sch.filter(p => dayKey(whenOf(p))===d.k && (twParts(whenOf(p)).h < 17) === am).sort((a,b)=>String(whenOf(a)).localeCompare(String(whenOf(b))));
     const cell = (lab, l) => `<div class="qslot"><span class="meta">${lab}${l.length>1?` <span class="stale">排了 ${l.length} 篇</span>`:""}</span>${l.length ? l.map(p=>qcard(p, l.length>1)).join("") : `<span class="qempty">空檔，可從存檔挑一篇</span>`}</div>`;
-    return `<div class="panel qday ${d.k===today?"today":""}"><div class="qd"><b>${d.m}/${d.d}</b>週${WD[d.w]}${d.k===today?"・今天":""}</div>${cell("11:00", slot(true))}${cell("19:30", slot(false))}</div>`;
+    return `<div class="panel qday ${d.k===today?"today":""}"><div class="qd"><b>${d.m}/${d.d}</b>週${WD[d.w]}${d.k===today?"・今天":""}</div>${cell("中午 12–15 點", slot(true))}${cell("晚上 19–23 點（主力）", slot(false))}</div>`;
   }).join("");
   const wk = Date.now() - 4*86400e3;
   const un = posts.filter(p => !isISO(p.publishAt) && ["待審","需要更新"].includes(normStatus(p.status)) && new Date(p.createdAt||0).getTime() > wk);
