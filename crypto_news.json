@@ -1,42 +1,58 @@
 [
   {
     "source": "動區動趨 BlockTempo",
-    "title": "為 AI Coding 而生》Anthropic 公開新程式語言 Rattle，GitHub 三天破 2 萬星",
-    "link": "https://www.blocktempo.com/anthropic-rattle-rust-inspired-language-formally-verifies-code-machine-level/",
-    "published": "Sun, 20 Dec 2026 03:36:23 +0000",
-    "summary": "<p>Anthropic 發布受 Rust 啟發的程式語言 Rattle 預覽版，透過 AnTT 系統讓開發者與 A [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/anthropic-...",
+    "title": "AI 幫台灣法律抓 bug：揪出 868 個錯誤，連憲法都有空窗",
+    "link": "https://www.blocktempo.com/engineer-ai-lean-debug-taiwan-law-868-faults-constitution-gaps/",
+    "published": "Mon, 21 Dec 2026 03:48:58 +0000",
+    "summary": "<p>台灣工程師 Ian Hsiao 自稱不是法學專業，卻用 Python、AI 模型與定理證明器 Lean 掃遍全 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/engineer-a...",
     "category": "AI"
   },
   {
     "source": "動區動趨 BlockTempo",
-    "title": "沒交易卻收驗證碼？國泰世華今早多名使用者收到莫名簡訊，銀行尚未說明",
-    "link": "https://www.blocktempo.com/cathay-united-bank-users-report-verification-sms-customer-service-unreachable/",
-    "published": "Sun, 20 Dec 2026 03:18:03 +0000",
-    "summary": "<p>Threads 上今（20）早有多名使用者回報說，明明自己沒有操作付款，卻收到國泰世華智能助理發出的身分驗證動 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/cathay-uni...",
-    "category": "非加密貨幣"
-  },
-  {
-    "source": "動區動趨 BlockTempo",
-    "title": "超前部署》多倫多大學要教職員備妥紙本，做好沒網路也能授課的準備",
-    "link": "https://www.blocktempo.com/university-toronto-tells-staff-prepare-work-offline-two-months-cyberattacks/",
-    "published": "Sun, 20 Dec 2026 02:59:23 +0000",
-    "summary": "<p>彭博新聞報導，多倫多大學主管教學課程的副教務長與主管研究的副校長在 12 月 17 日向教師發出內部郵件，請教 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/university...",
-    "category": "非加密貨幣"
-  },
-  {
-    "source": "動區動趨 BlockTempo",
-    "title": "《大賣空》本尊批 AI 巨頭捏造末日危機：想靠監管築護城河",
-    "link": "https://www.blocktempo.com/big-short-steve-eisman-slams-ai-labs-manufactured-crisis-moat/",
-    "published": "Sun, 20 Dec 2026 02:43:53 +0000",
-    "summary": "<p>《大賣空》原型人物 Steve Eisman 接受 CNBC《Squawk Box》專訪的片段近兩日在 X 再 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/big-short-...",
+    "title": "AI 創業 15 家全虧，draven 拆解第一桶金算術",
+    "link": "https://www.blocktempo.com/ai-startup-15-losses-2027-first-10000-dollars-draven-x-thread/",
+    "published": "Mon, 21 Dec 2026 02:51:04 +0000",
+    "summary": "<p>AI 創業看起來很性感，但 Andon Labs 讓 AI 自己開的 15 家公司全數虧損；draven 在  [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/ai-startup...",
     "category": "AI"
   },
   {
     "source": "動區動趨 BlockTempo",
-    "title": "美國房市冰封後裂痕盡現，成屋銷售創 2010 年以來新低",
-    "link": "https://www.blocktempo.com/us-housing-recession-existing-home-sales-plunge-five-alarm-warning/",
-    "published": "Sun, 20 Dec 2026 02:19:10 +0000",
-    "summary": "<p>美國房市在長期高利率冰封後出現裂痕，11 月成屋銷售年率降至 349 萬戶，創 2010 年 7 月以來新低， [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/us-housing...",
+    "title": "TVL 腰斬 53% 卻狂賺 4.6 億美元！PinkBrains 拆解 2027 年 9 大 DeFi 生存趨勢",
+    "link": "https://www.blocktempo.com/pinkbrains-defi-2027-nine-trends-tvl-crash-revenue-growth-rwa-stablecoin/",
+    "published": "Mon, 21 Dec 2026 01:50:31 +0000",
+    "summary": "<p>DeFi TVL 較 1 月高點腰斬 53%，比特幣較峰值跌 64%，但 30 天協議收入仍達 4.669 億 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/pinkbrains...",
+    "category": "Bitcoin"
+  },
+  {
+    "source": "動區動趨 BlockTempo",
+    "title": "史丹佛研究：服務條款正成為獨立 AI 測試的法律障礙",
+    "link": "https://www.blocktempo.com/stanford-study-finds-terms-of-service-block-independent-ai-tests/",
+    "published": "Mon, 21 Dec 2026 01:25:02 +0000",
+    "summary": "<p>史丹佛大學研究者檢視 30,003 份現行服務條款與授權協議，並計入存檔版本共 229,368 個版本，發現  [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/stanford-s...",
+    "category": "AI"
+  },
+  {
+    "source": "動區動趨 BlockTempo",
+    "title": "OpenAI 宣稱攻破 BSD 猜想，數學千禧年七大難題 AI 已拿下五個",
+    "link": "https://www.blocktempo.com/openai-bsd-rank-conjecture-millennium-prize-lean-proof/",
+    "published": "Mon, 21 Dec 2026 01:24:04 +0000",
+    "summary": "<p>OpenAI 宣稱以896頁論文證明BSD秩猜想，同步公開2.36萬個Lean檔案待核驗，克雷研究所仍列為未解 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/openai-bsd...",
+    "category": "AI"
+  },
+  {
+    "source": "CoinDesk",
+    "title": "Adam Back sparks speculation with comment about Satoshi moving bitcoin",
+    "link": "https://www.coindesk.com/markets/2026/12/20/adam-back-tweet-about-satoshi-moving-his-bitcoin-sparks-sunday-speculations",
+    "published": "Mon, 21 Dec 2026 00:22:02 +0000",
+    "summary": "...",
+    "category": "Bitcoin"
+  },
+  {
+    "source": "CoinDesk",
+    "title": "U.S. Senate confirms SEC, CFTC nominees who will have say over crypto rules",
+    "link": "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules",
+    "published": "Sun, 20 Dec 2026 22:21:27 +0000",
+    "summary": "...",
     "category": "非加密貨幣"
   },
   {
@@ -64,59 +80,43 @@
     "category": "Bitcoin"
   },
   {
-    "source": "CoinDesk",
-    "title": "Army sergeant who won $400,000 on Polymarket Maduro trade convicted of wire fraud",
-    "link": "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud",
-    "published": "Fri, 18 Dec 2026 23:42:28 +0000",
-    "summary": "...",
-    "category": "非加密貨幣"
-  },
-  {
-    "source": "CoinDesk",
-    "title": "Bullish, Equiniti plan to make traditional stocks convertible into digital shares around the clock",
-    "link": "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares",
-    "published": "Fri, 18 Dec 2026 19:09:13 +0000",
-    "summary": "...",
-    "category": "非加密貨幣"
+    "source": "CoinTelegraph",
+    "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
+    "link": "https://cointelegraph.com/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Mon, 21 Dec 2026 03:52:03 +0000",
+    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Michael Saylor sees ‘no case’ for forcing Bitcoi...",
+    "category": "Bitcoin"
   },
   {
     "source": "CoinTelegraph",
-    "title": "Binance restricts KuCoin transactions following EU sanctions",
-    "link": "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "published": "Fri, 18 Dec 2026 22:05:48 +0000",
-    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Binance restricts KuCoin transactions following ...",
-    "category": "非加密貨幣"
+    "title": "Microsoft CEO warns AI risks tipping the scales in favor of hackers",
+    "link": "https://cointelegraph.com/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Mon, 21 Dec 2026 01:32:03 +0000",
+    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Microsoft CEO warns AI risks tipping the scales ...",
+    "category": "AI"
+  },
+  {
+    "source": "CoinTelegraph",
+    "title": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
+    "link": "https://cointelegraph.com/magazine/hodlers-digest-2026-ai-apocalypse-bitcoin-cycle-vindicated-trump-trumps-everything?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Sun, 20 Dec 2026 19:00:00 +0000",
+    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Hodler’s Digest 2026: AI apocalypse, Bitcoin cyc...",
+    "category": "Bitcoin"
+  },
+  {
+    "source": "CoinTelegraph",
+    "title": "How the fight against financial crime is helping criminals",
+    "link": "https://cointelegraph.com/opinion/how-the-fight-against-financial-crime-is-helping-criminals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Sun, 20 Dec 2026 14:00:00 +0000",
+    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"How the fight against financial crime is helping...",
+    "category": "Bitcoin"
   },
   {
     "source": "CoinTelegraph",
     "title": "Here’s what happened in crypto today",
     "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "published": "Fri, 18 Dec 2026 21:58:56 +0000",
+    "published": "Sun, 20 Dec 2026 12:15:00 +0000",
     "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Here’s what happened in crypto today\" class=\"typ...",
     "category": "Bitcoin"
-  },
-  {
-    "source": "CoinTelegraph",
-    "title": "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
-    "link": "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "published": "Fri, 18 Dec 2026 21:31:21 +0000",
-    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Bittensor upgrades to quantum-resistant signatur...",
-    "category": "AI"
-  },
-  {
-    "source": "CoinTelegraph",
-    "title": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
-    "link": "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "published": "Fri, 18 Dec 2026 21:09:22 +0000",
-    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Texas adopts new power grid fees for Bitcoin min...",
-    "category": "Bitcoin"
-  },
-  {
-    "source": "CoinTelegraph",
-    "title": "French Parliament passes 2027 budget without stablecoin swap tax",
-    "link": "https://cointelegraph.com/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "published": "Fri, 18 Dec 2026 20:49:01 +0000",
-    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"French Parliament passes 2027 budget without sta...",
-    "category": "非加密貨幣"
   }
 ]
