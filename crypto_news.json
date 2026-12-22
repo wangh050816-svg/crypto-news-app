@@ -1,121 +1,121 @@
 [
   {
     "source": "動區動趨 BlockTempo",
-    "title": "AI 幫台灣法律抓 bug：揪出 868 個錯誤，連憲法都有空窗",
-    "link": "https://www.blocktempo.com/engineer-ai-lean-debug-taiwan-law-868-faults-constitution-gaps/",
-    "published": "Mon, 21 Dec 2026 03:48:58 +0000",
-    "summary": "<p>台灣工程師 Ian Hsiao 自稱不是法學專業，卻用 Python、AI 模型與定理證明器 Lean 掃遍全 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/engineer-a...",
+    "title": "只准自己研究？Anthropic 新禁令惹怒開源圈、授權條款封殺 Claude",
+    "link": "https://www.blocktempo.com/anthropic-blocks-external-llm-pretraining-research-mistral-declaude-mitnc-license/",
+    "published": "Tue, 22 Dec 2026 03:59:41 +0000",
+    "summary": "<p>Anthropic 宣布自下一代 Opus 模型起封鎖外部使用者進行 LLM 預訓練研究，並承認內部研究模型不 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/anthropic-...",
+    "category": "非加密貨幣"
+  },
+  {
+    "source": "動區動趨 BlockTempo",
+    "title": "AI 掃百萬論文揪出 500 篇亂數數據，連諾貝爾奬得主「也中槍」公開致歉",
+    "link": "https://www.blocktempo.com/blacklight-science-ai-scan-flags-500-papers-numpy-random-data/",
+    "published": "Tue, 22 Dec 2026 03:43:48 +0000",
+    "summary": "<p>研究誠信的新創 Blacklight Science 以 AI 掃描逾 100 萬篇附有原始資料的科學論文，結 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/blacklight...",
     "category": "AI"
   },
   {
     "source": "動區動趨 BlockTempo",
-    "title": "AI 創業 15 家全虧，draven 拆解第一桶金算術",
-    "link": "https://www.blocktempo.com/ai-startup-15-losses-2027-first-10000-dollars-draven-x-thread/",
-    "published": "Mon, 21 Dec 2026 02:51:04 +0000",
-    "summary": "<p>AI 創業看起來很性感，但 Andon Labs 讓 AI 自己開的 15 家公司全數虧損；draven 在  [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/ai-startup...",
+    "title": "Claude 3D Builds 上線：一句話設計可 3D 列印的模型檔案",
+    "link": "https://www.blocktempo.com/anthropic-claude-3d-builds-beta-design-printable-models-from-prompts/",
+    "published": "Tue, 22 Dec 2026 03:31:34 +0000",
+    "summary": "<p>Anthropic 推出 Claude 3D Builds beta，使用者只要描述想做的物件，或附上照片、草 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/anthropic-...",
+    "category": "非加密貨幣"
+  },
+  {
+    "source": "動區動趨 BlockTempo",
+    "title": "當 AI 比人還會思考，人類價值在哪？哲學家拋 DELTA 五原則",
+    "link": "https://www.blocktempo.com/notre-dame-meghan-sullivan-delta-ai-ethics-human-dignity-interview/",
+    "published": "Tue, 22 Dec 2026 03:18:00 +0000",
+    "summary": "<p>當 AI 在推理、寫作與解題上逐步追上甚至超越人類，人的價值要從哪裡找？聖母大學哲學教授 Meghan Sul [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/notre-dame...",
     "category": "AI"
   },
   {
     "source": "動區動趨 BlockTempo",
-    "title": "TVL 腰斬 53% 卻狂賺 4.6 億美元！PinkBrains 拆解 2027 年 9 大 DeFi 生存趨勢",
-    "link": "https://www.blocktempo.com/pinkbrains-defi-2027-nine-trends-tvl-crash-revenue-growth-rwa-stablecoin/",
-    "published": "Mon, 21 Dec 2026 01:50:31 +0000",
-    "summary": "<p>DeFi TVL 較 1 月高點腰斬 53%，比特幣較峰值跌 64%，但 30 天協議收入仍達 4.669 億 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/pinkbrains...",
-    "category": "Bitcoin"
-  },
-  {
-    "source": "動區動趨 BlockTempo",
-    "title": "史丹佛研究：服務條款正成為獨立 AI 測試的法律障礙",
-    "link": "https://www.blocktempo.com/stanford-study-finds-terms-of-service-block-independent-ai-tests/",
-    "published": "Mon, 21 Dec 2026 01:25:02 +0000",
-    "summary": "<p>史丹佛大學研究者檢視 30,003 份現行服務條款與授權協議，並計入存檔版本共 229,368 個版本，發現  [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/stanford-s...",
-    "category": "AI"
-  },
-  {
-    "source": "動區動趨 BlockTempo",
-    "title": "OpenAI 宣稱攻破 BSD 猜想，數學千禧年七大難題 AI 已拿下五個",
-    "link": "https://www.blocktempo.com/openai-bsd-rank-conjecture-millennium-prize-lean-proof/",
-    "published": "Mon, 21 Dec 2026 01:24:04 +0000",
-    "summary": "<p>OpenAI 宣稱以896頁論文證明BSD秩猜想，同步公開2.36萬個Lean檔案待核驗，克雷研究所仍列為未解 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/openai-bsd...",
-    "category": "AI"
+    "title": "Opus 5.6 重奪 3D 場景與遊戲渲染之王？九個實測效果速看",
+    "link": "https://www.blocktempo.com/claude-opus-56-user-demos-3d-games-x-community-showcase/",
+    "published": "Tue, 22 Dec 2026 02:50:09 +0000",
+    "summary": "<p>Anthropic 發布 Claude Opus 5.6 後幾小時，X 上已經出現大量網友實測作品，多半集中在 [&#8230;]</p>\n〈<a href=\"https://www.blocktempo.com/claude-opu...",
+    "category": "非加密貨幣"
   },
   {
     "source": "CoinDesk",
-    "title": "Adam Back sparks speculation with comment about Satoshi moving bitcoin",
-    "link": "https://www.coindesk.com/markets/2026/12/20/adam-back-tweet-about-satoshi-moving-his-bitcoin-sparks-sunday-speculations",
-    "published": "Mon, 21 Dec 2026 00:22:02 +0000",
+    "title": "Early Ethereum buyer turns $31,600 into $155 million, moves ETH after six years",
+    "link": "https://www.coindesk.com/markets/2026/12/22/early-ethereum-buyer-turns-usd31-600-into-usd155-million-moves-eth-after-six-years",
+    "published": "Tue, 22 Dec 2026 05:28:05 +0000",
+    "summary": "...",
+    "category": "Ethereum"
+  },
+  {
+    "source": "CoinDesk",
+    "title": "Bitcoin stalls near $45,500 as Asian chip stocks slide on new China curbs",
+    "link": "https://www.coindesk.com/markets/2026/12/22/bitcoin-stalls-near-usd45-500-as-asian-chip-stocks-slide-on-new-china-curbs",
+    "published": "Tue, 22 Dec 2026 05:21:53 +0000",
     "summary": "...",
     "category": "Bitcoin"
   },
   {
     "source": "CoinDesk",
-    "title": "U.S. Senate confirms SEC, CFTC nominees who will have say over crypto rules",
-    "link": "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules",
-    "published": "Sun, 20 Dec 2026 22:21:27 +0000",
+    "title": "Prediction markets get first U.S. policy bill from Congress, and it's a death bet ban",
+    "link": "https://www.coindesk.com/policy/2026/12/21/prediction-markets-get-first-u-s-policy-bill-from-congress-and-it-s-a-death-bet-ban",
+    "published": "Mon, 21 Dec 2026 20:52:58 +0000",
     "summary": "...",
     "category": "非加密貨幣"
   },
   {
     "source": "CoinDesk",
-    "title": "Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million",
-    "link": "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million",
-    "published": "Sat, 19 Dec 2026 15:00:00 +0000",
+    "title": "SEC scraps 20-year old Wall Street stock trading rule, opening door to blockchain markets",
+    "link": "https://www.coindesk.com/business/2026/12/21/sec-scraps-20-year-old-wall-street-stock-trading-rule-opening-door-to-blockchain-markets",
+    "published": "Mon, 21 Dec 2026 20:34:32 +0000",
     "summary": "...",
     "category": "非加密貨幣"
   },
   {
     "source": "CoinDesk",
-    "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
-    "link": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny",
-    "published": "Sat, 19 Dec 2026 13:00:00 +0000",
+    "title": "Tom Lee says Bitmine is done buying ether after amassing 5% of its supply",
+    "link": "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss",
+    "published": "Mon, 21 Dec 2026 16:45:59 +0000",
     "summary": "...",
-    "category": "Bitcoin"
+    "category": "非加密貨幣"
   },
   {
-    "source": "CoinDesk",
-    "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
-    "link": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts",
-    "published": "Sat, 19 Dec 2026 12:39:00 +0000",
-    "summary": "...",
+    "source": "CoinTelegraph",
+    "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
+    "link": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Tue, 22 Dec 2026 03:36:21 +0000",
+    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"BitGo wins $100M ruling against Galaxy Digital o...",
+    "category": "非加密貨幣"
+  },
+  {
+    "source": "CoinTelegraph",
+    "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+    "link": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Tue, 22 Dec 2026 00:25:54 +0000",
+    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Bitcoin wallet provider Casa warns of phishing a...",
     "category": "Bitcoin"
   },
   {
     "source": "CoinTelegraph",
-    "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
-    "link": "https://cointelegraph.com/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "published": "Mon, 21 Dec 2026 03:52:03 +0000",
-    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Michael Saylor sees ‘no case’ for forcing Bitcoi...",
-    "category": "Bitcoin"
+    "title": "Bangladesh banks begin restoring online services after cyberattack fears",
+    "link": "https://cointelegraph.com/news/bangladesh-banks-begin-restoring-online-services-after-cyberattack-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Mon, 21 Dec 2026 23:56:36 +0000",
+    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Bangladesh banks begin restoring online services...",
+    "category": "非加密貨幣"
   },
   {
     "source": "CoinTelegraph",
-    "title": "Microsoft CEO warns AI risks tipping the scales in favor of hackers",
-    "link": "https://cointelegraph.com/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "published": "Mon, 21 Dec 2026 01:32:03 +0000",
-    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Microsoft CEO warns AI risks tipping the scales ...",
+    "title": "Bank cyber incidents double in Europe as ECB flags AI, crypto risks",
+    "link": "https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "published": "Mon, 21 Dec 2026 23:08:15 +0000",
+    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Bank cyber incidents double in Europe as ECB fla...",
     "category": "AI"
-  },
-  {
-    "source": "CoinTelegraph",
-    "title": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
-    "link": "https://cointelegraph.com/magazine/hodlers-digest-2026-ai-apocalypse-bitcoin-cycle-vindicated-trump-trumps-everything?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "published": "Sun, 20 Dec 2026 19:00:00 +0000",
-    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Hodler’s Digest 2026: AI apocalypse, Bitcoin cyc...",
-    "category": "Bitcoin"
-  },
-  {
-    "source": "CoinTelegraph",
-    "title": "How the fight against financial crime is helping criminals",
-    "link": "https://cointelegraph.com/opinion/how-the-fight-against-financial-crime-is-helping-criminals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "published": "Sun, 20 Dec 2026 14:00:00 +0000",
-    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"How the fight against financial crime is helping...",
-    "category": "Bitcoin"
   },
   {
     "source": "CoinTelegraph",
     "title": "Here’s what happened in crypto today",
     "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "published": "Sun, 20 Dec 2026 12:15:00 +0000",
+    "published": "Mon, 21 Dec 2026 22:20:25 +0000",
     "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Here’s what happened in crypto today\" class=\"typ...",
     "category": "Bitcoin"
   }
