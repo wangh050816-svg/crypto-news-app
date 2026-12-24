@@ -294,7 +294,8 @@ _stk = {}
 def r_sticker(im, sc):
     if sc['img'] not in _stk:
         a = Image.open(os.path.join(ROOT, f"shorts/assets/unsplash/{sc['img']}.png")).convert('RGBA')
-        w_ = sc.get('w', 260); a = a.resize((w_, round(a.height * w_ / a.width)), Image.LANCZOS)
+        if sc.get('h'): h_ = sc['h']; a = a.resize((round(a.width * h_ / a.height), h_), Image.LANCZOS)
+        else: w_ = sc.get('w', 260); a = a.resize((w_, round(a.height * w_ / a.width)), Image.LANCZOS)
         x = np.asarray(a).astype(np.float32); lum = x[..., :3].mean(2, keepdims=True)
         x[..., :3] = x[..., :3] * .6 + lum * .4                          # 降飽和，融進盤面
         sh = Image.fromarray(x.astype(np.uint8)).split()[3].filter(ImageFilter.GaussianBlur(14))
@@ -303,8 +304,11 @@ def r_sticker(im, sc):
     q = min(ease(k / .4), ease((dur - k) / .4)) if k < dur else 0
     if q <= 0: return
     cx, cy = sc['at']; dy = int(10 * (1 - q)); x0, y0 = int(cx - a.width / 2), int(cy - a.height / 2) + dy
-    shadow = Image.new('RGBA', a.size, (0, 0, 0, 0)); shadow.putalpha(sh.point(lambda v: int(v * .5 * q)))
-    im.alpha_composite(shadow, (x0 + 6, y0 + 10)); im.alpha_composite(fade(a, q), (x0, y0))
+    shadow = Image.new('RGBA', a.size, (0, 0, 0, 0)); shadow.putalpha(sh.point(lambda v: int(v * .35 * q)))
+    im.alpha_composite(shadow, (x0 + 6, y0 + 10))
+    gw, gh = int(a.width * 1.1), 34; g = Image.new('L', (gw, gh), 0); ImageDraw.Draw(g).ellipse((0, 0, gw - 1, gh - 1), fill=int(150 * q))
+    gs = Image.new('RGBA', (gw, gh), (0, 0, 0, 0)); gs.putalpha(g.filter(ImageFilter.GaussianBlur(9)))       # 腳下柔和地面陰影，不像浮在空中
+    im.alpha_composite(gs, (x0 + (a.width - gw) // 2, y0 + a.height - gh // 2 - 4)); im.alpha_composite(fade(a, q), (x0, y0))
     credit(im, sc['img'].replace('-cut', ''))
 
 TDUR = {'cut': .2, 'dip': .6, 'push': .42, 'zoom': .4, 'iris': .5, 'wipe': .5, 'flash': .5, 'fade': .4}
