@@ -437,8 +437,42 @@ for ci, c in enumerate(clips):
 
 # ---------- 片尾（短）----------
 E = P.get('END', {}); EVENTS.append(('chapter', MAIN)); bg = CN.depth_bg(fr, 0, darkness=.7)
+OUTRO = P.get('OUTRO')
+if OUTRO:   # 動態品牌片尾：盤面縮小淡出成背景 → LOGO 浮現 → 主標 → 三項內容 → 加入社群
+    logo = Image.open(os.path.join(ROOT, OUTRO['logo'])).convert('RGBA'); lh = OUTRO.get('logo_h', 210)
+    logo = logo.resize((round(logo.width * lh / logo.height), lh), Image.LANCZOS)
+    glow = logo.copy(); glow.putalpha(logo.split()[3].filter(ImageFilter.GaussianBlur(18)))
+    base_im, _ = fullbleed(fr, zoom=1.0, cx=.5, cy=.45); base_im = base_im.convert('RGBA'); blur_im = base_im.filter(ImageFilter.GaussianBlur(10))
+    def ctext(im, img, y, q, dy=14):
+        if q > 0: put(im, fade(img, q), int(W / 2 - img.width / 2), int(y + dy * (1 - q)), sh=True)
+    T_label = text(OUTRO.get('brand', '纏道漫長'), 34, 700, GOLD_HI, track=6)
+    T_title = text(OUTRO['title'], 84, 900, TEXT)
+    T_feat = text(OUTRO['features'], 34, 500, TEXT)
+    T_cta = text(OUTRO['cta'], 42, 700, GOLD_HI, track=4)
 for i in range(round(END * FPS)):
-    t = i / FPS; im = bg.copy()
+    t = i / FPS
+    if OUTRO:
+        im = Image.new('RGBA', (W, H), INK + (255,))
+        e = ease_io(t / 1.2); sc_ = 1 - .16 * e
+        src = Image.blend(base_im, blur_im, e)
+        sw, sh_ = int(W * sc_), int(H * sc_); s2 = src.resize((sw, sh_), Image.BILINEAR)
+        s2.putalpha(int(255 * (1 - .8 * e))); im.alpha_composite(s2, ((W - sw) // 2, (H - sh_) // 2))
+        im.alpha_composite(vignette(.5))
+        q = ease((t - .25) / .75)
+        if q > 0:
+            z = .94 + .06 * q; L_ = logo.resize((int(logo.width * z), int(logo.height * z)), Image.LANCZOS); G_ = glow.resize(L_.size, Image.LANCZOS)
+            x_, y_ = W // 2 - L_.width // 2, 250 - L_.height // 2 + int(16 * (1 - q))
+            im.alpha_composite(fade(G_, q * .55), (x_, y_)); im.alpha_composite(fade(L_, q), (x_, y_))
+        ctext(im, T_label, 392, ease((t - .6) / .6))
+        ctext(im, T_title, 448, ease((t - 1.2) / .6), 20)
+        lq = ease_io((t - 1.6) / .7)
+        if lq > 0: ImageDraw.Draw(im).line((W / 2 - 520 * lq, 590, W / 2 + 520 * lq, 590), fill=GOLD + (200,), width=2)
+        ctext(im, T_feat, 622, ease((t - 2.3) / .6))
+        ctext(im, T_cta, 712, ease((t - 3.1) / .6))
+        footer(im)
+        if t < .5 and last_im is not None: im = Image.blend(last_im, im, ease_io(t / .5))
+        enc.stdin.write(im.convert('RGB').tobytes()); continue
+    im = bg.copy()
     put(im, mask_up(text('纏道漫長', 130, 900, TEXT, grad=True, track=8), t / .6), 150, 360, sh=True)
     y = 560
     for j, (ln, sz, col) in enumerate(E.get('lines', [])):
