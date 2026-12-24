@@ -167,7 +167,7 @@ for c in clips:
 def dark(im, a): im.alpha_composite(Image.new('RGBA', (W, H), INK + (int(a),)))
 
 def r_quote(fr, st, sc):
-    k = st - sc['o0']
+    k = sc.get('_lt', st - sc['o0'])
     im, _ = fullbleed(fr, zoom=1.08 + .05 * min(k / 7, 1), cx=.55, cy=.4); dark(im, 150); im.alpha_composite(vignette(.5))
     put(im, text(sc['label'], 46, 700, GOLD_HI), 150, 300, ease(k / .4), sh=True)
     (t1, l1), (t2, l2) = sc['lines']
@@ -178,7 +178,7 @@ def r_quote(fr, st, sc):
 
 def r_title(fr, st, sc):
     """大字疊在滿版 K 線上（左下）：K 線照常播，左側輕微壓暗讓字站得住。"""
-    k = st - sc['o0']; im, _ = fullbleed(fr, zoom=1.03 + .03 * min(k / 6, 1), cx=.6, cy=.45)
+    k = sc.get('_lt', st - sc['o0']); im, _ = fullbleed(fr, zoom=1.03 + .03 * min(k / 6, 1), cx=.6, cy=.45)
     g = np.clip(1 - np.arange(W) / (W * .62), 0, 1) ** 1.5 * 150
     lay = Image.new('RGBA', (W, H), INK + (0,)); lay.putalpha(Image.fromarray(np.repeat(g[None, :], H, 0).astype(np.uint8))); im.alpha_composite(lay)
     y = 470
@@ -290,6 +290,23 @@ def r_photo(fr, st, sc):
     return im
 
 
+_stk = {}
+def r_sticker(im, sc):
+    if sc['img'] not in _stk:
+        a = Image.open(os.path.join(ROOT, f"shorts/assets/unsplash/{sc['img']}.png")).convert('RGBA')
+        w_ = sc.get('w', 260); a = a.resize((w_, round(a.height * w_ / a.width)), Image.LANCZOS)
+        x = np.asarray(a).astype(np.float32); lum = x[..., :3].mean(2, keepdims=True)
+        x[..., :3] = x[..., :3] * .6 + lum * .4                          # 降飽和，融進盤面
+        sh = Image.fromarray(x.astype(np.uint8)).split()[3].filter(ImageFilter.GaussianBlur(14))
+        _stk[sc['img']] = (Image.fromarray(x.astype(np.uint8)), sh)
+    a, sh = _stk[sc['img']]; k = sc['_lt']; dur = sc.get('show', 2.2)
+    q = min(ease(k / .4), ease((dur - k) / .4)) if k < dur else 0
+    if q <= 0: return
+    cx, cy = sc['at']; dy = int(10 * (1 - q)); x0, y0 = int(cx - a.width / 2), int(cy - a.height / 2) + dy
+    shadow = Image.new('RGBA', a.size, (0, 0, 0, 0)); shadow.putalpha(sh.point(lambda v: int(v * .5 * q)))
+    im.alpha_composite(shadow, (x0 + 6, y0 + 10)); im.alpha_composite(fade(a, q), (x0, y0))
+    credit(im, sc['img'].replace('-cut', ''))
+
 TDUR = {'cut': .2, 'dip': .6, 'push': .42, 'zoom': .4, 'iris': .5, 'wipe': .5, 'flash': .5, 'fade': .4}
 _yy, _xx = np.mgrid[0:H, 0:W]; _RAD = np.hypot(_xx - W / 2, (_yy - H / 2) * 1.1); _XR = np.arange(W)[None, :].repeat(H, 0)
 def _scale(img, z):
@@ -351,6 +368,9 @@ def draw(sc, kind, fr, st, t, lt, chap, ch_t):
     elif kind == 'map': im = r_map(fr, st, sc)
     elif kind == 'rail': im = r_title(fr, st, sc)
     elif kind == 'photo': im = r_photo(fr, st, sc)
+    elif kind == 'sticker':     # 盤面照常（主視覺），去背小圖短暫點綴在空白處
+        kk = t - ch_t; im, _ = fullbleed(fr, zoom=1.0 + .05 * min(kk / 12, 1), cx=.5, cy=.45); im.alpha_composite(vignette(.3))
+        r_sticker(im, sc)
     else:
         kk = t - ch_t; im, _ = fullbleed(fr, zoom=1.0 + .05 * min(kk / 12, 1), cx=.5, cy=.45)
         im.alpha_composite(vignette(.3)); chapter_title(im, kk, chap)

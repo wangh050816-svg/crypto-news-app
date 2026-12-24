@@ -220,7 +220,8 @@ def zone_mini(im, k, box=(1180, 600, 560, 230)):
 def sc_zoom(frz, k, box, region_to, label, sub):
     """K 線局部放大：滿版實盤畫面推近到中樞，中樞內銅金染色、四角框線，大字標籤前景疊加。"""
     p = ease_io(k / 1.4); h, w = frz.shape[:2]
-    x0 = region_to[0] * p; y0 = region_to[1] * p; rw = w + (region_to[2] - w) * p; rh = h + (region_to[3] - h) * p
+    sx0, sy0, sw0, sh0 = SAFE if SAFE else (0, 0, w, h)        # 從安全區（不含 TradingView 工具列）開始推近
+    x0 = sx0 + (region_to[0] - sx0) * p; y0 = sy0 + (region_to[1] - sy0) * p; rw = sw0 + (region_to[2] - sw0) * p; rh = sh0 + (region_to[3] - sh0) * p
     im, reg = fullbleed(frz, region=(x0, y0, rw, rh))
     def m(xx, yy): return (xx - reg[0]) / reg[2] * W, (yy - reg[1]) / reg[3] * H
     (a0, b0), (a1, b1) = m(box[0], box[1]), m(box[2], box[3]); a1 = min(a1, W - 4)
@@ -233,8 +234,8 @@ def sc_zoom(frz, k, box, region_to, label, sub):
     for (cx_, cy_, sx, sy) in ((a0, b0, 1, 1), (a1, b0, -1, 1), (a0, b1, 1, -1), (a1, b1, -1, -1)):
         d2.line((cx_, cy_, cx_ + sx * L * q, cy_), fill=GOLD_HI + (int(255 * q),), width=5); d2.line((cx_, cy_, cx_, cy_ + sy * L * q), fill=GOLD_HI + (int(255 * q),), width=5)
     im = Image.alpha_composite(im, lay); im.alpha_composite(lay2)
-    put(im, mask_up(text(label, 120, 900, TEXT, grad=True), (k - 1.1) / .6), a0 + 20, b0 - 170, sh=True)
-    put(im, mask_up(text(sub, 44, 700, TEXT), (k - 1.5) / .6), a0 + 26, b1 + 24, sh=True)
+    if label: put(im, mask_up(text(label, 120, 900, TEXT, grad=True), (k - 1.1) / .6), a0 + 20, b0 - 170, sh=True)
+    if sub: put(im, mask_up(text(sub, 44, 700, TEXT), (k - 1.5) / .6), a0 + 26, b1 + 24, sh=True)
     im.alpha_composite(vignette(.3))
     return im
 
