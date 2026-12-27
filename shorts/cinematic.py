@@ -147,12 +147,14 @@ def depth_bg(fr, t=0.0, darkness=.55, seed=3):
 # ---------- 字幕（下方中央、大字、最多兩行）----------
 CAP_SIZE = 54
 def caption_img(t):
-    t = t.replace('[', '').replace(']', '')
+    """[括號] 內的重點詞上金色（text 的 hl）。"""
+    plain = t.replace('[', '').replace(']', '')
     lines = [t]
-    if text(t, CAP_SIZE).width > 1500:
-        best, bi = 1e9, len(t) // 2
+    if text(plain, CAP_SIZE).width > 1500:
+        best, bi, depth = 1e9, len(t) // 2, 0
         for i, ch in enumerate(t):
-            if ch in '，、；：' and abs(i - len(t) / 2) < best: best, bi = abs(i - len(t) / 2), i + 1
+            depth += (ch == '[') - (ch == ']')
+            if depth == 0 and ch in '，、；：' and abs(i - len(t) / 2) < best: best, bi = abs(i - len(t) / 2), i + 1
         lines = [t[:bi].rstrip('，'), t[bi:]]
     ls = [text(l, CAP_SIZE, 700, TEXT) for l in lines]
     img = Image.new('RGBA', (max(l.width for l in ls), sum(l.height for l in ls) + 6 * (len(ls) - 1))); y = 0

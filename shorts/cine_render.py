@@ -20,6 +20,17 @@ OUT = os.path.join(HERE, 'out', NAME); os.makedirs(OUT, exist_ok=True)
 SRC = os.path.join(ROOT, P['SRC'])
 SR = 44100
 SPEED = P.get('SPEED', 1.0)                       # 語速（atempo 保持音高）
+KW = sorted(P.get('KEYWORDS', []), key=len, reverse=True)
+def hl_kw(tx, n=1):
+    """自動把重點詞包成 [詞]（每句最多 n 個，避免整句都金色）。"""
+    if '[' in tx or not KW: return tx
+    taken, out = [], []
+    for k in KW:
+        i = tx.find(k)
+        if i >= 0 and not any(i < b and a < i + len(k) for a, b in taken): taken.append((i, i + len(k)))
+    for a, b in sorted(sorted(taken, key=lambda r: -(r[1] - r[0]))[:n], reverse=True): tx = tx[:a] + '[' + tx[a:b] + ']' + tx[b:]
+    return tx
+
 FPS_OUT = P.get('FPS', 30); FPS = FPS_OUT / SPEED  # 以 FPS_OUT/SPEED 算圖，加速後剛好回到 30 fps，不丟格（推鏡才順）
 FPS_RATE = f'{FPS_OUT * 1000}/{round(SPEED * 1000)}'
 W, H = 1920, 1080                                  # 維持原片 1080p
@@ -105,14 +116,17 @@ def write_wav(p, x, ch=1):
 raw = os.path.join(OUT, 'raw.wav')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-ac', '1', '-ar', str(SR), raw], check=True)
 x = read_wav(raw)
-for _ in range(3): x, _c = declick(x, SR, skip_voiced=True)
+for c_ in P['CLIPS']:      # 只處理用到的段落（整支長片跑三次太慢）
+    a_, b_ = max(int((c_['s'] - 1) * SR), 0), min(int((c_['e'] + 1) * SR), len(x)); seg = x[a_:b_]
+    for _ in range(3): seg, _c = declick(seg, SR, skip_voiced=True)
+    x[a_:b_] = seg[:b_ - a_]
 write_wav(raw, x)
 model = os.path.join(HERE, 'out', '_models', 'sh.rnnn')
 if not os.path.exists(model):
     import urllib.request; os.makedirs(os.path.dirname(model), exist_ok=True)
     urllib.request.urlretrieve('https://cdn.jsdelivr.net/gh/GregorR/rnnoise-models@master/somnolent-hogwash-2018-09-01/sh.rnnn', model)
 den = os.path.join(OUT, 'den.wav')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', f'highpass=f=80,arnndn=m={model}:mix=0.9,afftdn=nf=-50:tn=1', '-ac', '1', '-ar', str(SR), den], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', f'highpass=f=80,arnndn=m={model}:mix=0.9,afftdn=nf=-50:tn=1,equalizer=f=180:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,deesser=i=0.3,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120', '-ac', '1', '-ar', str(SR), den], check=True)
 VOICE = read_wav(den)
 for _ in range(2): VOICE, _c = declick(VOICE, SR, skip_voiced=True)
 rms = np.sqrt(np.convolve(VOICE ** 2, np.ones(441) / 441, 'same'))[::441]
@@ -156,13 +170,14 @@ sys.path.insert(0, HERE)
 from cinematic import (fullbleed, depth_bg, text, mask_up, put, ease, ease_io, fade, vignette, low_gradient, caption_img,
                        draw_caption, footer, zone_mini, sc_name, sc_zoom, sc_data, sc_map, GOLD, GOLD_HI, INK, TEXT, MUTED)
 import cinematic as CN
+if P.get('SAFE'): CN.SAFE = P['SAFE']
 
 caps = []
 for c in clips:
     cs = c.get('caps', [])
     for i, (t, tx) in enumerate(cs):
         a = c['t0'] + src2out(c, t); b = c['t0'] + (src2out(c, cs[i + 1][0]) if i + 1 < len(cs) else c['n'] / FPS)
-        caps.append((a, b, caption_img(tx)))
+        caps.append((a, b, caption_img(hl_kw(tx))))
 
 def dark(im, a): im.alpha_composite(Image.new('RGBA', (W, H), INK + (int(a),)))
 
@@ -311,6 +326,47 @@ def r_sticker(im, sc):
     im.alpha_composite(gs, (x0 + (a.width - gw) // 2, y0 + a.height - gh // 2 - 4)); im.alpha_composite(fade(a, q), (x0, y0))
     credit(im, sc['img'].replace('-cut', ''))
 
+FX = P.get('FX', [])
+def fx_env(st, f, fin=.3, fout=.4):
+    if st < f['t0'] or st > f['t1']: return 0
+    return min(ease_io((st - f['t0']) / fin), ease_io((f['t1'] - st) / fout))
+def punch(st):
+    z, c = 1.0, None
+    for f in FX:
+        if f['kind'] == 'punch':
+            q = fx_env(st, f, .45, .45)
+            if q > 0: z, c = 1 + (f.get('z', 1.06) - 1) * q, f.get('c')
+    return z, c
+def draw_fx(im, st, reg):
+    x0, y0, rw, rh = reg; sx, sy = W / rw, H / rh
+    P_ = lambda x, y: ((x - x0) * sx, (y - y0) * sy)
+    for f in FX:
+        q = fx_env(st, f)
+        if q <= 0 or f['kind'] == 'punch': continue
+        if f['kind'] == 'glow':
+            a, b = P_(*f['box'][:2]); c, d = P_(*f['box'][2:]); col = GOLD
+            L = Image.new('L', (W, H), 0); ImageDraw.Draw(L).rectangle((a, b, c, d), outline=255, width=6)
+            g = Image.new('RGBA', (W, H), col + (0,)); g.putalpha(L.filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(min(255, v * 2) * q))); im.alpha_composite(g)
+            o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(o).rectangle((a, b, c, d), fill=col + (int(24 * q),), outline=col + (int(255 * q),), width=3); im.alpha_composite(o)
+        elif f['kind'] == 'pulse':
+            cx, cy = P_(*f['at']); r0 = f.get('r', 46) * sx; k = st - f['t0']
+            o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
+            L = Image.new('L', (W, H), 0); ImageDraw.Draw(L).ellipse((cx - r0 * 1.25, cy - r0 * 1.25, cx + r0 * 1.25, cy + r0 * 1.25), outline=int(110 * q), width=int(r0 * .35))   # 只發光環，中間透明不擋標記
+            g = Image.new('RGBA', (W, H), GOLD + (0,)); g.putalpha(L.filter(ImageFilter.GaussianBlur(24))); im.alpha_composite(g)
+            d.ellipse((cx - r0, cy - r0, cx + r0, cy + r0), outline=GOLD + (int(235 * q),), width=4)
+            for ph in (0, .5):
+                u = ((k / 1.1) + ph) % 1; r = r0 * (1 + .9 * u)
+                d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=GOLD + (int(170 * q * (1 - u)),), width=3)
+            im.alpha_composite(o)
+        elif f['kind'] == 'arrow':
+            (ax, ay), (bx, by) = P_(*f['p0']), P_(*f['p1']); u = ease_io((st - f['t0']) / .6)
+            ex, ey = ax + (bx - ax) * u, ay + (by - ay) * u; ang = math.atan2(by - ay, bx - ax)
+            o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); c_ = TEXT + (int(255 * q),)
+            d.line((ax, ay, ex, ey), fill=c_, width=6)
+            if u > .15: d.polygon([(ex + 22 * math.cos(ang), ey + 22 * math.sin(ang)), (ex + 20 * math.cos(ang + 2.4), ey + 20 * math.sin(ang + 2.4)), (ex + 20 * math.cos(ang - 2.4), ey + 20 * math.sin(ang - 2.4))], fill=c_)
+            sh = o.copy(); sh.putalpha(o.split()[3].filter(ImageFilter.GaussianBlur(6)).point(lambda v: v // 2))
+            blk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); blk.paste((0, 0, 0, 255), mask=sh.split()[3]); im.alpha_composite(blk, (0, 3)); im.alpha_composite(o)
+
 TDUR = {'cut': .2, 'dip': .6, 'push': .42, 'zoom': .4, 'iris': .5, 'wipe': .5, 'flash': .5, 'fade': .4}
 _yy, _xx = np.mgrid[0:H, 0:W]; _RAD = np.hypot(_xx - W / 2, (_yy - H / 2) * 1.1); _XR = np.arange(W)[None, :].repeat(H, 0)
 def _scale(img, z):
@@ -341,6 +397,11 @@ def transition(k, a, b, q):
 import cv2
 _WM = np.load(os.path.join(ROOT, 'shorts/assets/wm_chanzhong.npy'))
 def clean(a):
+    for (mx0, my0, mx1, my1) in P.get('MASKS', []):    # 原片座標；用框邊緣的中位色填平（瀏覽器彈窗等）
+        a = np.array(a); y0_, y1_, x0_, x1_ = max(my0 - CY_, 0), max(my1 - CY_, 0), max(mx0 - CX_, 0), max(mx1 - CX_, 0)
+        if y1_ > y0_ and x1_ > x0_:
+            ring = np.concatenate([a[max(y0_ - 3, 0):y0_, x0_:x1_].reshape(-1, 3), a[y0_:y1_, x1_:x1_ + 3].reshape(-1, 3)])
+            a[y0_:y1_, x0_:x1_] = np.median(ring, 0).astype(np.uint8) if len(ring) else a[y0_:y1_, x0_:x1_]
     g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY); r = cv2.matchTemplate(g, _WM, cv2.TM_CCOEFF_NORMED); _, mx, _, (x, y) = cv2.minMaxLoc(r)
     if mx < .55: return a
     th, tw = _WM.shape; m = np.zeros(g.shape, np.uint8); m[max(y - 9, 0):y + th + 18, max(x - 11, 0):x + tw + 24] = 255
@@ -376,8 +437,9 @@ def draw(sc, kind, fr, st, t, lt, chap, ch_t):
         kk = t - ch_t; im, _ = fullbleed(fr, zoom=1.0 + .05 * min(kk / 12, 1), cx=.5, cy=.45); im.alpha_composite(vignette(.3))
         r_sticker(im, sc)
     else:
-        kk = t - ch_t; im, _ = fullbleed(fr, zoom=1.0 + .05 * min(kk / 12, 1), cx=.5, cy=.45)
-        im.alpha_composite(vignette(.3)); chapter_title(im, kk, chap)
+        kk = t - ch_t; pz, pc = punch(st); cx_, cy_ = pc if pc else (.5, .45)
+        im, reg = fullbleed(fr, zoom=(1.0 + .05 * min(kk / 12, 1)) * pz, cx=cx_, cy=cy_)
+        im.alpha_composite(vignette(.3)); draw_fx(im, st, reg); chapter_title(im, kk, chap)
     return im
 
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', FPS_RATE, '-i', '-',
