@@ -113,22 +113,26 @@ def read_wav(p):
 def write_wav(p, x, ch=1):
     with wave.open(p, 'w') as w:
         w.setnchannels(ch); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
-raw = os.path.join(OUT, 'raw.wav')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-ac', '1', '-ar', str(SR), raw], check=True)
-x = read_wav(raw)
-for c_ in P['CLIPS']:      # 只處理用到的段落（整支長片跑三次太慢）
-    a_, b_ = max(int((c_['s'] - 1) * SR), 0), min(int((c_['e'] + 1) * SR), len(x)); seg = x[a_:b_]
-    for _ in range(3): seg, _c = declick(seg, SR, skip_voiced=True)
-    x[a_:b_] = seg[:b_ - a_]
-write_wav(raw, x)
-model = os.path.join(HERE, 'out', '_models', 'sh.rnnn')
-if not os.path.exists(model):
-    import urllib.request; os.makedirs(os.path.dirname(model), exist_ok=True)
-    urllib.request.urlretrieve('https://cdn.jsdelivr.net/gh/GregorR/rnnoise-models@master/somnolent-hogwash-2018-09-01/sh.rnnn', model)
-den = os.path.join(OUT, 'den.wav')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', f'highpass=f=80,arnndn=m={model}:mix=0.9,afftdn=nf=-50:tn=1,equalizer=f=180:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,deesser=i=0.3,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120', '-ac', '1', '-ar', str(SR), den], check=True)
-VOICE = read_wav(den)
-for _ in range(2): VOICE, _c = declick(VOICE, SR, skip_voiced=True)
+PART = os.environ.get('CR_PART')     # 平行渲染的子程序：'起:迄:第幾段:共幾段'
+if PART: VOICE = np.load(os.path.join(OUT, 'voice.npy'))
+else:
+    raw = os.path.join(OUT, 'raw.wav')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-ac', '1', '-ar', str(SR), raw], check=True)
+    x = read_wav(raw)
+    for c_ in P['CLIPS']:      # 只處理用到的段落（整支長片跑三次太慢）
+        a_, b_ = max(int((c_['s'] - 1) * SR), 0), min(int((c_['e'] + 1) * SR), len(x)); seg = x[a_:b_]
+        for _ in range(3): seg, _c = declick(seg, SR, skip_voiced=True)
+        x[a_:b_] = seg[:b_ - a_]
+    write_wav(raw, x)
+    model = os.path.join(HERE, 'out', '_models', 'sh.rnnn')
+    if not os.path.exists(model):
+        import urllib.request; os.makedirs(os.path.dirname(model), exist_ok=True)
+        urllib.request.urlretrieve('https://cdn.jsdelivr.net/gh/GregorR/rnnoise-models@master/somnolent-hogwash-2018-09-01/sh.rnnn', model)
+    den = os.path.join(OUT, 'den.wav')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', f'highpass=f=80,arnndn=m={model}:mix=0.9,afftdn=nf=-50:tn=1,equalizer=f=180:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,deesser=i=0.3,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120', '-ac', '1', '-ar', str(SR), den], check=True)
+    VOICE = read_wav(den)
+    for _ in range(2): VOICE, _c = declick(VOICE, SR, skip_voiced=True)
+    np.save(os.path.join(OUT, 'voice.npy'), VOICE)
 rms = np.sqrt(np.convolve(VOICE ** 2, np.ones(441) / 441, 'same'))[::441]
 rms30 = np.convolve(rms, np.ones(3) / 3, 'same'); THR = np.percentile(rms, 30) * 1.5
 
@@ -266,6 +270,30 @@ def photo(name):
         g = np.array(GOLD, np.float32) / 255; x = x * (1 - .16 * lum) + g * .16 * lum
         _ph[name] = Image.fromarray((x * 255).astype(np.uint8))
     return _ph[name]
+_vf = {}
+def vid_dir(v): return os.path.join(ROOT, 'shorts/out/_video', str(v['id']))
+def fetch_videos():
+    """動態素材（Mixkit 免費授權影片）：首次使用時下載並拆成 30fps 圖片序列；授權不允許轉散布，所以放在 out/（不進 git）。"""
+    for sc in P.get('SCENES', []):
+        v = sc.get('video')
+        if not v: continue
+        d = vid_dir(v)
+        if os.path.exists(os.path.join(d, 'done')): continue
+        os.makedirs(d, exist_ok=True); mp4 = os.path.join(d, 'src.mp4')
+        if not os.path.exists(mp4): subprocess.run(['curl', '-sL', '-o', mp4, v['url']], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(v.get('at', 0)), '-i', mp4, '-t', '12', '-vf', 'fps=30,scale=1920:-2', '-q:v', '2',
+                        os.path.join(d, '%05d.jpg')], check=True)
+        open(os.path.join(d, 'done'), 'w').close()
+def grade(im):
+    x = np.asarray(im.convert('RGB')).astype(np.float32) / 255; lum = x.mean(2, keepdims=True)
+    x = x * .55 + lum * .45
+    x = np.clip((x - .5) * 1.12 + .5 - .06, 0, 1)
+    g = np.array(GOLD, np.float32) / 255; x = x * (1 - .16 * lum) + g * .16 * lum
+    return Image.fromarray((x * 255).astype(np.uint8))
+def video_frame(sc, k):
+    v = sc['video']; d = vid_dir(v); n = len([f for f in os.listdir(d) if f.endswith('.jpg')]) if d not in _vf else _vf[d]; _vf[d] = n
+    i = min(int(k * 30 * v.get('speed', .85)), n - 1) + 1
+    return grade(Image.open(os.path.join(d, f'{i:05d}.jpg')))
 def kenburns(img, p, z0=1.04, z1=1.12, ax=.5, ay=.5, size=(W, H)):
     """緩慢推近：從 z0 推到 z1，裁成目標比例。"""
     tw, th = size; iw, ih = img.size; base = max(tw / iw, th / ih); z = base * (z0 + (z1 - z0) * min(p, 1.3))   # 等速推近（起步在 r_photo 柔和加速），換鏡時仍在動，不會先停住再切
@@ -284,7 +312,7 @@ def feather_mask(side, frac=.56, soft=260):
     return _feather[k]
 def r_photo(fr, st, sc):
     k = sc['_lt']; dur = sc['t1'] - sc['t0']; p = (k - .3 * (1 - math.exp(-k / .3))) / max(dur * .85, .1); mode = sc.get('mode', 'full')
-    ph = photo(sc['img'])
+    ph = video_frame(sc, k) if sc.get('video') else photo(sc['img'])
     if mode == 'full':
         im = kenburns(ph, p, *sc.get('kb', (1.04, 1.12, .5, .5)))
         g = np.clip((np.arange(W) - W * .1) / (W * .7), 0, 1); g = (1 - g) ** 1.4 * 120          # 左側輕壓暗讓大字站得住
@@ -301,7 +329,8 @@ def r_photo(fr, st, sc):
         big = sz >= 90
         img = text(ln, sz, 900 if big else 700, TEXT, grad=big)
         put(im, mask_up(img, (st - lt) / .55), tx, y, sh=True); y += img.height + 14
-    im.alpha_composite(vignette(.38)); credit(im, sc['img'])
+    im.alpha_composite(vignette(.38))
+    if not sc.get('video'): credit(im, sc['img'])
     return im
 
 
@@ -420,6 +449,12 @@ def scene_at(st):
     for sc in SCENES:
         if sc['t0'] <= st < sc['t1']: return sc
     return None
+# 場景在段落結束前不到 0.3 秒就結束 → 延到段落結束（否則最後一兩格露出盤面，下一個轉場變成從盤面開始＝看起來像硬切）
+for c_ in clips:
+    ce = c_['segs'][-1][1]
+    for sc in SCENES:
+        if c_['s'] < sc['t1'] < ce and ce - sc['t1'] < .3 and not any(o is not sc and o['t0'] <= sc['t1'] < o['t1'] for o in SCENES):
+            sc['t1'] = ce + .01
 
 def draw(sc, kind, fr, st, t, lt, chap, ch_t):
     if kind == 'quote': im = r_quote(fr, st, sc)
@@ -442,109 +477,161 @@ def draw(sc, kind, fr, st, t, lt, chap, ch_t):
         im.alpha_composite(vignette(.3)); draw_fx(im, st, reg); chapter_title(im, kk, chap)
     return im
 
-enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', FPS_RATE, '-i', '-',
-                        '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p', os.path.join(OUT, 'video.mp4')], stdin=subprocess.PIPE)
-EVENTS = []; prev_ch, ch_t = None, 0; last_im = None; last_key = None; tr = None; last_kind = None; last_ch = None; prev_draw = None; last_fr = None
-for ci, c in enumerate(clips):
-    if c['chapter'] != prev_ch:
-        prev_ch, ch_t = c['chapter'], c['t0']
-        if ci: EVENTS.append(('chapter', c['t0']))
-    plan = [(c['s'], c['n'])] if c.get('free_video') else [(a_, round((b_ - a_) * FPS)) for a_, b_ in c['segs']]
-    def frames():
-        for a_, m_ in plan:
-            dd = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{a_:.3f}', '-i', SRC, '-t', f'{m_ / FPS + .2:.3f}', '-r', FPS_RATE, '-frames:v', str(m_),
-                                   '-vf', f'crop={CW_}:{CH_}:{CX_}:{CY_}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-            for k_ in range(m_): yield dd.stdout.read(CW_ * CH_ * 3), a_ + k_ / FPS
-            dd.stdout.close(); dd.wait()
-    fr = None
-    for i, (buf, st) in enumerate(frames()):
-        if len(buf) == CW_ * CH_ * 3: fr = clean(np.frombuffer(buf, np.uint8).reshape(CH_, CW_, 3))
-        t = c['t0'] + i / FPS; sc = scene_at(st)
-        if sc and 'o0' not in sc:
-            sc['o0'] = st; sc['ot0'] = t; EVENTS.append(('scene', t))
-            for nt, _ in sc.get('nodes', []): EVENTS.append(('node', t + (nt - st) / 1.0))
-        kind = sc['kind'] if sc else None
-        lt = (t - sc['ot0']) if sc else 0          # 場景內的「成片時間」：連續動態都用它，去掉停頓的剪接點不會讓推鏡跳格
-        if sc: sc['_lt'] = lt
-        im = draw(sc, kind, fr, st, t, lt, c['chapter'], ch_t)
-        # 轉場不再全部交叉淡化：依情境輪替 擦出 / 推移 / 穿越推進 / 光圈 / 暗場 / 單次閃白
-        key = id(sc) if sc else ('chart', c['chapter'])
-        if last_key is not None and key != last_key:
-            tk_ = sc.get('tr') if sc and sc.get('tr') else ('dip' if c['chapter'] != last_ch else 'wipe' if kind == 'photo' else
-                   'push' if last_kind == 'photo' else 'zoom' if kind in ('zoom', 'data') else 'iris' if kind in ('name', 'zone') else 'fade')
-            tr = (last_im, t, tk_, prev_draw); EVENTS.append(('trans', t, tk_))
-        elif last_key is not None and i == 0 and ci:      # 同一場景內的剪接點：0.2 秒微溶接，背景 K 線不硬跳
-            tr = (last_im, t, 'cut', None)
-        if tr and t - tr[1] < TDUR.get(tr[2], .45):
-            old = tr[0]
-            if tr[3] is not None:      # 舊畫面在轉場期間繼續動（不凍結成靜止圖）
-                psc, pkind, pchap, pch_t, pst, pt = tr[3]; ost = pst + (t - pt)     # 舊場景用自己的時間往前推
-                if psc is not None: psc['_lt'] = t - psc['ot0']
-                old = draw(psc, pkind, last_fr, ost, t, psc['_lt'] if psc else 0, pchap, pch_t)
-            im = transition(tr[2], old, im, (t - tr[1]) / TDUR.get(tr[2], .45))
-        if sc and sc.get('flash_at') and 0 <= st - sc['flash_at'] < .5:     # 單次閃光（香檳金），落在關鍵句
-            if 'flashed' not in sc: sc['flashed'] = 1; EVENTS.append(('trans', t, 'flash'))
-            q_ = (st - sc['flash_at']) / .5; im.alpha_composite(Image.new('RGBA', (W, H), (255, 240, 214, int(255 * .36 * ease_io(min(1, q_ / .3)) * (1 - max(0, q_ - .3) / .7) ** 2))))
-        last_key, last_kind, last_ch = key, kind, c['chapter']; last_im = im.copy(); prev_draw = (sc, kind, c['chapter'], ch_t, st, t); last_fr = fr
-        im.alpha_composite(low_gradient())
-        if kind != 'quote':
-            for s_, e_, img in caps:
-                if s_ <= t < e_:   # 淡入；後面沒有緊接的字幕就在段落結束前淡出（不突然消失）
-                    nxt = any(abs(a2 - e_) < .05 for a2, _, _ in caps)
-                    fout = 1 if nxt else ease((e_ - t) / .18)
-                    draw_caption(im, img, min(ease((t - s_) / .15), fout))
-        footer(im)
-        enc.stdin.write(im.convert('RGB').tobytes())
-    print(f"  {c['t0']:6.1f}s  {c['caps'][0][1] if c.get('caps') else ''}", flush=True)
+if not PART: fetch_videos()
+def plan_of(c): return [(c['s'], c['n'])] if c.get('free_video') else [(a_, round((b_ - a_) * FPS)) for a_, b_ in c['segs']]
+def prepass():
+    """不畫圖只走時間軸：先決定每個場景的起點和所有音效事件（平行渲染時各段才一致）。"""
+    ev = []; prev_ch = None; last_key = last_kind = last_ch = None
+    for ci, c in enumerate(clips):
+        if c['chapter'] != prev_ch:
+            prev_ch = c['chapter']
+            if ci: ev.append(('chapter', c['t0']))
+        i = 0
+        for a_, m_ in plan_of(c):
+            for k_ in range(m_):
+                st = a_ + k_ / FPS; t = c['t0'] + i / FPS; i += 1; sc = scene_at(st)
+                if sc and 'o0' not in sc:
+                    sc['o0'] = st; sc['ot0'] = t; ev.append(('scene', t))
+                    for nt, _ in sc.get('nodes', []): ev.append(('node', t + (nt - st) / 1.0))
+                kind = sc['kind'] if sc else None; key = id(sc) if sc else ('chart', c['chapter'])
+                if last_key is not None and key != last_key:
+                    tk_ = sc.get('tr') if sc and sc.get('tr') else ('dip' if c['chapter'] != last_ch else 'wipe' if kind == 'photo' else
+                           'push' if last_kind == 'photo' else 'zoom' if kind in ('zoom', 'data') else 'iris' if kind in ('name', 'zone') else 'fade')
+                    ev.append(('trans', t, tk_))
+                if sc and sc.get('flash_at') and 0 <= st - sc['flash_at'] < .5 and '_fpre' not in sc: sc['_fpre'] = 1; ev.append(('trans', t, 'flash'))
+                last_key, last_kind, last_ch = key, kind, c['chapter']
+    return ev
+EVENTS = prepass(); EVENTS.append(('chapter', MAIN))
+JOBS = int(os.environ.get('CR_JOBS', os.cpu_count() or 1))
+if PART: A_, B_, PJ, PN = map(int, PART.split(':'))
+else: A_, B_, PJ, PN = 0, len(clips), 0, 1
+LAST_PART = PJ == PN - 1
+SKIP_RENDER = False
+if not PART and JOBS > 1 and len(clips) > 1:     # 平行渲染：依格數切成 JOBS 段，各開一個子程序，最後無損接起來
+    tot = sum(c['n'] for c in clips); bounds = [0]; acc = 0
+    for ci, c in enumerate(clips[:-1]):
+        acc += c['n']
+        if acc >= tot * len(bounds) / JOBS and len(bounds) < JOBS: bounds.append(ci + 1)
+    bounds.append(len(clips)); nparts = len(bounds) - 1
+    print(f'平行渲染：{nparts} 段同時算', flush=True)
+    procs = [subprocess.Popen([sys.executable, os.path.abspath(__file__), sys.argv[1]], env=dict(os.environ, CR_PART=f'{bounds[j]}:{bounds[j + 1]}:{j}:{nparts}'))
+             for j in range(nparts)]
+    if any(p.wait() for p in procs): sys.exit('子程序渲染失敗')
+    lst = os.path.join(OUT, 'parts.txt'); open(lst, 'w').write(''.join(f"file 'part_{j}.mp4'\n" for j in range(nparts)))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', os.path.join(OUT, 'video.mp4')], check=True)
+    for j in range(nparts): os.remove(os.path.join(OUT, f'part_{j}.mp4'))
+    os.remove(lst); SKIP_RENDER = True
+if not SKIP_RENDER:
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', FPS_RATE, '-i', '-',
+                            '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p', os.path.join(OUT, f'part_{PJ}.mp4' if PART else 'video.mp4')], stdin=subprocess.PIPE)
+    _ev = []; prev_ch, ch_t = None, 0; last_im = None; last_key = None; tr = None; last_kind = None; last_ch = None; prev_draw = None; last_fr = None
+    for ci, c in enumerate(clips):
+        if c['chapter'] != prev_ch:
+            prev_ch, ch_t = c['chapter'], c['t0']
+            if ci: _ev.append(('chapter', c['t0']))
+        if ci < A_ - 1 or ci >= B_: continue
+        warm = PART is not None and ci == A_ - 1          # 預熱：只畫上一段最後 2 格，讓交界的轉場接得上
+        plan = plan_of(c); i0 = 0
+        if warm:
+            a_, m_ = plan[-1]; k2 = min(2, m_); i0 = c['n'] - k2; plan = [(a_ + (m_ - k2) / FPS, k2)]
+        def frames():
+            for a_, m_ in plan:
+                dd = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{a_:.3f}', '-i', SRC, '-t', f'{m_ / FPS + .2:.3f}', '-r', FPS_RATE, '-frames:v', str(m_),
+                                       '-vf', f'crop={CW_}:{CH_}:{CX_}:{CY_}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+                for k_ in range(m_): yield dd.stdout.read(CW_ * CH_ * 3), a_ + k_ / FPS
+                dd.stdout.close(); dd.wait()
+        fr = None
+        for i, (buf, st) in enumerate(frames()):
+            if len(buf) == CW_ * CH_ * 3: fr = clean(np.frombuffer(buf, np.uint8).reshape(CH_, CW_, 3))
+            t = c['t0'] + (i + i0) / FPS; sc = scene_at(st)
+            if sc and 'o0' not in sc:
+                sc['o0'] = st; sc['ot0'] = t; _ev.append(('scene', t))
+                for nt, _ in sc.get('nodes', []): _ev.append(('node', t + (nt - st) / 1.0))
+            kind = sc['kind'] if sc else None
+            lt = (t - sc['ot0']) if sc else 0          # 場景內的「成片時間」：連續動態都用它，去掉停頓的剪接點不會讓推鏡跳格
+            if sc: sc['_lt'] = lt
+            im = draw(sc, kind, fr, st, t, lt, c['chapter'], ch_t)
+            # 轉場不再全部交叉淡化：依情境輪替 擦出 / 推移 / 穿越推進 / 光圈 / 暗場 / 單次閃白
+            key = id(sc) if sc else ('chart', c['chapter'])
+            if last_key is not None and key != last_key:
+                tk_ = sc.get('tr') if sc and sc.get('tr') else ('dip' if c['chapter'] != last_ch else 'wipe' if kind == 'photo' else
+                       'push' if last_kind == 'photo' else 'zoom' if kind in ('zoom', 'data') else 'iris' if kind in ('name', 'zone') else 'fade')
+                tr = (last_im, t, tk_, prev_draw); _ev.append(('trans', t, tk_))
+            elif last_key is not None and i == 0 and ci:      # 同一場景內的剪接點：0.2 秒微溶接，背景 K 線不硬跳
+                tr = (last_im, t, 'cut', None)
+            if tr and t - tr[1] < TDUR.get(tr[2], .45):
+                old = tr[0]
+                if tr[3] is not None:      # 舊畫面在轉場期間繼續動（不凍結成靜止圖）
+                    psc, pkind, pchap, pch_t, pst, pt = tr[3]; ost = pst + (t - pt)     # 舊場景用自己的時間往前推
+                    if psc is not None: psc['_lt'] = t - psc['ot0']
+                    old = draw(psc, pkind, last_fr, ost, t, psc['_lt'] if psc else 0, pchap, pch_t)
+                im = transition(tr[2], old, im, (t - tr[1]) / TDUR.get(tr[2], .45))
+            if sc and sc.get('flash_at') and 0 <= st - sc['flash_at'] < .5:     # 單次閃光（香檳金），落在關鍵句
+                if 'flashed' not in sc: sc['flashed'] = 1; _ev.append(('trans', t, 'flash'))
+                q_ = (st - sc['flash_at']) / .5; im.alpha_composite(Image.new('RGBA', (W, H), (255, 240, 214, int(255 * .36 * ease_io(min(1, q_ / .3)) * (1 - max(0, q_ - .3) / .7) ** 2))))
+            last_key, last_kind, last_ch = key, kind, c['chapter']; last_im = im.copy(); prev_draw = (sc, kind, c['chapter'], ch_t, st, t); last_fr = fr
+            im.alpha_composite(low_gradient())
+            if kind != 'quote':
+                for s_, e_, img in caps:
+                    if s_ <= t < e_:   # 淡入；後面沒有緊接的字幕就在段落結束前淡出（不突然消失）
+                        nxt = any(abs(a2 - e_) < .05 for a2, _, _ in caps)
+                        fout = 1 if nxt else ease((e_ - t) / .18)
+                        draw_caption(im, img, min(ease((t - s_) / .15), fout))
+            footer(im)
+            if not warm: enc.stdin.write(im.convert('RGB').tobytes())
+        if warm: continue
+        print(f"  {c['t0']:6.1f}s  {c['caps'][0][1] if c.get('caps') else ''}", flush=True)
 
-# ---------- 片尾（短）----------
-E = P.get('END', {}); EVENTS.append(('chapter', MAIN)); bg = CN.depth_bg(fr, 0, darkness=.7)
-OUTRO = P.get('OUTRO')
-if OUTRO:   # 動態品牌片尾：盤面縮小淡出成背景 → LOGO 浮現 → 主標 → 三項內容 → 加入社群
-    logo = Image.open(os.path.join(ROOT, OUTRO['logo'])).convert('RGBA'); lh = OUTRO.get('logo_h', 210)
-    logo = logo.resize((round(logo.width * lh / logo.height), lh), Image.LANCZOS)
-    glow = logo.copy(); glow.putalpha(logo.split()[3].filter(ImageFilter.GaussianBlur(18)))
-    base_im, _ = fullbleed(fr, zoom=1.0, cx=.5, cy=.45); base_im = base_im.convert('RGBA'); blur_im = base_im.filter(ImageFilter.GaussianBlur(10))
-    def ctext(im, img, y, q, dy=14):
-        if q > 0: put(im, fade(img, q), int(W / 2 - img.width / 2), int(y + dy * (1 - q)), sh=True)
-    T_label = text(OUTRO.get('brand', '纏道漫長'), 34, 700, GOLD_HI, track=6)
-    T_title = text(OUTRO['title'], 84, 900, TEXT)
-    T_feat = text(OUTRO['features'], 34, 500, TEXT)
-    T_cta = text(OUTRO['cta'], 42, 700, GOLD_HI, track=4)
-for i in range(round(END * FPS)):
-    t = i / FPS
-    if OUTRO:
-        im = Image.new('RGBA', (W, H), INK + (255,))
-        e = ease_io(t / 1.2); sc_ = 1 - .16 * e
-        src = Image.blend(base_im, blur_im, e)
-        sw, sh_ = int(W * sc_), int(H * sc_); s2 = src.resize((sw, sh_), Image.BILINEAR)
-        s2.putalpha(int(255 * (1 - .8 * e))); im.alpha_composite(s2, ((W - sw) // 2, (H - sh_) // 2))
-        im.alpha_composite(vignette(.5))
-        q = ease((t - .25) / .75)
-        if q > 0:
-            z = .94 + .06 * q; L_ = logo.resize((int(logo.width * z), int(logo.height * z)), Image.LANCZOS); G_ = glow.resize(L_.size, Image.LANCZOS)
-            x_, y_ = W // 2 - L_.width // 2, 250 - L_.height // 2 + int(16 * (1 - q))
-            im.alpha_composite(fade(G_, q * .55), (x_, y_)); im.alpha_composite(fade(L_, q), (x_, y_))
-        ctext(im, T_label, 392, ease((t - .6) / .6))
-        ctext(im, T_title, 448, ease((t - 1.2) / .6), 20)
-        lq = ease_io((t - 1.6) / .7)
-        if lq > 0: ImageDraw.Draw(im).line((W / 2 - 520 * lq, 590, W / 2 + 520 * lq, 590), fill=GOLD + (200,), width=2)
-        ctext(im, T_feat, 622, ease((t - 2.3) / .6))
-        ctext(im, T_cta, 712, ease((t - 3.1) / .6))
-        footer(im)
-        if t < .5 and last_im is not None: im = Image.blend(last_im, im, ease_io(t / .5))
-        enc.stdin.write(im.convert('RGB').tobytes()); continue
-    im = bg.copy()
-    put(im, mask_up(text('纏道漫長', 130, 900, TEXT, grad=True, track=8), t / .6), 150, 360, sh=True)
-    y = 560
-    for j, (ln, sz, col) in enumerate(E.get('lines', [])):
-        put(im, mask_up(text(ln, sz + 18, 700, TEXT), (t - .4 - j * .25) / .5), 154, y, sh=True); y += 80
-    footer(im)
-    a = min(1, max(0, (END - t) / .9))
-    if a < 1: dark(im, 255 * (1 - a))
-    if t < .5 and last_im is not None: im = Image.blend(last_im, im, ease_io(t / .5))   # 柔和溶接進片尾，不硬切
-    enc.stdin.write(im.convert('RGB').tobytes())
-enc.stdin.close(); enc.wait()
+    # ---------- 片尾（短）----------
+    E = P.get('END', {}); _ev.append(('chapter', MAIN)); bg = CN.depth_bg(fr, 0, darkness=.7)
+    OUTRO = P.get('OUTRO')
+    if LAST_PART:
+        if OUTRO:   # 動態品牌片尾：盤面縮小淡出成背景 → LOGO 浮現 → 主標 → 三項內容 → 加入社群
+            logo = Image.open(os.path.join(ROOT, OUTRO['logo'])).convert('RGBA'); lh = OUTRO.get('logo_h', 210)
+            logo = logo.resize((round(logo.width * lh / logo.height), lh), Image.LANCZOS)
+            glow = logo.copy(); glow.putalpha(logo.split()[3].filter(ImageFilter.GaussianBlur(18)))
+            base_im, _ = fullbleed(fr, zoom=1.0, cx=.5, cy=.45); base_im = base_im.convert('RGBA'); blur_im = base_im.filter(ImageFilter.GaussianBlur(10))
+            def ctext(im, img, y, q, dy=14):
+                if q > 0: put(im, fade(img, q), int(W / 2 - img.width / 2), int(y + dy * (1 - q)), sh=True)
+            T_label = text(OUTRO.get('brand', '纏道漫長'), 34, 700, GOLD_HI, track=6)
+            T_title = text(OUTRO['title'], 84, 900, TEXT)
+            T_feat = text(OUTRO['features'], 34, 500, TEXT)
+            T_cta = text(OUTRO['cta'], 42, 700, GOLD_HI, track=4)
+        for i in range(round(END * FPS)):
+            t = i / FPS
+            if OUTRO:
+                im = Image.new('RGBA', (W, H), INK + (255,))
+                e = ease_io(t / 1.2); sc_ = 1 - .16 * e
+                src = Image.blend(base_im, blur_im, e)
+                sw, sh_ = int(W * sc_), int(H * sc_); s2 = src.resize((sw, sh_), Image.BILINEAR)
+                s2.putalpha(int(255 * (1 - .8 * e))); im.alpha_composite(s2, ((W - sw) // 2, (H - sh_) // 2))
+                im.alpha_composite(vignette(.5))
+                q = ease((t - .25) / .75)
+                if q > 0:
+                    z = .94 + .06 * q; L_ = logo.resize((int(logo.width * z), int(logo.height * z)), Image.LANCZOS); G_ = glow.resize(L_.size, Image.LANCZOS)
+                    x_, y_ = W // 2 - L_.width // 2, 250 - L_.height // 2 + int(16 * (1 - q))
+                    im.alpha_composite(fade(G_, q * .55), (x_, y_)); im.alpha_composite(fade(L_, q), (x_, y_))
+                ctext(im, T_label, 392, ease((t - .6) / .6))
+                ctext(im, T_title, 448, ease((t - 1.2) / .6), 20)
+                lq = ease_io((t - 1.6) / .7)
+                if lq > 0: ImageDraw.Draw(im).line((W / 2 - 520 * lq, 590, W / 2 + 520 * lq, 590), fill=GOLD + (200,), width=2)
+                ctext(im, T_feat, 622, ease((t - 2.3) / .6))
+                ctext(im, T_cta, 712, ease((t - 3.1) / .6))
+                footer(im)
+                if t < .5 and last_im is not None: im = Image.blend(last_im, im, ease_io(t / .5))
+                enc.stdin.write(im.convert('RGB').tobytes()); continue
+            im = bg.copy()
+            put(im, mask_up(text('纏道漫長', 130, 900, TEXT, grad=True, track=8), t / .6), 150, 360, sh=True)
+            y = 560
+            for j, (ln, sz, col) in enumerate(E.get('lines', [])):
+                put(im, mask_up(text(ln, sz + 18, 700, TEXT), (t - .4 - j * .25) / .5), 154, y, sh=True); y += 80
+            footer(im)
+            a = min(1, max(0, (END - t) / .9))
+            if a < 1: dark(im, 255 * (1 - a))
+            if t < .5 and last_im is not None: im = Image.blend(last_im, im, ease_io(t / .5))   # 柔和溶接進片尾，不硬切
+            enc.stdin.write(im.convert('RGB').tobytes())
+    enc.stdin.close(); enc.wait()
+if PART: sys.exit(0)
 
 # ---------- 聲音合成：人聲＋低音量氛圍音（人聲閃避）＋細緻音效 ----------
 N = int(TOTAL * SR); voice = np.zeros(N, np.float32)
@@ -605,6 +692,6 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(OUT, 'video.mp
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(P.get('COVER_AT', 2.0)), '-i', os.path.join(OUT, 'final.mp4'), '-frames:v', '1',
                 os.path.join(OUT, 'cover.png')], check=True)
 open(os.path.join(OUT, 'caption.txt'), 'w').write(P.get('CAPTION', '').strip() + '\n')
-for f in ('video.mp4', 'audio.wav', 'raw.wav', 'den.wav'):
+for f in ('video.mp4', 'audio.wav', 'raw.wav', 'den.wav', 'voice.npy'):
     if os.path.exists(os.path.join(OUT, f)): os.remove(os.path.join(OUT, f))
 print('完成 →', os.path.join(OUT, 'final.mp4'))

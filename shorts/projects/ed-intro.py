@@ -53,14 +53,14 @@ SCENES = [
     # K 線局部放大：用原片 40s 那一格（講者畫的中樞框），講到「中樞／陣地戰」時推近並描出中樞
     dict(kind='zoom', t0=109.8, t1=114.6, freeze=40.0, to=(150, 200, 900, 506), box=(251, 345, 1353, 541),
          zdur=1.2, odelay=.7, label='中樞', sub='多空博弈的區域'),
-    dict(kind='photo', img='chess', mode='inset', side='right', t0=114.6, t1=117.25, ty=380,
+    dict(kind='photo', img='chess', video=dict(id=5339, url='https://assets.mixkit.co/videos/5339/5339-1080.mp4', at=0), mode='inset', side='right', t0=114.6, t1=117.25, ty=380,
          lines=[(115.24, '多空博弈', 128)]),
-    dict(kind='photo', img='stress', mode='full', t0=117.3, t1=121.3, kb=(1.06, 1.14, .5, .35), ty=430,
+    dict(kind='photo', img='stress', video=dict(id=4701, url='https://assets.mixkit.co/videos/4701/4701-1080.mp4', at=0), mode='full', t0=117.3, t1=121.3, kb=(1.06, 1.14, .5, .35), ty=430,
          lines=[(119.42, '人性的', 52), (119.92, '貪婪', 128), (120.8, '與糾結', 128)]),
     dict(kind='name', t0=138.6, t1=141.05, focus=[(139.0, 3)], defs={3: [(139.9, '破解之道', 44)]}),
     dict(kind='zone', t0=141.05, t1=149.75, flash_at=145.08,   # 全片唯一一次閃光：突破中樞那一刻
          breakout=dict(t=145.08, labels=[(145.08, '破解之道'), (148.24, '開竅'), (149.5, '領悟')])),
-    dict(kind='photo', img='zen', mode='full', t0=149.75, t1=153.8, kb=(1.03, 1.1, .55, .45), ty=430,
+    dict(kind='photo', img='zen', video=dict(id=4420, url='https://assets.mixkit.co/videos/4420/4420-1080.mp4', at=6), mode='full', t0=149.75, t1=153.8, kb=(1.03, 1.1, .55, .45), ty=430,
          lines=[(150.3, '困境中', 52), (152.88, '找到平靜', 128)]),
     dict(kind='photo', img='rope', mode='inset', side='left', t0=198.4, t1=202.75, ty=380,
          lines=[(198.5, '全新的', 52), (200.3, '交易體系', 128)]),
@@ -69,7 +69,10 @@ SCENES = [
          nodes=[(218.46, 'K 線'), (219.38, '分型'), (220.24, '筆'), (220.66, '線段'), (221.76, '中樞'), (222.56, '走勢類型'), (239.68, '買賣點')]),
 ]
 
-END_DUR = 2.6
+END_DUR = 4.2   # 動態品牌片尾（1.18 倍速後約 3.6 秒）
+OUTRO = dict(logo='shorts/assets/brand/logo-b.png', logo_h=240, brand='纏道漫長', title='想深入學習纏論?',
+             features='每週直播教學 · 每日盤勢分析 · 實戰交易規劃', cta='加入社群 · 主頁連結')
+KEYWORDS = ['纏中說禪', '纏論', '中樞', '技術分析', 'A 股', '陣地戰', '多空力量', '貪婪', '破解之道', '平靜', '交易體系', '買點與賣點', '不糾纏']
 END = dict(lines=[('完整內容　[分析區直播回放]', 26, (245, 245, 245))])
 COVER_AT = 2.5
 
