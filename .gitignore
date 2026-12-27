@@ -4,3 +4,6 @@ __pycache__/
 venv/
 shorts/out/
 shorts/src/
+
+# 第三方技能內附、授權未確認的音效（video-shotcraft 模板），只留本機不進 git
+.claude/skills/video-shotcraft/template/public/audio/*.mp3
