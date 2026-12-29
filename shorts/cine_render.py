@@ -503,9 +503,12 @@ _sw, _sh = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams',
 if CX_ + CW_ > _sw or CY_ + CH_ > _sh:   # 超出時 ffmpeg 會把裁切往內推，FX 座標就會整片偏掉
     sys.exit(f'CHART 超出原片：{P["CHART"]}（格式是 x, y, 寬, 高；原片 {_sw}×{_sh}）')
 SCENES = P.get('SCENES', [])
-def scene_at(st):
+def scene_at(st, c=None):
     for sc in SCENES:
-        if sc['t0'] <= st < sc['t1']: return sc
+        if sc['t0'] <= st < sc['t1']:
+            # 段落只是邊緣擦到場景（重疊不到 0.3 秒）就不算：避免開場大標題在別段結尾閃一下
+            if c is not None and min(sc['t1'], c['segs'][-1][1]) - max(sc['t0'], c['segs'][0][0]) < .3: continue
+            return sc
     return None
 # 場景在段落結束前不到 0.3 秒就結束 → 延到段落結束（否則最後一兩格露出盤面，下一個轉場變成從盤面開始＝看起來像硬切）
 for c_ in clips:
@@ -547,7 +550,7 @@ def prepass():
         i = 0
         for a_, m_ in plan_of(c):
             for k_ in range(m_):
-                st = a_ + k_ / FPS; t = c['t0'] + i / FPS; i += 1; sc = scene_at(st)
+                st = a_ + k_ / FPS; t = c['t0'] + i / FPS; i += 1; sc = scene_at(st, c)
                 if sc and 'o0' not in sc:
                     sc['o0'] = st; sc['ot0'] = t; ev.append(('scene', t))
                     for nt, _ in sc.get('nodes', []): ev.append(('node', t + (nt - st) / 1.0))
@@ -601,7 +604,7 @@ if not SKIP_RENDER:
         fr = None
         for i, (buf, st) in enumerate(frames()):
             if len(buf) == CW_ * CH_ * 3: fr = clean(np.frombuffer(buf, np.uint8).reshape(CH_, CW_, 3))
-            t = c['t0'] + (i + i0) / FPS; sc = scene_at(st)
+            t = c['t0'] + (i + i0) / FPS; sc = scene_at(st, c)
             if sc and 'o0' not in sc:
                 sc['o0'] = st; sc['ot0'] = t; _ev.append(('scene', t))
                 for nt, _ in sc.get('nodes', []): _ev.append(('node', t + (nt - st) / 1.0))
