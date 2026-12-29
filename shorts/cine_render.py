@@ -143,10 +143,12 @@ def quiet(t, a, b):
     return (i0 + int(np.argmin(rms30[i0:i1]))) / 100
 clips, t_out = [], 0.0
 for c in P['CLIPS']:
-    s, e = quiet(c['s'], .2, .06), quiet(c['e'], .06, .2)
-    v = np.where(rms[int(s * 100):int(e * 100)] > THR)[0]
-    if len(v): s, e = s + max(v[0] / 100 - .1, 0), min(s + v[-1] / 100 + .18, e)
-    mn = round(c.get('squeeze', P.get('SQUEEZE', .25)) * 100)
+    if c.get('keep'): s, e = c['s'], c['e']       # 無人聲的文字卡段落：原長保留，不去靜音
+    else:
+        s, e = quiet(c['s'], .2, .06), quiet(c['e'], .06, .2)
+        v = np.where(rms[int(s * 100):int(e * 100)] > THR)[0]
+        if len(v): s, e = s + max(v[0] / 100 - .1, 0), min(s + v[-1] / 100 + .18, e)
+    mn = 10 ** 6 if c.get('keep') else round(c.get('squeeze', P.get('SQUEEZE', .25)) * 100)
     segs, cur, i = [], s, int(s * 100)
     while i < int(e * 100):
         if rms30[i] < THR:
