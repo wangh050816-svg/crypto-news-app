@@ -249,6 +249,20 @@ def r_quote(fr, st, sc):
     d = ImageDraw.Draw(im); d.line((150, 720, 150 + 560 * ease((st - t2 - .4) / .8), 720), fill=GOLD + (255,), width=4)
     return im
 
+def r_card(fr, st, sc):
+    """文字卡（開場人物介紹／結尾致敬）：盤面壓暗緩推，一行一行由下往上浮現，置中。"""
+    k = sc.get('_lt', st - sc['o0']); dur = sc['t1'] - sc['t0']
+    im, _ = fullbleed(fr, zoom=1.04 + .06 * min(k / max(dur, 1), 1), cx=.5, cy=.5); dark(im, sc.get('dim', 185)); im.alpha_composite(vignette(.6))
+    col = {'gold': GOLD_HI, 'muted': MUTED}
+    imgs = [(t_, text(tx, sz, wt, col.get(c_, TEXT), hl=GOLD_HI)) for t_, tx, sz, wt, c_ in sc['lines']]
+    gap = sc.get('gap', 34); tot = sum(i_.height for _, i_ in imgs) + gap * (len(imgs) - 1); y = (H - tot) // 2 - 20
+    for t_, i_ in imgs:
+        put(im, mask_up(i_, (st - t_) / .7), (W - i_.width) // 2, y, ease((st - t_) / .5), sh=True); y += i_.height + gap
+    if sc.get('rule'):
+        q = ease((st - sc['rule']) / 1.0); d = ImageDraw.Draw(im); cx = W // 2
+        d.line((cx - 260 * q, y + 6, cx + 260 * q, y + 6), fill=GOLD + (int(220 * q),), width=2)
+    return im
+
 def r_title(fr, st, sc):
     """大字疊在滿版 K 線上（左下）：K 線照常播，左側輕微壓暗讓字站得住。"""
     k = sc.get('_lt', st - sc['o0']); im, _ = fullbleed(fr, zoom=1.03 + .03 * min(k / 6, 1), cx=.6, cy=.45)
@@ -519,6 +533,7 @@ for c_ in clips:
 
 def draw(sc, kind, fr, st, t, lt, chap, ch_t):
     if kind == 'quote': im = r_quote(fr, st, sc)
+    elif kind == 'card': im = r_card(fr, st, sc)
     elif kind == 'name':
         foc = sc.get('focus', [[0, None]])[0][1] if sc.get('focus') else None
         dfn = sc['defs'][foc][0][1] if foc is not None else None
@@ -633,7 +648,7 @@ if not SKIP_RENDER:
             last_key, last_kind, last_ch = key, kind, c['chapter']; last_im = im.copy(); prev_draw = (sc, kind, c['chapter'], ch_t, st, t); last_fr = fr
             im.alpha_composite(low_gradient()); _prog[0] = t / MAIN
             if not VERT: ImageDraw.Draw(im).rectangle((0, 0, round(W * t / MAIN), 3), fill=GOLD + (170,))   # 頂部進度條
-            if kind != 'quote':
+            if kind not in ('quote', 'card'):
                 for s_, e_, img in caps:
                     if s_ <= t < e_:   # 淡入；後面沒有緊接的字幕就在段落結束前淡出（不突然消失）
                         nxt = any(abs(a2 - e_) < .05 for a2, _, _ in caps)
