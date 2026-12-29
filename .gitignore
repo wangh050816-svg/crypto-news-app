@@ -7,3 +7,9 @@ shorts/src/
 
 # 第三方技能內附、授權未確認的音效（video-shotcraft 模板），只留本機不進 git
 .claude/skills/video-shotcraft/template/public/audio/*.mp3
+
+# 理工威森「剪輯五技能學員包」：未標授權，不轉散布；用 shorts/tools/fetch-wilson-kit.sh 從原作者網站下載
+.claude/skills/best-take/
+.claude/skills/style-copy/
+.claude/skills/wai/
+.claude/skills/wilson-kit-extras/

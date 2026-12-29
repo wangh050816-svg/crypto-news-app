@@ -116,3 +116,12 @@ description: 把一支教學錄影（例如 TradingView 畫圖講解）剪成精
 
 剪映／CapCut：`video-shotcraft/jianying-export/` 可把成片匯出成剪映工程（Mac 11.2／Windows），使用者要在 CapCut 裡自己改時用；海外版 CapCut 相容性需實測。
 新技能需要的環境：Node 22+（已有）、FFmpeg（已有）、Chromium（已有）；video-use 預設轉錄要 ElevenLabs 金鑰，本專案改用本機 Whisper。hyperframes 啟動會送使用紀錄到 HeyGen，未經使用者同意不要送。
+
+## 2026-12-29 新增可用的技能（何時用）
+
+- **ffmpeg-skill**（`npx -y ffmpeg-skill edit …`）：一行指令做轉直式 9:16（`--frame 9:16 --focus …`）、壓檔（`--max-mb`）、平台檢查（`check --platform shorts`）。我們的成片仍由 cine_render 出；直式版、壓檔、平台檢查可交給它。
+- **watch**：看參考片或網址（yt-dlp 抽格＋字幕）。設定選 local 引擎、細節 balanced；不要把影片送 Gemini，除非使用者同意。
+- **style-copy**：`rhythm.py 參考片.mp4` 量出換鏡點和平均鏡長，再寫成剪輯配方。用在「照這支的節奏剪」。
+- **best-take**：同一句講了好幾次時，挑最完整的那次。直播素材通常一次講完，少用。
+- **wai**：用 waigo.ai 生補畫面，要使用者自己的帳號和點數，送出前一定先報點數、等同意。注意：我們的規則是盤面為主、不放裝飾圖，所以這支很少用。
+- 學員包三支不進 git；新環境先跑 `shorts/tools/fetch-wilson-kit.sh`。

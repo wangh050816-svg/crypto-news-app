@@ -97,7 +97,7 @@ python3 shorts/cine_render.py shorts/projects/<專案>.py
 - **Firecrawl：** 用來抓 Mixkit 頁面（Mixkit 有 Cloudflare 擋）。檔案網址格式：
   - 音樂：`assets.mixkit.co/music/{id}/{id}.mp3`
   - 影片：`assets.mixkit.co/videos/{id}/{id}-1080.mp4`
-- **技能（`.claude/skills/`）：** HyperFrames、Remotion、video-use、video-shotcraft（可匯出剪映）、manim。來源和授權記在 `THIRD_PARTY.md`。
+- **技能（`.claude/skills/`）：** HyperFrames、Remotion、video-use、video-shotcraft（可匯出剪映）、manim、ffmpeg-skill、watch，以及理工威森學員包的 best-take、style-copy、wai（這三支不進 git，新環境先跑 `shorts/tools/fetch-wilson-kit.sh`）。來源和授權記在 `THIRD_PARTY.md`，什麼時候用哪支記在 `video-cut/SKILL.md` 最後一段。OpenMontage 刻意不裝（AGPL、要付費服務）。
 - **HyperFrames：** 會想送使用資料給 HeyGen，**沒有使用者同意不能送**。
 - **授權提醒：**
   - Mixkit 影片要選「Free License」，不能選「Restricted」。上海、中國、股市主題的影片全部是 Restricted。
