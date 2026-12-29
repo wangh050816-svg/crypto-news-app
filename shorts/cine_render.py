@@ -638,7 +638,7 @@ if not SKIP_RENDER:
                     if s_ <= t < e_:   # 淡入；後面沒有緊接的字幕就在段落結束前淡出（不突然消失）
                         nxt = any(abs(a2 - e_) < .05 for a2, _, _ in caps)
                         fout = 1 if nxt else ease((e_ - t) / .18)
-                        draw_caption(im, sweep(img, (t - s_) / max(e_ - s_ - .25, .35)), min(ease((t - s_) / .15), fout))
+                        draw_caption(im, sweep(img, (t - s_) / max(e_ - s_ - .25, .35)) if P.get('CAPTION_SWEEP') else img, min(ease((t - s_) / .15), fout))   # 逐字亮起預設關（使用者：不要卡拉 OK 感）
             footer(im)
             if not warm: enc.stdin.write(emit(im))
             else: _vcap.clear()
