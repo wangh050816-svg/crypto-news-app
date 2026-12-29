@@ -16,7 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 P = {}
 exec(open(sys.argv[1], encoding='utf-8').read(), P)
 NAME = os.path.splitext(os.path.basename(sys.argv[1]))[0]
-OUT = os.path.join(HERE, 'out', NAME); os.makedirs(OUT, exist_ok=True)
+VERT = os.environ.get('CR_VERT') == '1'   # 直式 9:16 版：盤面置中、字幕放大在下方
+OUT = os.path.join(HERE, 'out', NAME + ('-vertical' if VERT else '')); os.makedirs(OUT, exist_ok=True)
 SRC = os.path.join(ROOT, P['SRC'])
 SR = 44100
 SPEED = P.get('SPEED', 1.0)                       # 語速（atempo 保持音高）
@@ -173,6 +174,37 @@ def src2out(c, t):
 sys.path.insert(0, HERE)
 from cinematic import (fullbleed, depth_bg, text, mask_up, put, ease, ease_io, fade, vignette, low_gradient, caption_img,
                        draw_caption, footer, zone_mini, sc_name, sc_zoom, sc_data, sc_map, GOLD, GOLD_HI, INK, TEXT, MUTED)
+VW, VH = 1080, 1920
+_vcap = []
+if VERT:
+    _footer16 = footer
+    def footer(im): pass                        # 直式版的頁尾畫在直式畫面上
+    def draw_caption(im, img, a=1): _vcap.append((img, a))
+_vhead = None
+def emit(im, outro=0.0):
+    """輸出一格：橫式直接輸出；直式則把 16:9 畫面組進 1080×1920。"""
+    global _vhead
+    if not VERT: return im.convert('RGB').tobytes()
+    q = ease_io(min(max(outro, 0), 1)); src = im.convert('RGB'); cx0, cx1 = 100 + 280 * q, 1820 - 280 * q   # 片尾：0.8 秒平滑推近，不跳
+    sc_ = VW / (cx1 - cx0); ch_ = round(H * sc_); y0 = round(540 + ((VH - ch_) // 2 - 540) * q)
+    small = src.resize((96, 54), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3))
+    cv = small.resize((round(VH * 16 / 9), VH), Image.BILINEAR).crop((round(VH * 16 / 9 - VW) // 2, 0, round(VH * 16 / 9 - VW) // 2 + VW, VH))
+    cv = Image.blend(cv, Image.new('RGB', (VW, VH), (12, 13, 17)), .78).convert('RGBA')
+    cv.alpha_composite(src.resize((VW, ch_), Image.LANCZOS, box=(cx0, 0, cx1, H)).convert('RGBA'), (0, y0))
+    if _vhead is None:
+        _vhead = Image.new('RGBA', (VW, VH), (0, 0, 0, 0)); vt = P.get('VTITLE', ('纏道漫長', ''))
+        b_ = text(vt[0], 34, 700, GOLD_HI, track=6); _vhead.alpha_composite(b_, ((VW - b_.width) // 2, 300))
+        if vt[1]: t_ = text(vt[1], 78, 900, TEXT); _vhead.alpha_composite(t_, ((VW - t_.width) // 2, 360))
+        _vhead = (_vhead, Image.new('RGBA', (VW, VH), (0, 0, 0, 0))); f_ = text(P.get('FOOTER', ''), 26, 500, MUTED); _vhead[1].alpha_composite(f_, ((VW - f_.width) // 2, VH - 150))
+    cv.alpha_composite(_vhead[1])
+    if q >= 1: _vcap.clear(); return cv.convert('RGB').tobytes()
+    la = int(90 * (1 - q)); d = ImageDraw.Draw(cv); d.line((0, y0, VW, y0), fill=GOLD + (la,), width=2); d.line((0, y0 + ch_, VW, y0 + ch_), fill=GOLD + (la,), width=2)
+    cv.alpha_composite(_vhead[0] if q == 0 else fade(_vhead[0], 1 - q))
+    for img, a in _vcap:
+        k = min(1.25, 1000 / img.width); ci = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+        put(cv, ci, (VW - ci.width) // 2, y0 + ch_ + 90, a)
+    _vcap.clear()
+    return cv.convert('RGB').tobytes()
 import cinematic as CN
 if P.get('SAFE'): CN.SAFE = P['SAFE']
 
@@ -522,7 +554,7 @@ if not PART and JOBS > 1 and len(clips) > 1:     # 平行渲染：依格數切�
     for j in range(nparts): os.remove(os.path.join(OUT, f'part_{j}.mp4'))
     os.remove(lst); SKIP_RENDER = True
 if not SKIP_RENDER:
-    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', FPS_RATE, '-i', '-',
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{VW}x{VH}' if VERT else f'{W}x{H}', '-r', FPS_RATE, '-i', '-',
                             '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p', os.path.join(OUT, f'part_{PJ}.mp4' if PART else 'video.mp4')], stdin=subprocess.PIPE)
     _ev = []; prev_ch, ch_t = None, 0; last_im = None; last_key = None; tr = None; last_kind = None; last_ch = None; prev_draw = None; last_fr = None
     for ci, c in enumerate(clips):
@@ -578,7 +610,8 @@ if not SKIP_RENDER:
                         fout = 1 if nxt else ease((e_ - t) / .18)
                         draw_caption(im, img, min(ease((t - s_) / .15), fout))
             footer(im)
-            if not warm: enc.stdin.write(im.convert('RGB').tobytes())
+            if not warm: enc.stdin.write(emit(im))
+            else: _vcap.clear()
         if warm: continue
         print(f"  {c['t0']:6.1f}s  {c['caps'][0][1] if c.get('caps') else ''}", flush=True)
 
@@ -619,7 +652,7 @@ if not SKIP_RENDER:
                 ctext(im, T_cta, 712, ease((t - 3.1) / .6))
                 footer(im)
                 if t < .5 and last_im is not None: im = Image.blend(last_im, im, ease_io(t / .5))
-                enc.stdin.write(im.convert('RGB').tobytes()); continue
+                enc.stdin.write(emit(im, t / .8)); continue
             im = bg.copy()
             put(im, mask_up(text('纏道漫長', 130, 900, TEXT, grad=True, track=8), t / .6), 150, 360, sh=True)
             y = 560
@@ -629,7 +662,7 @@ if not SKIP_RENDER:
             a = min(1, max(0, (END - t) / .9))
             if a < 1: dark(im, 255 * (1 - a))
             if t < .5 and last_im is not None: im = Image.blend(last_im, im, ease_io(t / .5))   # 柔和溶接進片尾，不硬切
-            enc.stdin.write(im.convert('RGB').tobytes())
+            enc.stdin.write(emit(im, t / .8))
     enc.stdin.close(); enc.wait()
 if PART: sys.exit(0)
 

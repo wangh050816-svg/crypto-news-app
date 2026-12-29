@@ -72,6 +72,7 @@ OUTRO = dict(logo='shorts/assets/brand/logo-b.png', logo_h=240, brand='纏道漫
              features='每週直播教學 · 每日盤勢分析 · 實戰交易規劃', cta='加入社群 · 主頁連結')
 END = dict(lines=[('完整內容　[分析區直播回放]', 26, (245, 245, 245))])
 COVER_AT = 1.5
+VTITLE = ('纏道漫長', '獵犬買點')   # 直式版上方的品牌與主題
 
 CAPTION = '''
 獵犬買點：第三類賣點被破壞後的反轉訊號。
