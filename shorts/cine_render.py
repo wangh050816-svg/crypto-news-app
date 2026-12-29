@@ -181,6 +181,7 @@ if VERT:
     def footer(im): pass                        # 直式版的頁尾畫在直式畫面上
     def draw_caption(im, img, a=1): _vcap.append((img, a))
 _vhead = None
+_prog = [0.0]
 def emit(im, outro=0.0):
     """輸出一格：橫式直接輸出；直式則把 16:9 畫面組進 1080×1920。"""
     global _vhead
@@ -199,14 +200,35 @@ def emit(im, outro=0.0):
     cv.alpha_composite(_vhead[1])
     if q >= 1: _vcap.clear(); return cv.convert('RGB').tobytes()
     la = int(90 * (1 - q)); d = ImageDraw.Draw(cv); d.line((0, y0, VW, y0), fill=GOLD + (la,), width=2); d.line((0, y0 + ch_, VW, y0 + ch_), fill=GOLD + (la,), width=2)
+    d.line((0, y0 + ch_, round(VW * min(_prog[0], 1)), y0 + ch_), fill=GOLD_HI + (int(230 * (1 - q)),), width=4)   # 進度條：盤面下緣的金線往右長
     cv.alpha_composite(_vhead[0] if q == 0 else fade(_vhead[0], 1 - q))
     for img, a in _vcap:
         k = min(1.25, 1000 / img.width); ci = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
         put(cv, ci, (VW - ci.width) // 2, y0 + ch_ + 90, a)
     _vcap.clear()
     return cv.convert('RGB').tobytes()
+
+_dim = {}
+def sweep(img, p):
+    """逐字亮起：還沒講到的字先半透明，講到的字亮起（柔邊往右掃）；兩行字幕上下行各掃一半。"""
+    if img is None: return img
+    p = min(max(p, 0), 1)
+    if p >= 1: return img
+    k = id(img)
+    if k not in _dim: _dim[k] = (img.copy(), img.split()[3])
+    base, al = _dim[k]; w, h = img.size
+    two = h > CAP_SIZE_ * 1.7; rows = [(0, h // 2, min(p * 2, 1)), (h // 2, h, max(p * 2 - 1, 0))] if two else [(0, h, p)]
+    m = np.full((h, w), .42, np.float32); xs = np.arange(w)
+    for y0_, y1_, q_ in rows:
+        cols = np.where(np.asarray(al)[y0_:y1_].max(0) > 0)[0]
+        if not len(cols): continue
+        a_, b_ = cols[0], cols[-1]; edge = a_ + (b_ - a_ + 60) * q_ - 30
+        m[y0_:y1_] = .42 + .58 * np.clip((edge - xs) / 30 + .5, 0, 1)[None, :]
+    out = base.copy(); out.putalpha(Image.fromarray((np.asarray(al) * m).astype(np.uint8)))
+    return out
 import cinematic as CN
 if P.get('SAFE'): CN.SAFE = P['SAFE']
+CAP_SIZE_ = CN.CAP_SIZE
 
 caps = []
 for c in clips:
@@ -476,6 +498,10 @@ def grab(t):
         FR[t] = clean(np.frombuffer(r, np.uint8).reshape(CH_, CW_, 3))
     return FR[t]
 CX_, CY_, CW_, CH_ = P['CHART']
+_sw, _sh = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', SRC],
+                                   capture_output=True, text=True).stdout.strip().split(',')[:2])
+if CX_ + CW_ > _sw or CY_ + CH_ > _sh:   # 超出時 ffmpeg 會把裁切往內推，FX 座標就會整片偏掉
+    sys.exit(f'CHART 超出原片：{P["CHART"]}（格式是 x, y, 寬, 高；原片 {_sw}×{_sh}）')
 SCENES = P.get('SCENES', [])
 def scene_at(st):
     for sc in SCENES:
@@ -602,13 +628,14 @@ if not SKIP_RENDER:
                 if 'flashed' not in sc: sc['flashed'] = 1; _ev.append(('trans', t, 'flash'))
                 q_ = (st - sc['flash_at']) / .5; im.alpha_composite(Image.new('RGBA', (W, H), (255, 240, 214, int(255 * .36 * ease_io(min(1, q_ / .3)) * (1 - max(0, q_ - .3) / .7) ** 2))))
             last_key, last_kind, last_ch = key, kind, c['chapter']; last_im = im.copy(); prev_draw = (sc, kind, c['chapter'], ch_t, st, t); last_fr = fr
-            im.alpha_composite(low_gradient())
+            im.alpha_composite(low_gradient()); _prog[0] = t / MAIN
+            if not VERT: ImageDraw.Draw(im).rectangle((0, 0, round(W * t / MAIN), 3), fill=GOLD + (170,))   # 頂部進度條
             if kind != 'quote':
                 for s_, e_, img in caps:
                     if s_ <= t < e_:   # 淡入；後面沒有緊接的字幕就在段落結束前淡出（不突然消失）
                         nxt = any(abs(a2 - e_) < .05 for a2, _, _ in caps)
                         fout = 1 if nxt else ease((e_ - t) / .18)
-                        draw_caption(im, img, min(ease((t - s_) / .15), fout))
+                        draw_caption(im, sweep(img, (t - s_) / max(e_ - s_ - .25, .35)), min(ease((t - s_) / .15), fout))
             footer(im)
             if not warm: enc.stdin.write(emit(im))
             else: _vcap.clear()
@@ -716,6 +743,32 @@ for ev in EVENTS:
     elif kind_ == 'node': add(tick, at)
     elif kind_ == 'trans' and ev[2] in ('push', 'zoom', 'wipe'): add(whoosh, at - .15)
     elif kind_ == 'trans' and ev[2] == 'flash': add(swell * 1.4, at - .25)
+def fx_out(st):
+    for c in clips:
+        if c['segs'][0][0] - .05 <= st <= c['segs'][-1][1] + .05: return c['t0'] + src2out(c, st)
+    return None
+def tone(fs, dur, dec, amp):
+    tt_ = np.arange(int(dur * SR)) / SR; y = sum(np.sin(2 * np.pi * f_ * tt_) * g_ for f_, g_ in fs)
+    return (y * np.exp(-tt_ * dec) * np.minimum(1, tt_ / .004) * amp).astype(np.float32)
+ping = tone([(1568, 1), (2352, .45), (3136, .2)], .9, 6, .022)                     # 光圈：清脆的鈴聲
+tt_ = np.arange(int(.45 * SR)) / SR
+thump = (np.sin(2 * np.pi * np.cumsum(70 * np.exp(-tt_ * 6) + 38) / SR) * np.exp(-tt_ * 9) * .16).astype(np.float32)   # 推近：低頻重擊
+air = np.random.default_rng(3).standard_normal(int(.7 * SR)); air = air - np.convolve(air, np.ones(12) / 12, 'same')
+shimmer = (air * np.sin(np.pi * np.arange(len(air)) / len(air)) ** 2 * .012).astype(np.float32)   # 金框：細微的空氣聲
+rl = np.arange(int(1.3 * SR)) / SR; rn = np.random.default_rng(5).standard_normal(len(rl)); rn = rn - np.convolve(rn, np.ones(30) / 30, 'same')
+riser = (rn * (rl / rl[-1]) ** 2.5 * .035 + np.sin(2 * np.pi * np.cumsum(180 + 500 * (rl / rl[-1]) ** 2) / SR) * (rl / rl[-1]) ** 3 * .02).astype(np.float32)
+used = []
+for f in FX:
+    at = fx_out(f['t0'])
+    if at is None or any(abs(at - u) < .25 for u in used): continue
+    used.append(at)
+    if f['kind'] == 'pulse': add(ping, at)
+    elif f['kind'] == 'arrow': add(whoosh * .9, at - .08)
+    elif f['kind'] == 'glow': add(shimmer, at - .1)
+    elif f['kind'] == 'punch': add(thump, at)
+add(thump * .8, .02); add(shimmer * 1.5, .0)                                        # 開場大標題落下
+if P.get('OUTRO'):
+    add(riser, MAIN - 1.25); add(thump, MAIN + .95); add(ping * .8, MAIN + 1.0)     # 片尾：上升 → logo 落地
 mix = voice + music + sfx
 write_wav(os.path.join(OUT, 'audio.wav'), np.tanh(mix * 1.05) * .92)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(OUT, 'video.mp4'), '-i', os.path.join(OUT, 'audio.wav'),
