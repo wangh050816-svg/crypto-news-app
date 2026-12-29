@@ -1,6 +1,6 @@
 const card=require('./lib-textcard.js');
-POST({caption:"Saylor 一顆幣都沒買，3 億美元去哪了",theme:'ink',width:1600,height:900,
-  title:"Saylor 一顆幣都沒買，3 億美元去哪了",titleSize:50,titleY:100,footer:['',''],
-  draw:card({y0:230,gap:26,lines:[["賣 MSTR 募得 3 億美元", 42, true], ["2.426 億回購 STRC", 38, false], ["5,740 萬放進現金", 38, false], ["12 月累計回購近 12 億", 38, false]],
-  stats:[["本週買幣", "0 顆", "12/21～12/27"], ["持幣", "855,000 顆", "均價 75,340 美元"], ["回購 STRC", "2.426 億", "美元"]]}),
+POST({caption:"Strategy 帳上約虧 226 億，Saylor 停買",theme:'ink',width:1600,height:900,
+  title:"Strategy 帳上約虧 226 億，Saylor 停買",titleSize:50,titleY:100,footer:['',''],
+  draw:card({y0:230,gap:26,lines:[["賣普通股募 3 億美元", 42, true], ["2.426 億買回 STRC 優先股", 38, false], ["稀釋普通股去撐優先股", 38, false], ["融資飛輪開始倒著轉", 38, false]],
+  stats:[["帳面虧損", "約 226 億", "美元，按 4.89 萬計"], ["總成本", "644.2 億", "855,000 顆"], ["本週買幣", "0 顆", "12/21～12/27"]]}),
 });
