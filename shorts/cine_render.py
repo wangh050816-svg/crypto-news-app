@@ -449,6 +449,14 @@ def draw_fx(im, st, reg):
             a, b = P_(*f['box'][:2]); c, d = P_(x1, f['box'][3]); col = f.get('color', (86, 196, 214))
             o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(o).rectangle((a, b, c, d), fill=col + (int(26 * q),), outline=col + (int(230 * q),), width=3); im.alpha_composite(o)
             continue
+        if f['kind'] == 'tag':     # 進場點標籤：點下方金色三角＋文字，標出來後常駐（像在盤上寫 1、2、2'、3）
+            x_, y_ = P_(*f['at']); o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); g = f.get('gap', 14)
+            tri = [(x_, y_ + g), (x_ - 13, y_ + g + 22), (x_ + 13, y_ + g + 22)]
+            d.polygon([(a + 0, b + 3) for a, b in tri], fill=(0, 0, 0, int(160 * q))); d.polygon(tri, fill=GOLD_HI + (int(255 * q),))
+            im.alpha_composite(o); t_ = text(f['text'], f.get('size', 40), 900, GOLD_HI)
+            if f.get('side') == 'left': put(im, t_, int(x_ - 26 - t_.width), int(y_ + g + 11 - t_.height / 2), q, sh=True)   # 貼近畫面下緣時改放左邊，避開字幕
+            else: put(im, t_, int(x_ - t_.width / 2), int(y_ + g + 30), q, sh=True)
+            continue
         if f['kind'] == 'glow':
             a, b = P_(*f['box'][:2]); c, d = P_(*f['box'][2:]); col = GOLD
             L = Image.new('L', (W, H), 0); ImageDraw.Draw(L).rectangle((a, b, c, d), outline=255, width=6)
