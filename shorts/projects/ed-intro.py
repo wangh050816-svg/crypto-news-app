@@ -2,6 +2,7 @@
 # 渲染：python3 shorts/cine_render.py shorts/projects/ed-intro.py（直式加 CR_VERT=1）
 # 原片是拼接的工作檔 shorts/src/ed1x.mp4（不進 git），用 shorts/tools/build-ed1x.sh 重建；時間換算：ed1 秒數 −51、ed3 秒數 +89。
 # 主體：ed1（「纏中說禪」直播開場，Drive 1q4fbC_pEAv2FG8LTfclA4xgaCssH120t）。三買段落借自 ed3（類二買）。
+# v4：敘事段用免費動態素材帶情緒（手寫、翻書、煙霧、靜坐、雲山、夕陽），技術段（中樞、一二三買）回到盤面。
 # 結構：創始人卡 → 「纏」＝中樞 → 「禪」＝破解之道 → 禪師的想法：一買二買針對走勢結束、三買針對中樞終結 → 最終境界 → 致敬卡。
 # 字幕校正：禪論／慘→纏論／纏、禪宗縮禪／慘中縮慘→纏中說禪、陣地站→陣地戰。
 # 創始人資料（百度百科）：2006–2008 年在新浪部落格連載《教你炒股票》108 課，2008 年因病離世；一般認為本名李彪。
@@ -38,15 +39,21 @@ CLIPS = [
     dict(s=154.00, e=160.20, chapter='end', keep=True, caps=[]),                     # 致敬卡（無人聲）
 ]
 
+# 動態素材：全部是 Mixkit Stock Video Free License（可商用，已逐支查過；不進 git）
 SCENES = [
-    dict(kind='card', t0=0.0, t1=9.0, lines=[
+    dict(kind='card', t0=0.0, t1=4.6, dim=120, video=dict(id=39855, url='https://assets.mixkit.co/videos/39855/39855-1080.mp4', at=0), lines=[            # 手寫筆記
         (0.3, '纏論創始人', 40, 700, 'gold'),
         (1.0, '纏中說禪', 132, 900, None),
         (2.0, '一般認為本名　李彪', 34, 500, 'muted'),
-        (3.0, '2006 年，在部落格連載《教你炒股票》', 52, 700, None),
-        (4.8, '2008 年寫完第 108 課，同年因病離世', 52, 700, None),
-        (6.6, '他留下的，是一套看懂[市場與人心]的方法', 52, 700, None)]),
-    dict(kind='card', t0=154.00, t1=160.20, rule=157.80, lines=[
+        (3.0, '2006 年，在部落格連載《教你炒股票》', 52, 700, None)]),
+    dict(kind='card', t0=4.6, t1=9.0, dim=185, video=dict(id=21588, url='https://assets.mixkit.co/videos/21588/21588-1080.mp4', at=0), tr='fade', lines=[  # 翻書頁
+        (4.8, '2008 年，寫完第 108 課', 60, 900, None),
+        (5.9, '同年因病離世', 60, 900, None),
+        (7.0, '他留下的，是一套看懂[市場與人心]的方法', 48, 700, None)]),
+    dict(kind='photo', mode='full', video=dict(id=50957, url='https://assets.mixkit.co/videos/50957/50957-1080.mp4', at=0), t0=66.4, t1=70.8, kb=(1.02, 1.08, .5, .5)),    # 糾纏：煙霧翻攪
+    dict(kind='photo', mode='full', video=dict(id=43790, url='https://assets.mixkit.co/videos/43790/43790-1080.mp4', at=0), t0=96.4, t1=103.25, kb=(1.03, 1.1, .5, .45)),  # 開竅、領悟、平靜
+    dict(kind='photo', mode='full', video=dict(id=4396, url='https://assets.mixkit.co/videos/4396/4396-1080.mp4', at=0), t0=108.9, t1=111.1, kb=(1.02, 1.08, .5, .5)),   # 不糾纏：雲霧散開的山
+    dict(kind='card', t0=154.00, t1=160.20, rule=157.80, dim=140, video=dict(id=4420, url='https://assets.mixkit.co/videos/4420/4420-1080.mp4', at=6), lines=[         # 夕陽剪影
         (154.20, '他用 108 課告訴我們', 48, 700, None),
         (155.00, '[走勢終完美]', 132, 900, None),
         (156.40, '每一個轉折，都有它的買點', 48, 700, None),
@@ -59,18 +66,14 @@ FX = [
     dict(kind='glow', box=BOX, t0=52.00, t1=54.90),                                    # 價格的重疊區間
     dict(kind='glow', box=BOX, t0=59.06, t1=60.84),                                  # 中樞
     dict(kind='punch', t0=62.28, t1=66.48, z=1.06, c=(.6, .4)),                      # 陣地戰
-    dict(kind='pulse', at=(1060, 495), t0=68.40, t1=70.72),                           # 貪婪與糾結
     dict(kind='glow', box=BOX, t0=90.00, t1=94.00),                                    # 陣地戰／中樞
     dict(kind='arrow', p0=(1235, 420), p1=(1290, 150), t0=94.08, t1=96.50),           # 破解之道：突破中樞
-    dict(kind='pulse', at=(1285, 185), t0=97.80, t1=100.00),                           # 開竅、領悟
-    dict(kind='punch', t0=100.00, t1=103.20, z=1.05, c=(.8, .35)),                     # 找到平靜
     dict(kind='glow', box=E3BOX, t0=124.85, t1=126.60),                               # 中樞
     dict(kind='arrow', p0=(800, 500), p1=(1000, 340), t0=126.00, t1=128.13),          # 脫離中樞 → 三買
     dict(kind='pulse', at=(596, 663), t0=141.90, t1=144.70),                           # 一買
     dict(kind='pulse', at=(765, 540), t0=145.30, t1=147.49),                          # 二買
     dict(kind='glow', box=E3BOX, t0=149.55, t1=151.27),                              # 三買：中樞的終結
     dict(kind='glow', box=BOX, t0=106.90, t1=109.00),                                  # 糾纏的行情
-    dict(kind='arrow', p0=(1235, 420), p1=(1290, 150), t0=109.00, t1=111.06),         # 不糾纏
 ]
 
 END_DUR = 4.2

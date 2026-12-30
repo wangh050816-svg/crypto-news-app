@@ -254,7 +254,9 @@ def r_quote(fr, st, sc):
 def r_card(fr, st, sc):
     """文字卡（開場人物介紹／結尾致敬）：盤面壓暗緩推，一行一行由下往上浮現，置中。"""
     k = sc.get('_lt', st - sc['o0']); dur = sc['t1'] - sc['t0']
-    im, _ = fullbleed(fr, zoom=1.04 + .06 * min(k / max(dur, 1), 1), cx=.5, cy=.5); dark(im, sc.get('dim', 185)); im.alpha_composite(vignette(.6))
+    if sc.get('video'): im = kenburns(video_frame(sc, k), min(k / max(dur, 1), 1), 1.03, 1.1, .5, .5)   # 動態素材當背景
+    else: im, _ = fullbleed(fr, zoom=1.04 + .06 * min(k / max(dur, 1), 1), cx=.5, cy=.5)
+    dark(im, sc.get('dim', 185)); im.alpha_composite(vignette(.6))
     col = {'gold': GOLD_HI, 'muted': MUTED}
     imgs = [(t_, text(tx, sz, wt, col.get(c_, TEXT), hl=GOLD_HI)) for t_, tx, sz, wt, c_ in sc['lines']]
     gap = sc.get('gap', 34); tot = sum(i_.height for _, i_ in imgs) + gap * (len(imgs) - 1); y = (H - tot) // 2 - 20
