@@ -449,6 +449,18 @@ def draw_fx(im, st, reg):
             a, b = P_(*f['box'][:2]); c, d = P_(x1, f['box'][3]); col = f.get('color', (86, 196, 214))
             o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(o).rectangle((a, b, c, d), fill=col + (int(26 * q),), outline=col + (int(230 * q),), width=3); im.alpha_composite(o)
             continue
+        if f['kind'] == 'stroke':  # 纏論的「筆」：從一個分型畫到下一個分型，金色細線＋柔光，畫完常駐，累積成走勢結構
+            (ax, ay), (bx, by) = P_(*f['p0']), P_(*f['p1']); u = ease_io((st - f['t0']) / f.get('draw', .8))
+            if P.get('FRONT'):     # 回放素材：筆的線不能跑在 K 線前面，跟著回放的最右一根一起長
+                xf = float(np.interp(st, *zip(*P['FRONT']))); u = min(u, max(0., (xf - f['p0'][0]) / max(f['p1'][0] - f['p0'][0], 1)))
+            ex, ey = ax + (bx - ax) * u, ay + (by - ay) * u
+            L = Image.new('L', (W, H), 0); ImageDraw.Draw(L).line((ax, ay, ex, ey), fill=255, width=7)
+            g = Image.new('RGBA', (W, H), GOLD + (0,)); g.putalpha(L.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * .55 * q))); im.alpha_composite(g)
+            o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
+            d.line((ax, ay, ex, ey), fill=GOLD_HI + (int(225 * q),), width=3)
+            for cx_, cy_ in ((ax, ay),) + (((ex, ey),) if u > .98 else ()):
+                d.ellipse((cx_ - 5, cy_ - 5, cx_ + 5, cy_ + 5), fill=GOLD_HI + (int(255 * q),))
+            im.alpha_composite(o); continue
         if f['kind'] == 'tag':     # 進場點標籤：點下方金色三角＋文字，標出來後常駐（像在盤上寫 1、2、2'、3）
             x_, y_ = P_(*f['at']); o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); g = f.get('gap', 14)
             tri = [(x_, y_ + g), (x_ - 13, y_ + g + 22), (x_ + 13, y_ + g + 22)]
