@@ -444,6 +444,11 @@ def draw_fx(im, st, reg):
     for f in FX:
         q = fx_env(st, f)
         if q <= 0 or f['kind'] == 'punch': continue
+        if f['kind'] == 'zs':      # 常駐中樞框（像在 TradingView 上畫的矩形）：細線＋淡填色，右緣跟著回放的 K 線往右長
+            x1 = float(np.interp(st, *zip(*f['grow']))) if f.get('grow') else f['box'][2]
+            a, b = P_(*f['box'][:2]); c, d = P_(x1, f['box'][3]); col = f.get('color', (86, 196, 214))
+            o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(o).rectangle((a, b, c, d), fill=col + (int(26 * q),), outline=col + (int(230 * q),), width=3); im.alpha_composite(o)
+            continue
         if f['kind'] == 'glow':
             a, b = P_(*f['box'][:2]); c, d = P_(*f['box'][2:]); col = GOLD
             L = Image.new('L', (W, H), 0); ImageDraw.Draw(L).rectangle((a, b, c, d), outline=255, width=6)
