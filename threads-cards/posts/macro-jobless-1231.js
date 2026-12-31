@@ -1,6 +1,6 @@
 // 美國初領失業救濟金人數預告（12/26 當週，12/31 台灣時間 21:30 公布）
 // 前值：DOL 12/23 新聞稿；預期：Investing.com 與 Bloomberg 調查（U.S. Bank 12/23 週報引用）
-const card=require('./lib-textcard');
+const card=require('./lib-macrocard');
 POST({
   ...card({
     kicker:'本週重要經濟數據',

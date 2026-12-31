@@ -1,5 +1,5 @@
 // 文字資訊卡（財經數據預告用），陶土配色，給 render.js 的 draw 模式使用
-// 用法：const card=require('./lib-textcard'); POST({...card({...}), caption:'...'})
+// 用法：const card=require('./lib-macrocard'); POST({...card({...}), caption:'...'})
 const C={bg:'#141210',card:'#1f1b18',line:'#302a25',accent:'#E3A07A',text:'#f2ebe4',dim:'#a89a8e'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
